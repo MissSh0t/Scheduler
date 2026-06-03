@@ -1,0 +1,21 @@
+{
+  "name": "월루매니저",
+  "short_name": "월루매니저",
+  "description": "일정, 발주, 품목, 재고, 장부, 거래처와 미니게임을 한 화면에서 관리하는 웹앱입니다.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#edf3f8",
+  "theme_color": "#3158d4",
+  "icons": [
+    {
+      "src": "assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
