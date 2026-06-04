@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>월루매니저</title>
-  <meta name="description" content="일정, 발주, 품목, 재고, 장부, 거래처와 미니게임을 한 화면에서 관리하는 웹앱입니다.">
+  <meta name="description" content="일정, 날씨, 발주, 품목, 재고, 장부, 거래처와 미니게임을 한 화면에서 관리하는 웹앱입니다.">
   <meta name="theme-color" content="#3158d4">
   <meta property="og:title" content="월루매니저">
   <meta property="og:description" content="업무 관리와 작은 휴식을 한 화면에 담은 로컬 저장형 웹앱입니다.">
@@ -223,6 +223,78 @@
       display: none;
     }
 
+    .global-search {
+      position: relative;
+      flex: 1 1 min(320px, 100%);
+      max-width: 420px;
+    }
+
+    .global-search input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 38px 0 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(10px);
+    }
+
+    .global-clear {
+      position: absolute;
+      top: 50%;
+      right: 5px;
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      transform: translateY(-50%);
+      box-shadow: none;
+    }
+
+    .global-results {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 60;
+      display: grid;
+      gap: 8px;
+      width: min(480px, calc(100vw - 32px));
+      max-height: min(560px, calc(100vh - 170px));
+      padding: 10px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .global-results[hidden] {
+      display: none;
+    }
+
+    .global-result-list,
+    .restore-list,
+    .game-records {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .global-result {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+    }
+
     .config-section {
       display: grid;
       gap: 10px;
@@ -253,8 +325,8 @@
     }
 
     .app-tabs {
-      --indicator-width: calc((100% - 32px) / 7);
-      grid-template-columns: repeat(7, minmax(82px, 1fr));
+      --indicator-width: calc((100% - 40px) / 9);
+      grid-template-columns: repeat(9, minmax(70px, 1fr));
       max-width: 100%;
       overflow-x: auto;
       scrollbar-width: thin;
@@ -265,28 +337,36 @@
       grid-template-columns: repeat(3, minmax(74px, 1fr));
     }
 
-    .app-tabs[data-active="orders"] {
+    .app-tabs[data-active="weather"] {
       --indicator-x: calc(100% + var(--tab-gap));
     }
 
-    .app-tabs[data-active="products"] {
+    .app-tabs[data-active="orders"] {
       --indicator-x: calc(200% + var(--tab-gap) + var(--tab-gap));
     }
 
-    .app-tabs[data-active="inventory"] {
+    .app-tabs[data-active="products"] {
       --indicator-x: calc(300% + var(--tab-gap) + var(--tab-gap) + var(--tab-gap));
     }
 
-    .app-tabs[data-active="ledger"] {
+    .app-tabs[data-active="inventory"] {
       --indicator-x: calc(400% + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap));
     }
 
-    .app-tabs[data-active="partners"] {
+    .app-tabs[data-active="ledger"] {
       --indicator-x: calc(500% + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap));
     }
 
-    .app-tabs[data-active="game"] {
+    .app-tabs[data-active="partners"] {
       --indicator-x: calc(600% + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap));
+    }
+
+    .app-tabs[data-active="reports"] {
+      --indicator-x: calc(700% + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap));
+    }
+
+    .app-tabs[data-active="game"] {
+      --indicator-x: calc(800% + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap) + var(--tab-gap));
     }
 
     .theme-tabs[data-active="dark"] {
@@ -345,7 +425,7 @@
 
     .brand {
       position: absolute;
-      left: clamp(218px, 18.5vw, 270px);
+      left: clamp(176px, 15vw, 226px);
       top: 48px;
       display: grid;
       align-items: center;
@@ -737,6 +817,35 @@
       gap: 10px;
     }
 
+    .backup-status,
+    .restore-item {
+      display: grid;
+      gap: 7px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .backup-status.due {
+      border-color: rgba(183, 121, 31, 0.36);
+      background: rgba(255, 244, 206, 0.62);
+      color: #7c4a03;
+    }
+
+    .restore-item {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .restore-title {
+      color: var(--ink);
+      font-weight: 850;
+    }
+
     .alarm-form {
       grid-template-columns: 130px minmax(0, 1fr) auto;
       align-items: end;
@@ -832,6 +941,10 @@
     .view-row {
       grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
+    }
+
+    .view-row > .filter-row {
+      margin-bottom: 0;
     }
 
     .segmented {
@@ -1313,6 +1426,11 @@
       background: linear-gradient(135deg, rgba(255, 241, 242, 0.94), rgba(255, 255, 255, 0.92));
     }
 
+    .data-card.urgent {
+      border-color: rgba(194, 65, 60, 0.42);
+      box-shadow: 0 0 0 1px rgba(194, 65, 60, 0.12), var(--shadow-soft);
+    }
+
     .data-top {
       display: flex;
       align-items: flex-start;
@@ -1394,6 +1512,237 @@
 
     .amount.negative {
       color: var(--red);
+    }
+
+    .weather-layout {
+      display: grid;
+      gap: 16px;
+    }
+
+    .weather-controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) repeat(3, minmax(96px, 96px));
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .weather-location-field {
+      min-width: 0;
+    }
+
+    .weather-controls .btn,
+    .weather-controls .small-btn {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    .weather-source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .weather-source a {
+      color: var(--blue);
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .weather-current-card {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .weather-now {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      min-height: 158px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(49, 88, 212, 0.1), rgba(20, 184, 166, 0.08)),
+        rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .weather-icon {
+      display: grid;
+      place-items: center;
+      width: 84px;
+      aspect-ratio: 1;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(49, 88, 212, 0.12);
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .weather-main {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .weather-place {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .weather-condition {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .weather-temp-large {
+      font-size: clamp(34px, 7vw, 54px);
+      font-weight: 950;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-detail {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .weather-metrics {
+      margin-bottom: 0;
+    }
+
+    .weather-forecast-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .weather-day {
+      display: grid;
+      gap: 8px;
+      min-height: 150px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .weather-day-date {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .weather-day-icon {
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .weather-day-temp {
+      font-size: 18px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-day-meta {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .weather-status {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compact-tool {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(49, 88, 212, 0.08), rgba(20, 184, 166, 0.05)),
+        rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .compact-tool-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) auto auto auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .print-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .csv-actions {
+      grid-template-columns: minmax(140px, 1fr) auto auto;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .report-metrics {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .report-section {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .transaction-list {
+      display: grid;
+      gap: 8px;
+      max-height: 360px;
+      margin: 0;
+      padding: 0;
+      overflow: auto;
+      list-style: none;
+    }
+
+    .transaction-item {
+      display: grid;
+      gap: 5px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .partner-history {
+      display: grid;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
     }
 
     .inventory-flow {
@@ -1751,13 +2100,14 @@
 
     .game-shell {
       display: grid;
-      grid-template-columns: minmax(210px, 0.48fr) minmax(360px, 1fr);
+      grid-template-columns: minmax(330px, 0.62fr) minmax(420px, 1fr);
       gap: 18px;
       align-items: start;
     }
 
     .game-menu {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       padding: 12px;
       border: 1px solid var(--line);
@@ -1769,12 +2119,32 @@
     }
 
     .game-menu button {
-      justify-content: start;
-      min-height: 42px;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      justify-content: stretch;
+      min-height: 48px;
+      padding: 6px 8px;
       text-align: left;
+      line-height: 1.25;
+      white-space: normal;
       border-color: transparent;
       background: transparent;
       box-shadow: none;
+    }
+
+    .game-icon {
+      display: block;
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 5px rgba(16, 24, 40, 0.16));
+    }
+
+    .game-label {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .game-menu button.active {
@@ -1794,6 +2164,42 @@
     .game-menu button.active:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 22px rgba(49, 88, 212, 0.24);
+    }
+
+    .game-record-panel {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .game-records {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .game-record {
+      display: grid;
+      gap: 3px;
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .game-record strong {
+      overflow-wrap: anywhere;
+      font-size: 12px;
+    }
+
+    .game-record span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
     }
 
     .mini-game-root {
@@ -1891,7 +2297,7 @@
       background: #fde047;
       opacity: 0;
       pointer-events: none;
-      animation: slidingFlash 720ms ease-out;
+      animation: slidingFlash 220ms ease-out;
     }
 
     .mini-tile.memory-flip {
@@ -1901,9 +2307,11 @@
     .mini-tile.image-tile {
       position: relative;
       overflow: hidden;
+      background-image: var(--sliding-image);
       background-repeat: no-repeat;
       background-color: #eef2f6;
       color: transparent;
+      contain: paint;
     }
 
     .sliding-board {
@@ -1924,6 +2332,18 @@
     .memory-board .mini-tile {
       aspect-ratio: var(--memory-ratio);
       overflow: hidden;
+    }
+
+    .memory-board.has-images .mini-tile.memory-matched:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .memory-board .mini-tile.memory-selected,
+    .memory-board .mini-tile.memory-selected:hover:not(:disabled),
+    .memory-board .mini-tile.memory-selected:focus-visible {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.62), 0 9px 18px rgba(16, 24, 40, 0.12);
     }
 
     .memory-card-img {
@@ -2155,10 +2575,34 @@
 
     .gomoku-board {
       width: min(100%, 520px);
+      gap: 5px;
     }
 
     .gomoku-cell {
-      font-size: clamp(14px, 3vw, 24px);
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      border-radius: 7px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.78) 48%, rgba(226, 232, 240, 0.74));
+    }
+
+    .gomoku-cell:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .gomoku-cell.is-empty:disabled {
+      opacity: 0.62;
+    }
+
+    .gomoku-stone {
+      display: block;
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(16, 24, 40, 0.18));
     }
 
     .roulette-layout {
@@ -2750,6 +3194,24 @@
         var(--panel);
     }
 
+    :root[data-theme="dark"] .global-search input,
+    :root[data-theme="dark"] .global-results,
+    :root[data-theme="dark"] .backup-status,
+    :root[data-theme="dark"] .restore-item,
+    :root[data-theme="dark"] .global-result,
+    :root[data-theme="dark"] .game-record-panel,
+    :root[data-theme="dark"] .game-record {
+      border-color: var(--line);
+      background: #111827;
+      color: var(--ink);
+    }
+
+    :root[data-theme="dark"] .backup-status.due {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.12);
+      color: #facc15;
+    }
+
     :root[data-theme="dark"] .now,
     :root[data-theme="dark"] .btn.ghost,
     :root[data-theme="dark"] .icon-btn,
@@ -2759,6 +3221,8 @@
     :root[data-theme="dark"] .config-panel,
     :root[data-theme="dark"] .metric-card,
     :root[data-theme="dark"] .data-card,
+    :root[data-theme="dark"] .weather-now,
+    :root[data-theme="dark"] .weather-day,
     :root[data-theme="dark"] .flow-node,
     :root[data-theme="dark"] .flow-stock-button,
     :root[data-theme="dark"] .flow-item-menu,
@@ -2786,8 +3250,36 @@
       color: var(--ink);
     }
 
+    :root[data-theme="dark"] .tile-v-2 { background: #dbeafe; color: #1e3a8a; }
+    :root[data-theme="dark"] .tile-v-4 { background: #ccfbf1; color: #115e59; }
+    :root[data-theme="dark"] .tile-v-8 { background: #fef3c7; color: #92400e; }
+    :root[data-theme="dark"] .tile-v-16 { background: #fce7f3; color: #9d174d; }
+    :root[data-theme="dark"] .tile-v-32 { background: #fee2e2; color: #991b1b; }
+    :root[data-theme="dark"] .tile-v-64 { background: #dcfce7; color: #166534; }
+    :root[data-theme="dark"] .tile-v-128 { background: #e0f2fe; color: #075985; }
+    :root[data-theme="dark"] .tile-v-256 { background: #fae8ff; color: #86198f; }
+    :root[data-theme="dark"] .tile-v-512 { background: #ffedd5; color: #9a3412; }
+    :root[data-theme="dark"] .tile-v-1024 { background: #ccfbf1; color: #115e59; }
+    :root[data-theme="dark"] .tile-v-2048 { background: #f8fafc; color: #111827; }
+    :root[data-theme="dark"] .tile-v-big { background: #facc15; color: #111827; }
+
+    :root[data-theme="dark"] .mini-tile.image-tile {
+      background-image: var(--sliding-image);
+      background-repeat: no-repeat;
+      background-color: #111827;
+      color: transparent;
+    }
+
+    :root[data-theme="dark"] .memory-board .mini-tile.memory-selected,
+    :root[data-theme="dark"] .memory-board .mini-tile.memory-selected:hover:not(:disabled),
+    :root[data-theme="dark"] .memory-board .mini-tile.memory-selected:focus-visible {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.68), 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
     :root[data-theme="dark"] .panel-header,
     :root[data-theme="dark"] .timer-face,
+    :root[data-theme="dark"] .compact-tool,
     :root[data-theme="dark"] .schedule-form,
     :root[data-theme="dark"] .inventory-flow,
     :root[data-theme="dark"] .flow-board,
@@ -2808,9 +3300,25 @@
       background: var(--surface);
     }
 
+    :root[data-theme="dark"] .transaction-item {
+      border-color: var(--line);
+      background: #111827;
+      color: var(--ink);
+    }
+
     :root[data-theme="dark"] .data-card.low {
       border-color: rgba(251, 113, 133, 0.34);
       background: rgba(251, 113, 133, 0.08);
+    }
+
+    :root[data-theme="dark"] .data-card.urgent {
+      border-color: rgba(251, 113, 133, 0.48);
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.18), var(--shadow-soft);
+    }
+
+    :root[data-theme="dark"] .weather-icon {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     :root[data-theme="dark"] input,
@@ -2877,6 +3385,22 @@
       border-color: rgba(59, 130, 246, 0.28);
       background: rgba(59, 130, 246, 0.12);
       color: #c7d2fe;
+    }
+
+    :root[data-theme="dark"] .reaction-box.ready,
+    :root[data-theme="dark"] .reaction-box.ready:hover {
+      border-color: rgba(34, 197, 94, 0.5);
+      background:
+        linear-gradient(135deg, rgba(34, 197, 94, 0.34), rgba(20, 184, 166, 0.24)),
+        #12321f;
+      color: #dcfce7;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.14), inset 0 0 0 1px rgba(220, 252, 231, 0.08);
+    }
+
+    :root[data-theme="dark"] .gomoku-cell {
+      border-color: rgba(96, 165, 250, 0.2);
+      background:
+        radial-gradient(circle at 50% 48%, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.92) 52%, rgba(8, 13, 24, 0.96));
     }
 
     :root[data-theme="dark"] .day {
@@ -2967,6 +3491,60 @@
       color: var(--ink);
     }
 
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+
+      body {
+        background: #fff !important;
+      }
+
+      .topbar,
+      .settings-wrap,
+      .global-search,
+      .btn,
+      .small-btn,
+      .icon-btn,
+      .delete-btn,
+      .app-view[hidden] {
+        display: none !important;
+      }
+
+      .app {
+        width: 100%;
+        padding: 0;
+      }
+
+      body[data-print-view="reports"] #reportsView,
+      body[data-print-view="inventory"] #inventoryView,
+      body[data-print-view="orders"] #ordersView {
+        display: block !important;
+      }
+
+      .panel,
+      .compact-tool,
+      .data-card,
+      .metric-card,
+      .transaction-item {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .management-grid,
+      .report-grid,
+      .metric-grid,
+      .toolbar-row {
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      form,
+      .inventory-flow,
+      .compact-tool-row {
+        display: none !important;
+      }
+    }
+
       @media (max-width: 980px) {
       .topbar,
       .grid,
@@ -2986,6 +3564,11 @@
         grid-column: 1;
         grid-row: 1;
         justify-content: stretch;
+      }
+
+      .global-search {
+        max-width: none;
+        order: 3;
       }
 
       .brand {
@@ -3008,8 +3591,52 @@
         flex: 1 1 auto;
       }
 
+      .settings-wrap,
+      .now {
+        flex: 0 0 auto;
+      }
+
       .now {
         text-align: left;
+      }
+
+      .app-tabs {
+        grid-template-columns: repeat(9, minmax(84px, max-content));
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .app-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .app-tabs::before {
+        display: none;
+      }
+
+      .app-tabs .tab-button,
+      :root[data-theme="dark"] .app-tabs .tab-button {
+        min-width: 84px;
+        background: transparent;
+      }
+
+      .app-tabs .tab-button.active,
+      .app-tabs .tab-button.active:hover:not(:disabled),
+      :root[data-theme="dark"] .app-tabs .tab-button.active,
+      :root[data-theme="dark"] .app-tabs .tab-button.active:hover:not(:disabled) {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(49, 88, 212, 0.22);
+      }
+
+      .game-menu button {
+        min-height: 44px;
+        padding: 0 8px;
+      }
+
+      .game-records {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -3047,6 +3674,9 @@
       .management-form,
       .metric-grid,
       .toolbar-row,
+      .weather-controls,
+      .weather-current-card,
+      .weather-forecast-list,
       .flow-controls,
       .flow-link-controls,
       .roulette-layout,
@@ -3055,7 +3685,11 @@
       .party-layout,
       .filter-row,
       .view-row,
-      .backup-actions {
+      .backup-actions,
+      .compact-tool-row,
+      .csv-actions,
+      .report-grid,
+      .report-metrics {
         grid-template-columns: 1fr;
       }
 
@@ -3101,6 +3735,188 @@
         grid-template-columns: 1fr;
         display: grid;
       }
+
+      .global-search {
+        width: 100%;
+      }
+
+      .global-results {
+        left: 0;
+        right: auto;
+        width: min(100%, calc(100vw - 20px));
+        max-height: min(460px, calc(100vh - 170px));
+      }
+
+      .global-result,
+      .restore-item {
+        grid-template-columns: 1fr;
+      }
+
+      .btn,
+      .small-btn,
+      .icon-btn,
+      .delete-btn,
+      input,
+      select {
+        min-height: 42px;
+      }
+
+      .data-top,
+      .section-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .data-actions,
+      .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .game-panel {
+        min-height: auto;
+      }
+
+      .game-records {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-game-root {
+        min-height: 420px;
+        padding: 12px;
+      }
+
+      .mini-game-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topbar {
+        gap: 8px;
+        padding: 8px;
+        background-position: left top;
+      }
+
+      .brand {
+        grid-row: 1;
+        min-height: 96px;
+        margin-top: 0;
+        align-content: end;
+      }
+
+      .top-actions {
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 8px;
+        width: 100%;
+        align-items: stretch;
+      }
+
+      .app-tabs {
+        grid-column: 1 / -1;
+        order: 1;
+        width: 100%;
+      }
+
+      .settings-wrap {
+        grid-column: 1;
+        order: 2;
+        width: 100%;
+      }
+
+      .settings-button {
+        width: 100%;
+        height: 52px;
+        min-height: 52px;
+      }
+
+      .now {
+        grid-column: 2;
+        order: 2;
+        width: 100%;
+        min-height: 52px;
+        justify-content: start;
+        padding: 7px 12px;
+      }
+
+      .global-search {
+        grid-column: 1 / -1;
+        order: 3;
+        max-width: none;
+      }
+
+      .calendar-shell {
+        padding: 8px;
+        overflow: hidden;
+      }
+
+      .calendar {
+        gap: 3px;
+      }
+
+      .weekday {
+        height: 28px;
+        font-size: 11px;
+        border-radius: 5px;
+      }
+
+      .day {
+        min-height: 54px;
+        aspect-ratio: auto;
+        gap: 2px;
+        padding: 5px 2px;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+
+      .day-count {
+        max-width: calc(100% - 2px);
+        min-height: 14px;
+        padding: 0 4px;
+        overflow: hidden;
+        font-size: 10px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .day-labels {
+        min-height: 0;
+        gap: 1px;
+        padding: 0;
+      }
+
+      .day-label {
+        padding: 1px 3px;
+        font-size: 9px;
+        line-height: 1.2;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .calendar-shell {
+        padding: 6px;
+      }
+
+      .calendar {
+        gap: 2px;
+      }
+
+      .day {
+        min-height: 46px;
+        padding: 4px 1px;
+        font-size: 11px;
+      }
+
+      .day-labels {
+        display: none;
+      }
+
+      .day-count {
+        min-height: 13px;
+        padding: 0 3px;
+        font-size: 9px;
+      }
     }
   </style>
 </head>
@@ -3111,18 +3927,28 @@
         <div class="brand-copy">
           <img class="brand-wordmark" src="assets/wollu-manager-wordmark.png" alt="월루매니저">
           <h1 class="sr-only">월루매니저</h1>
-          <p class="subtitle">일정, 발주, 품목, 재고, 장부, 거래처와 미니게임을 한 화면에서 관리합니다.</p>
+          <p class="subtitle">일정, 날씨, 발주, 품목, 재고, 장부, 거래처, 리포트와 미니게임을 한 화면에서 관리합니다.</p>
         </div>
       </div>
       <div class="top-actions">
         <div class="app-tabs" id="appTabs" data-active="planner" aria-label="화면 전환">
           <button class="btn ghost tab-button active" id="plannerTab" type="button">일정</button>
+          <button class="btn ghost tab-button" id="weatherTab" type="button">날씨</button>
           <button class="btn ghost tab-button" id="ordersTab" type="button">발주관리</button>
           <button class="btn ghost tab-button" id="productsTab" type="button">품목관리</button>
           <button class="btn ghost tab-button" id="inventoryTab" type="button">재고관리</button>
           <button class="btn ghost tab-button" id="ledgerTab" type="button">장부관리</button>
           <button class="btn ghost tab-button" id="partnersTab" type="button">거래처관리</button>
+          <button class="btn ghost tab-button" id="reportsTab" type="button">리포트</button>
           <button class="btn ghost tab-button" id="openGame" type="button">게임</button>
+        </div>
+        <div class="global-search">
+          <input id="globalSearch" type="search" maxlength="80" placeholder="전체 검색">
+          <button class="icon-btn global-clear" id="globalSearchClear" type="button" aria-label="전체 검색 지우기">&times;</button>
+          <div class="global-results" id="globalSearchResults" hidden>
+            <ul class="global-result-list" id="globalSearchList" aria-label="전체 검색 결과"></ul>
+            <p class="empty" id="globalSearchEmpty">검색 결과가 없습니다.</p>
+          </div>
         </div>
         <div class="settings-wrap">
           <button class="icon-btn settings-button" id="configToggle" type="button" aria-label="설정 열기" aria-expanded="false">⚙</button>
@@ -3141,8 +3967,14 @@
                 <button class="btn ghost" id="exportData" type="button">JSON 내보내기</button>
                 <button class="btn blue" id="importDataButton" type="button">JSON 가져오기</button>
               </div>
+              <div class="backup-status" id="backupStatus">백업 상태 확인 중</div>
+              <div class="backup-actions">
+                <button class="small-btn" id="restoreLastDeleted" type="button">최근 삭제 복구</button>
+                <button class="small-btn" id="clearDeletedHistory" type="button">복구 목록 비우기</button>
+              </div>
+              <ul class="restore-list" id="deletedList" aria-label="최근 삭제 항목"></ul>
               <div class="backup-note">
-                <p><strong>저장 방식</strong> 입력한 일정, 메모, 재고, 장부 데이터는 서버가 아니라 현재 브라우저에 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 삭제하면 내용이 사라질 수 있습니다.</p>
+                <p><strong>저장 방식</strong> 입력한 일정, 메모, 재고, 장부 데이터와 날씨 위치 설정은 서버가 아니라 현재 브라우저에 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 삭제하면 내용이 사라질 수 있습니다.</p>
                 <p><strong>백업 권장</strong> 중요한 데이터가 쌓이면 JSON 내보내기로 백업해 주세요. 다른 기기나 새 브라우저에서는 JSON 가져오기로 다시 불러올 수 있습니다.</p>
               </div>
               <div class="developer-info">
@@ -3151,6 +3983,22 @@
                 <p>문의 메일: <a href="mailto:wtkworks@naver.com">wtkworks@naver.com</a></p>
               </div>
               <input id="importData" type="file" accept="application/json" hidden>
+            </section>
+            <section class="config-section" aria-labelledby="csvConfigTitle">
+              <h2 class="config-title" id="csvConfigTitle">CSV 관리</h2>
+              <div class="compact-tool-row csv-actions">
+                <select id="csvDataset" aria-label="CSV 데이터 선택">
+                  <option value="inventory">재고</option>
+                  <option value="products">품목</option>
+                  <option value="orders">발주</option>
+                  <option value="ledger">장부</option>
+                  <option value="partners">거래처</option>
+                  <option value="transactions">수불이력</option>
+                </select>
+                <button class="btn ghost" id="exportCsv" type="button">CSV 내보내기</button>
+                <button class="btn blue" id="importCsvButton" type="button">CSV 가져오기</button>
+              </div>
+              <input id="importCsv" type="file" accept=".csv,text/csv" hidden>
             </section>
           </div>
         </div>
@@ -3355,6 +4203,62 @@
       </section>
     </section>
 
+    <section class="app-view" id="weatherView" hidden>
+      <section class="weather-layout">
+        <section class="panel" aria-labelledby="weatherTitle">
+          <div class="panel-header">
+            <h2 class="panel-title" id="weatherTitle">날씨</h2>
+            <span class="mini-game-status weather-status" id="weatherStatus">서울 기준</span>
+          </div>
+          <div class="panel-body">
+            <form class="weather-controls" id="weatherForm">
+              <label class="weather-location-field">
+                지역
+                <input id="weatherLocationInput" type="search" maxlength="60" placeholder="예: 서울, 부산, 제주">
+              </label>
+              <button class="btn blue" id="weatherSearch" type="submit">조회</button>
+              <button class="small-btn" id="weatherUseCurrent" type="button">내 위치</button>
+              <button class="small-btn" id="weatherRefresh" type="button">새로고침</button>
+            </form>
+
+            <div class="weather-current-card">
+              <section class="weather-now" aria-live="polite">
+                <div class="weather-icon" id="weatherIcon" aria-hidden="true">--</div>
+                <div class="weather-main">
+                  <p class="weather-place" id="weatherPlace">서울</p>
+                  <span class="weather-condition" id="weatherCondition">현재 날씨 정보가 없습니다.</span>
+                  <strong class="weather-temp-large" id="weatherTemperature">--</strong>
+                  <span class="weather-detail" id="weatherDetails">강수 -- · 구름 -- · 돌풍 --</span>
+                </div>
+              </section>
+
+              <div class="metric-grid weather-metrics" aria-label="현재 날씨 요약">
+                <div class="metric-card">
+                  <span class="metric-label">체감</span>
+                  <strong class="metric-value" id="weatherFeelsLike">--</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">습도</span>
+                  <strong class="metric-value" id="weatherHumidity">--</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">바람</span>
+                  <strong class="metric-value" id="weatherWind">--</strong>
+                </div>
+              </div>
+            </div>
+
+            <ul class="weather-forecast-list" id="weatherForecastList" aria-label="5일 날씨 예보"></ul>
+            <p class="empty" id="weatherEmpty">표시할 예보가 없습니다.</p>
+            <div class="weather-source" aria-label="날씨 데이터 출처">
+              <span>날씨 데이터: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span>
+              <span>위치 검색 데이터: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a></span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </section>
+
     <section class="app-view" id="ordersView" hidden>
       <section class="panel" aria-labelledby="ordersTitle">
         <div class="panel-header">
@@ -3376,6 +4280,18 @@
               <strong class="metric-value" id="orderDueCount">0</strong>
             </div>
           </div>
+
+          <section class="compact-tool" aria-labelledby="reorderTitle">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title" id="reorderTitle">자동 발주 제안</h3>
+                <span class="mini-game-status">최소 수량 이하 재고를 기준으로 추천합니다.</span>
+              </div>
+              <button class="small-btn" id="reorderRefresh" type="button">추천 갱신</button>
+            </div>
+            <ul class="management-list" id="reorderList" aria-label="자동 발주 제안 목록"></ul>
+            <p class="empty" id="reorderEmpty">현재 발주가 필요한 부족 재고가 없습니다.</p>
+          </section>
 
           <div class="management-grid">
             <form class="schedule-form management-form" id="orderForm">
@@ -3537,6 +4453,21 @@
             </div>
           </div>
 
+          <section class="compact-tool" aria-labelledby="scannerTitle">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title" id="scannerTitle">코드 스캔</h3>
+                <span class="mini-game-status" id="scanStatus">USB 스캐너 입력 또는 SKU 직접 입력</span>
+              </div>
+            </div>
+            <div class="compact-tool-row">
+              <input id="scanCode" type="search" maxlength="60" placeholder="SKU, 바코드, 품목명을 입력">
+              <button class="btn blue" id="scanFind" type="button">검색</button>
+              <button class="small-btn" id="scanInbound" type="button">+1 입고</button>
+              <button class="small-btn" id="scanOutbound" type="button">-1 출고</button>
+            </div>
+          </section>
+
           <section class="inventory-flow" aria-labelledby="inventoryFlowTitle">
             <div class="section-head">
               <div>
@@ -3595,6 +4526,18 @@
                 단가
                 <input id="inventoryPrice" type="number" min="0" step="100" value="0">
               </label>
+              <label>
+                로트
+                <input id="inventoryLot" type="text" maxlength="40" placeholder="예: LOT-202606">
+              </label>
+              <label>
+                시리얼
+                <input id="inventorySerial" type="text" maxlength="40" placeholder="예: SN-0001">
+              </label>
+              <label>
+                유통기한
+                <input id="inventoryExpiry" type="date">
+              </label>
               <label class="wide-field">
                 메모
                 <textarea id="inventoryMemo" maxlength="180" placeholder="거래처, 발주 주기, 주의사항"></textarea>
@@ -3619,6 +4562,17 @@
               <p class="empty" id="inventoryEmpty">등록된 재고가 없습니다.</p>
             </section>
           </div>
+
+          <section class="compact-tool" aria-labelledby="transactionTitle">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title" id="transactionTitle">최근 수불 이력</h3>
+                <span class="mini-game-status">입고, 출고, 이동, 삭제 기록을 자동으로 남깁니다.</span>
+              </div>
+            </div>
+            <ul class="transaction-list" id="inventoryTransactionList" aria-label="재고 수불 이력"></ul>
+            <p class="empty" id="inventoryTransactionEmpty">아직 기록된 수불 이력이 없습니다.</p>
+          </section>
         </div>
       </section>
     </section>
@@ -3795,6 +4749,75 @@
       </section>
     </section>
 
+    <section class="app-view" id="reportsView" hidden>
+      <section class="panel" aria-labelledby="reportsTitle">
+        <div class="panel-header">
+          <h2 class="panel-title" id="reportsTitle">리포트</h2>
+          <div class="print-actions">
+            <button class="small-btn" id="printReport" type="button">리포트 출력</button>
+            <button class="small-btn" id="printInventory" type="button">재고 출력</button>
+            <button class="small-btn" id="printOrders" type="button">발주 출력</button>
+            <button class="small-btn" id="shareReport" type="button">요약 공유</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="metric-grid report-metrics" aria-label="운영 요약">
+            <div class="metric-card">
+              <span class="metric-label">재고 평가액</span>
+              <strong class="metric-value" id="reportInventoryValue">0원</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">부족 재고</span>
+              <strong class="metric-value" id="reportLowStock">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">진행 발주</span>
+              <strong class="metric-value" id="reportOpenOrders">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">월 순이익</span>
+              <strong class="metric-value amount" id="reportMonthProfit">0원</strong>
+            </div>
+          </div>
+
+          <div class="report-grid">
+            <section class="compact-tool report-section" aria-labelledby="reportTransactionTitle">
+              <div class="section-head">
+                <h3 class="panel-title" id="reportTransactionTitle">최근 수불</h3>
+              </div>
+              <ul class="transaction-list" id="reportTransactionList" aria-label="최근 수불"></ul>
+              <p class="empty" id="reportTransactionEmpty">수불 이력이 없습니다.</p>
+            </section>
+
+            <section class="compact-tool report-section" aria-labelledby="reportReorderTitle">
+              <div class="section-head">
+                <h3 class="panel-title" id="reportReorderTitle">발주 추천</h3>
+              </div>
+              <ul class="management-list" id="reportReorderList" aria-label="발주 추천"></ul>
+              <p class="empty" id="reportReorderEmpty">추천할 부족 재고가 없습니다.</p>
+            </section>
+
+            <section class="compact-tool report-section" aria-labelledby="reportPartnerTitle">
+              <div class="section-head">
+                <h3 class="panel-title" id="reportPartnerTitle">거래처 잔액</h3>
+              </div>
+              <ul class="management-list" id="reportPartnerBalanceList" aria-label="거래처 잔액 상위"></ul>
+              <p class="empty" id="reportPartnerBalanceEmpty">잔액이 있는 거래처가 없습니다.</p>
+            </section>
+
+            <section class="compact-tool report-section" aria-labelledby="reportLedgerTitle">
+              <div class="section-head">
+                <h3 class="panel-title" id="reportLedgerTitle">월 장부 요약</h3>
+                <input id="reportMonth" type="month" aria-label="리포트 월 선택">
+              </div>
+              <ul class="transaction-list" id="reportLedgerSummary" aria-label="월 장부 요약"></ul>
+              <p class="empty" id="reportLedgerEmpty">선택한 월의 장부가 없습니다.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </section>
+
     <section class="app-view" id="gameView" hidden>
       <section class="panel game-panel" aria-labelledby="gameTitle">
         <div class="panel-header">
@@ -3802,6 +4825,13 @@
           <button class="btn ghost" id="closeGame" type="button">이전으로 돌아가기(Tab)</button>
         </div>
         <div class="panel-body">
+          <section class="game-record-panel" aria-labelledby="gameRecordTitle">
+            <div class="section-head">
+              <h3 class="panel-title" id="gameRecordTitle">게임 기록</h3>
+              <button class="small-btn" id="resumeLastGame" type="button">최근 게임</button>
+            </div>
+            <ul class="game-records" id="gameRecords" aria-label="게임 기록 요약"></ul>
+          </section>
           <div class="game-shell">
             <nav class="game-menu" id="gameMenu" aria-label="게임 선택"></nav>
             <section class="mini-game-root" id="miniGameRoot" aria-live="polite"></section>
@@ -3851,11 +4881,16 @@
       products: "schedulerProducts",
       inventory: "schedulerInventory",
       inventoryFlow: "schedulerInventoryFlow",
+      inventoryTransactions: "wolluInventoryTransactions",
       ledger: "schedulerLedger",
       partners: "schedulerPartners",
       theme: "schedulerThemeMode",
+      weatherLocation: "wolluWeatherLocation",
       introSeen: "wolluIntroSeen",
-      arcadeRecords: "wolluArcadeRecords"
+      arcadeRecords: "wolluArcadeRecords",
+      deletedItems: "wolluDeletedItems",
+      backupMeta: "wolluBackupMeta",
+      activeMiniGame: "wolluActiveMiniGame"
     };
 
     const categoryLabels = {
@@ -3904,6 +4939,103 @@
       cancelled: "취소"
     };
 
+    const inventoryActionLabels = {
+      in: "입고",
+      out: "출고",
+      move: "이동",
+      adjust: "조정",
+      delete: "삭제"
+    };
+
+    const csvDatasets = {
+      inventory: {
+        label: "재고",
+        fields: ["name", "sku", "category", "location", "qty", "min", "unit", "price", "lotNumber", "serialNumber", "expiryDate", "memo"]
+      },
+      products: {
+        label: "품목",
+        fields: ["name", "sku", "category", "unit", "price", "memo"]
+      },
+      orders: {
+        label: "발주",
+        fields: ["partnerName", "itemName", "sku", "unit", "qty", "unitPrice", "orderDate", "dueDate", "status", "memo"]
+      },
+      ledger: {
+        label: "장부",
+        fields: ["date", "type", "amount", "category", "account", "partner", "memo"]
+      },
+      partners: {
+        label: "거래처",
+        fields: ["name", "type", "contact", "phone", "email", "bizNo", "lastDate", "balance", "address", "memo"]
+      },
+      transactions: {
+        label: "수불이력",
+        fields: ["date", "type", "name", "sku", "qty", "unit", "fromLocation", "toLocation", "partner", "memo"]
+      }
+    };
+
+    const defaultWeatherLocation = {
+      name: "서울",
+      latitude: 37.5665,
+      longitude: 126.978,
+      timezone: "Asia/Seoul",
+      country: "대한민국",
+      admin1: "서울특별시"
+    };
+
+    const weatherLocationAliases = {
+      서울: { name: "서울", latitude: 37.5665, longitude: 126.978, admin1: "서울특별시" },
+      부산: { name: "부산", latitude: 35.1796, longitude: 129.0756, admin1: "부산광역시" },
+      대구: { name: "대구", latitude: 35.8714, longitude: 128.6014, admin1: "대구광역시" },
+      인천: { name: "인천", latitude: 37.4563, longitude: 126.7052, admin1: "인천광역시" },
+      광주: { name: "광주", latitude: 35.1595, longitude: 126.8526, admin1: "광주광역시" },
+      대전: { name: "대전", latitude: 36.3504, longitude: 127.3845, admin1: "대전광역시" },
+      울산: { name: "울산", latitude: 35.5384, longitude: 129.3114, admin1: "울산광역시" },
+      세종: { name: "세종", latitude: 36.48, longitude: 127.289, admin1: "세종특별자치시" },
+      제주: { name: "제주", latitude: 33.4996, longitude: 126.5312, admin1: "제주특별자치도" },
+      수원: { name: "수원", latitude: 37.2636, longitude: 127.0286, admin1: "경기도" },
+      고양: { name: "고양", latitude: 37.6584, longitude: 126.832, admin1: "경기도" },
+      용인: { name: "용인", latitude: 37.2411, longitude: 127.1776, admin1: "경기도" },
+      성남: { name: "성남", latitude: 37.42, longitude: 127.1265, admin1: "경기도" },
+      청주: { name: "청주", latitude: 36.6424, longitude: 127.489, admin1: "충청북도" },
+      천안: { name: "천안", latitude: 36.8151, longitude: 127.1139, admin1: "충청남도" },
+      전주: { name: "전주", latitude: 35.8242, longitude: 127.148, admin1: "전라북도" },
+      창원: { name: "창원", latitude: 35.2285, longitude: 128.6811, admin1: "경상남도" },
+      포항: { name: "포항", latitude: 36.019, longitude: 129.3435, admin1: "경상북도" },
+      김해: { name: "김해", latitude: 35.2281, longitude: 128.8894, admin1: "경상남도" }
+    };
+
+    const weatherCodeMeta = {
+      0: ["맑음", "☀"],
+      1: ["대체로 맑음", "🌤"],
+      2: ["구름 조금", "⛅"],
+      3: ["흐림", "☁"],
+      45: ["안개", "🌫"],
+      48: ["서리 안개", "🌫"],
+      51: ["약한 이슬비", "🌦"],
+      53: ["이슬비", "🌦"],
+      55: ["강한 이슬비", "🌧"],
+      56: ["약한 어는 이슬비", "🌧"],
+      57: ["어는 이슬비", "🌧"],
+      61: ["약한 비", "🌧"],
+      63: ["비", "🌧"],
+      65: ["강한 비", "🌧"],
+      66: ["약한 어는 비", "🌧"],
+      67: ["어는 비", "🌧"],
+      71: ["약한 눈", "🌨"],
+      73: ["눈", "🌨"],
+      75: ["강한 눈", "❄"],
+      77: ["눈날림", "🌨"],
+      80: ["약한 소나기", "🌦"],
+      81: ["소나기", "🌧"],
+      82: ["강한 소나기", "⛈"],
+      85: ["약한 눈 소나기", "🌨"],
+      86: ["눈 소나기", "❄"],
+      95: ["뇌우", "⛈"],
+      96: ["우박 동반 뇌우", "⛈"],
+      99: ["강한 우박 동반 뇌우", "⛈"]
+    };
+
     const defaultInventoryFlow = {
       nodes: [
         { id: "flow-site", name: "현장", x: 14, y: 38 },
@@ -3945,13 +5077,22 @@
       products: normalizeProducts(load(STORAGE.products, [])),
       inventory: normalizeInventory(load(STORAGE.inventory, [])),
       inventoryFlow: normalizeInventoryFlow(load(STORAGE.inventoryFlow, defaultInventoryFlow)),
+      inventoryTransactions: normalizeInventoryTransactions(load(STORAGE.inventoryTransactions, [])),
       ledger: normalizeLedger(load(STORAGE.ledger, [])),
       partners: normalizePartners(load(STORAGE.partners, [])),
       arcadeRecords: normalizeArcadeRecords(load(STORAGE.arcadeRecords, {})),
+      deletedItems: normalizeDeletedItems(load(STORAGE.deletedItems, [])),
+      backupMeta: normalizeBackupMeta(load(STORAGE.backupMeta, {})),
       visibleDate: new Date(),
       selectedDate: new Date(),
       viewMode: "month",
       themeMode: load(STORAGE.theme, "system"),
+      weatherLocation: normalizeWeatherLocation(load(STORAGE.weatherLocation, defaultWeatherLocation)),
+      weatherData: null,
+      weatherLoading: false,
+      weatherError: "",
+      weatherLastUpdated: "",
+      globalSearchQuery: "",
       searchQuery: "",
       categoryFilter: "all",
       calendarProfile: "business",
@@ -3973,8 +5114,11 @@
       ledgerMonth: toMonthKey(new Date()),
       partnerQuery: "",
       partnerFilter: "all",
+      partnerDetailId: "",
+      scanCode: "",
+      reportMonth: toMonthKey(new Date()),
       returnViewBeforeGame: "planner",
-      activeMiniGame: "sliding",
+      activeMiniGame: load(STORAGE.activeMiniGame, "sliding"),
       arcade: {},
       gameBoard: Array(9).fill(""),
       gamePlacedTurns: Array(9).fill(null),
@@ -3989,19 +5133,28 @@
 
     const els = {
       plannerView: document.querySelector("#plannerView"),
+      weatherView: document.querySelector("#weatherView"),
       ordersView: document.querySelector("#ordersView"),
       productView: document.querySelector("#productView"),
       inventoryView: document.querySelector("#inventoryView"),
       ledgerView: document.querySelector("#ledgerView"),
       partnersView: document.querySelector("#partnersView"),
+      reportsView: document.querySelector("#reportsView"),
       gameView: document.querySelector("#gameView"),
       appTabs: document.querySelector("#appTabs"),
+      globalSearch: document.querySelector("#globalSearch"),
+      globalSearchClear: document.querySelector("#globalSearchClear"),
+      globalSearchResults: document.querySelector("#globalSearchResults"),
+      globalSearchList: document.querySelector("#globalSearchList"),
+      globalSearchEmpty: document.querySelector("#globalSearchEmpty"),
       plannerTab: document.querySelector("#plannerTab"),
+      weatherTab: document.querySelector("#weatherTab"),
       ordersTab: document.querySelector("#ordersTab"),
       productsTab: document.querySelector("#productsTab"),
       inventoryTab: document.querySelector("#inventoryTab"),
       ledgerTab: document.querySelector("#ledgerTab"),
       partnersTab: document.querySelector("#partnersTab"),
+      reportsTab: document.querySelector("#reportsTab"),
       openGame: document.querySelector("#openGame"),
       configToggle: document.querySelector("#configToggle"),
       configPanel: document.querySelector("#configPanel"),
@@ -4039,6 +5192,14 @@
       exportData: document.querySelector("#exportData"),
       importDataButton: document.querySelector("#importDataButton"),
       importData: document.querySelector("#importData"),
+      backupStatus: document.querySelector("#backupStatus"),
+      restoreLastDeleted: document.querySelector("#restoreLastDeleted"),
+      clearDeletedHistory: document.querySelector("#clearDeletedHistory"),
+      deletedList: document.querySelector("#deletedList"),
+      csvDataset: document.querySelector("#csvDataset"),
+      exportCsv: document.querySelector("#exportCsv"),
+      importCsvButton: document.querySelector("#importCsvButton"),
+      importCsv: document.querySelector("#importCsv"),
       todayList: document.querySelector("#todayList"),
       todayEmpty: document.querySelector("#todayEmpty"),
       goToday: document.querySelector("#goToday"),
@@ -4093,6 +5254,9 @@
       orderOpenCount: document.querySelector("#orderOpenCount"),
       orderTotalAmount: document.querySelector("#orderTotalAmount"),
       orderDueCount: document.querySelector("#orderDueCount"),
+      reorderRefresh: document.querySelector("#reorderRefresh"),
+      reorderList: document.querySelector("#reorderList"),
+      reorderEmpty: document.querySelector("#reorderEmpty"),
       productForm: document.querySelector("#productForm"),
       productName: document.querySelector("#productName"),
       productSku: document.querySelector("#productSku"),
@@ -4117,7 +5281,15 @@
       inventoryMin: document.querySelector("#inventoryMin"),
       inventoryUnit: document.querySelector("#inventoryUnit"),
       inventoryPrice: document.querySelector("#inventoryPrice"),
+      inventoryLot: document.querySelector("#inventoryLot"),
+      inventorySerial: document.querySelector("#inventorySerial"),
+      inventoryExpiry: document.querySelector("#inventoryExpiry"),
       inventoryMemo: document.querySelector("#inventoryMemo"),
+      scanCode: document.querySelector("#scanCode"),
+      scanFind: document.querySelector("#scanFind"),
+      scanInbound: document.querySelector("#scanInbound"),
+      scanOutbound: document.querySelector("#scanOutbound"),
+      scanStatus: document.querySelector("#scanStatus"),
       inventorySearch: document.querySelector("#inventorySearch"),
       inventoryFilter: document.querySelector("#inventoryFilter"),
       inventoryClear: document.querySelector("#inventoryClear"),
@@ -4126,6 +5298,8 @@
       inventoryItemCount: document.querySelector("#inventoryItemCount"),
       inventoryTotalValue: document.querySelector("#inventoryTotalValue"),
       inventoryLowCount: document.querySelector("#inventoryLowCount"),
+      inventoryTransactionList: document.querySelector("#inventoryTransactionList"),
+      inventoryTransactionEmpty: document.querySelector("#inventoryTransactionEmpty"),
       flowReset: document.querySelector("#flowReset"),
       flowNodeName: document.querySelector("#flowNodeName"),
       flowAddNode: document.querySelector("#flowAddNode"),
@@ -4171,7 +5345,42 @@
       partnerEmpty: document.querySelector("#partnerEmpty"),
       partnerCount: document.querySelector("#partnerCount"),
       partnerCustomerCount: document.querySelector("#partnerCustomerCount"),
-      partnerBalanceTotal: document.querySelector("#partnerBalanceTotal")
+      partnerBalanceTotal: document.querySelector("#partnerBalanceTotal"),
+      reportInventoryValue: document.querySelector("#reportInventoryValue"),
+      reportLowStock: document.querySelector("#reportLowStock"),
+      reportOpenOrders: document.querySelector("#reportOpenOrders"),
+      reportMonthProfit: document.querySelector("#reportMonthProfit"),
+      reportTransactionList: document.querySelector("#reportTransactionList"),
+      reportTransactionEmpty: document.querySelector("#reportTransactionEmpty"),
+      reportReorderList: document.querySelector("#reportReorderList"),
+      reportReorderEmpty: document.querySelector("#reportReorderEmpty"),
+      reportPartnerBalanceList: document.querySelector("#reportPartnerBalanceList"),
+      reportPartnerBalanceEmpty: document.querySelector("#reportPartnerBalanceEmpty"),
+      reportMonth: document.querySelector("#reportMonth"),
+      reportLedgerSummary: document.querySelector("#reportLedgerSummary"),
+      reportLedgerEmpty: document.querySelector("#reportLedgerEmpty"),
+      printReport: document.querySelector("#printReport"),
+      printInventory: document.querySelector("#printInventory"),
+      printOrders: document.querySelector("#printOrders"),
+      shareReport: document.querySelector("#shareReport"),
+      resumeLastGame: document.querySelector("#resumeLastGame"),
+      gameRecords: document.querySelector("#gameRecords"),
+      weatherForm: document.querySelector("#weatherForm"),
+      weatherLocationInput: document.querySelector("#weatherLocationInput"),
+      weatherSearch: document.querySelector("#weatherSearch"),
+      weatherUseCurrent: document.querySelector("#weatherUseCurrent"),
+      weatherRefresh: document.querySelector("#weatherRefresh"),
+      weatherStatus: document.querySelector("#weatherStatus"),
+      weatherIcon: document.querySelector("#weatherIcon"),
+      weatherPlace: document.querySelector("#weatherPlace"),
+      weatherCondition: document.querySelector("#weatherCondition"),
+      weatherTemperature: document.querySelector("#weatherTemperature"),
+      weatherDetails: document.querySelector("#weatherDetails"),
+      weatherFeelsLike: document.querySelector("#weatherFeelsLike"),
+      weatherHumidity: document.querySelector("#weatherHumidity"),
+      weatherWind: document.querySelector("#weatherWind"),
+      weatherForecastList: document.querySelector("#weatherForecastList"),
+      weatherEmpty: document.querySelector("#weatherEmpty")
     };
 
     const themeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -4247,6 +5456,10 @@
       "물", "업무", "아이디어", "완료", "시작"
     ];
 
+    function normalizeMiniGameId(gameId) {
+      return miniGames.some((game) => game.id === gameId) ? gameId : "sliding";
+    }
+
     const fixedCalendarLabels = {
       "01-01": [{ text: "신정", type: "holiday" }],
       "03-01": [{ text: "삼일절", type: "holiday" }],
@@ -4290,7 +5503,40 @@
     }
 
     function save(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
+      try {
+        if (typeof localStorage === "undefined") return;
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // 저장소가 차단된 환경에서도 앱 조작 자체는 계속 가능하게 둡니다.
+      }
+    }
+
+    function normalizeDeletedItems(items) {
+      return (Array.isArray(items) ? items : [])
+        .filter((item) => item && item.type && item.data)
+        .map((item) => ({
+          id: item.id || createId(),
+          type: String(item.type),
+          label: String(item.label || "삭제 항목").slice(0, 80),
+          data: item.data,
+          deletedAt: item.deletedAt || new Date().toISOString()
+        }))
+        .slice(0, 12);
+    }
+
+    function normalizeBackupMeta(meta) {
+      return {
+        lastBackupAt: meta?.lastBackupAt || ""
+      };
+    }
+
+    function saveDeletedItems() {
+      state.deletedItems = normalizeDeletedItems(state.deletedItems);
+      save(STORAGE.deletedItems, state.deletedItems);
+    }
+
+    function saveBackupMeta() {
+      save(STORAGE.backupMeta, state.backupMeta);
     }
 
     function normalizeArcadeRecords(records) {
@@ -4329,6 +5575,7 @@
         updatedAt: new Date().toISOString()
       };
       saveArcadeRecords();
+      renderGameRecords();
       return true;
     }
 
@@ -4422,9 +5669,30 @@
         min: Math.max(0, normalizeNumber(item.min)),
         unit: String(item.unit || "개").slice(0, 12),
         price: Math.max(0, normalizeNumber(item.price)),
+        lotNumber: String(item.lotNumber || item.lot || "").slice(0, 40),
+        serialNumber: String(item.serialNumber || item.serial || "").slice(0, 40),
+        expiryDate: String(item.expiryDate || item.expiry || "").slice(0, 10),
         memo: String(item.memo || "").slice(0, 180),
         createdAt: item.createdAt || new Date().toISOString()
       }));
+    }
+
+    function normalizeInventoryTransactions(rawTransactions) {
+      return (Array.isArray(rawTransactions) ? rawTransactions : []).map((transaction) => ({
+        id: transaction.id || createId(),
+        date: transaction.date || transaction.createdAt || new Date().toISOString(),
+        type: inventoryActionLabels[transaction.type] ? transaction.type : "adjust",
+        itemId: String(transaction.itemId || ""),
+        name: String(transaction.name || "이름 없는 품목").slice(0, 60),
+        sku: String(transaction.sku || "").slice(0, 32),
+        qty: Math.max(0, normalizeNumber(transaction.qty)),
+        unit: String(transaction.unit || "개").slice(0, 12),
+        fromLocation: String(transaction.fromLocation || "").slice(0, 40),
+        toLocation: String(transaction.toLocation || "").slice(0, 40),
+        partner: String(transaction.partner || "").slice(0, 60),
+        memo: String(transaction.memo || "").slice(0, 180),
+        createdAt: transaction.createdAt || transaction.date || new Date().toISOString()
+      })).filter((transaction) => transaction.qty > 0);
     }
 
     function normalizeProducts(rawProducts) {
@@ -4523,6 +5791,11 @@
 
     function saveInventoryFlow() {
       save(STORAGE.inventoryFlow, state.inventoryFlow);
+    }
+
+    function saveInventoryTransactions() {
+      state.inventoryTransactions = state.inventoryTransactions.slice(0, 500);
+      save(STORAGE.inventoryTransactions, state.inventoryTransactions);
     }
 
     function saveLedger() {
@@ -4719,6 +5992,140 @@
       playBeep();
     }
 
+    function confirmAction(message) {
+      return window.confirm(message);
+    }
+
+    function rememberDeletedItem(type, label, data) {
+      state.deletedItems.unshift({
+        id: createId(),
+        type,
+        label,
+        data: JSON.parse(JSON.stringify(data)),
+        deletedAt: new Date().toISOString()
+      });
+      saveDeletedItems();
+      renderSafetyPanel();
+    }
+
+    function hasUserData() {
+      return Boolean(
+        state.notes.length ||
+        state.orders.length ||
+        state.products.length ||
+        state.inventory.length ||
+        state.ledger.length ||
+        state.partners.length ||
+        state.inventoryTransactions.length ||
+        Object.values(state.schedules).some((list) => list.length)
+      );
+    }
+
+    function getBackupAgeDays() {
+      const saved = new Date(state.backupMeta.lastBackupAt || "");
+      if (Number.isNaN(saved.getTime())) return null;
+      return Math.floor((Date.now() - saved.getTime()) / 86400000);
+    }
+
+    function renderSafetyPanel() {
+      if (!els.backupStatus) return;
+      const age = getBackupAgeDays();
+      const due = age === null || age >= 7;
+      els.backupStatus.classList.toggle("due", due && hasUserData());
+      els.backupStatus.textContent = age === null
+        ? "아직 백업 기록이 없습니다. 데이터가 쌓이면 JSON 백업을 저장해 주세요."
+        : `마지막 JSON 백업: ${age === 0 ? "오늘" : `${age}일 전`}`;
+
+      els.deletedList.innerHTML = "";
+      els.restoreLastDeleted.disabled = !state.deletedItems.length;
+      els.clearDeletedHistory.disabled = !state.deletedItems.length;
+      state.deletedItems.slice(0, 5).forEach((entry) => {
+        const item = document.createElement("li");
+        item.className = "restore-item";
+        const when = new Date(entry.deletedAt);
+        const dateText = Number.isNaN(when.getTime())
+          ? ""
+          : `${toDateKey(when)} ${pad(when.getHours())}:${pad(when.getMinutes())}`;
+        const main = document.createElement("div");
+        main.append(
+          textNode("div", "restore-title", entry.label),
+          textNode("div", "data-meta", [entry.type, dateText].filter(Boolean).join(" · "))
+        );
+        const restore = document.createElement("button");
+        restore.className = "small-btn";
+        restore.type = "button";
+        restore.textContent = "복구";
+        restore.addEventListener("click", () => restoreDeletedItem(entry.id));
+        item.append(main, restore);
+        els.deletedList.append(item);
+      });
+    }
+
+    function restoreDeletedItem(entryId = state.deletedItems[0]?.id) {
+      const entry = state.deletedItems.find((item) => item.id === entryId);
+      if (!entry) return;
+      const data = JSON.parse(JSON.stringify(entry.data));
+
+      if (entry.type === "schedule") {
+        const key = data.sourceKey || toDateKey(new Date());
+        state.schedules[key] = state.schedules[key] || [];
+        if (!state.schedules[key].some((schedule) => schedule.id === data.schedule.id)) {
+          state.schedules[key].push(data.schedule);
+        }
+        saveSchedules();
+        renderAllScheduleViews();
+      } else if (entry.type === "note") {
+        if (!state.notes.some((note) => note.id === data.note.id)) state.notes.unshift(data.note);
+        save(STORAGE.notes, state.notes);
+        renderNotes();
+      } else if (entry.type === "product") {
+        if (!state.products.some((product) => product.id === data.product.id)) state.products.unshift(data.product);
+        saveProducts();
+        renderProducts();
+      } else if (entry.type === "order") {
+        if (!state.orders.some((order) => order.id === data.order.id)) state.orders.unshift(data.order);
+        saveOrders();
+        renderOrders();
+        renderReports();
+      } else if (entry.type === "inventory") {
+        if (!state.inventory.some((item) => item.id === data.item.id)) state.inventory.unshift(data.item);
+        saveInventory();
+        renderInventory();
+        renderProducts();
+        renderReports();
+      } else if (entry.type === "ledger") {
+        if (!state.ledger.some((ledger) => ledger.id === data.entry.id)) state.ledger.unshift(data.entry);
+        saveLedger();
+        renderLedger();
+        renderReports();
+      } else if (entry.type === "partner") {
+        if (!state.partners.some((partner) => partner.id === data.partner.id)) state.partners.unshift(data.partner);
+        savePartners();
+        renderPartners();
+        renderReports();
+      }
+
+      state.deletedItems = state.deletedItems.filter((item) => item.id !== entry.id);
+      saveDeletedItems();
+      renderSafetyPanel();
+      renderGlobalSearch();
+      showToast("복구 완료", `${entry.label} 항목을 되돌렸습니다.`);
+    }
+
+    function clearDeletedHistory() {
+      if (!state.deletedItems.length) return;
+      if (!confirmAction("최근 삭제 복구 목록을 비울까요? 이미 삭제된 데이터는 되돌릴 수 없습니다.")) return;
+      state.deletedItems = [];
+      saveDeletedItems();
+      renderSafetyPanel();
+    }
+
+    function checkBackupReminder() {
+      const age = getBackupAgeDays();
+      if (!hasUserData() || (age !== null && age < 7)) return;
+      window.setTimeout(() => showToast("백업 권장", "최근 JSON 백업 기록이 오래됐습니다. 설정에서 백업을 저장해 주세요."), 900);
+    }
+
     function showIntroModal() {
       if (!els.introModal) return;
       if (load(STORAGE.introSeen, false)) return;
@@ -4772,9 +6179,12 @@
         button.setAttribute("aria-label", "메모 삭제");
         button.textContent = "×";
         button.addEventListener("click", () => {
+          if (!confirmAction("이 메모를 삭제할까요?")) return;
+          rememberDeletedItem("note", `메모 · ${note.text.slice(0, 28)}`, { note });
           state.notes = state.notes.filter((itemNote) => itemNote.id !== note.id);
           save(STORAGE.notes, state.notes);
           renderNotes();
+          renderGlobalSearch();
         });
 
         item.append(text, button);
@@ -4796,6 +6206,7 @@
       save(STORAGE.notes, state.notes);
       els.noteText.value = "";
       renderNotes();
+      renderGlobalSearch();
     }
 
     function matchesRepeat(sourceKey, schedule, dateKey) {
@@ -5357,10 +6768,15 @@
     }
 
     function deleteProduct(productId) {
+      const product = state.products.find((candidate) => candidate.id === productId);
+      if (!product) return;
+      if (!confirmAction(`${product.name} 품목을 삭제할까요?`)) return;
+      rememberDeletedItem("product", `품목 · ${product.name}`, { product });
       state.products = state.products.filter((product) => product.id !== productId);
       if (state.editingProduct === productId) resetProductForm();
       saveProducts();
       renderProducts();
+      renderGlobalSearch();
     }
 
     function renderOrderSelectors() {
@@ -5412,7 +6828,12 @@
       els.orderItemName.value = item.name;
       els.orderItemSku.value = item.sku;
       els.orderUnit.value = item.unit;
-      els.orderUnitPrice.value = item.price;
+      els.orderUnitPrice.value = getRecentUnitPriceForItem(item);
+      const vendor = getPreferredVendorForItem(item);
+      if (vendor && !els.orderPartnerSelect.value) {
+        els.orderPartnerSelect.value = vendor.id;
+        els.orderPartnerCustom.value = vendor.name;
+      }
     }
 
     function renderOrders() {
@@ -5437,6 +6858,151 @@
 
       els.orderEmpty.style.display = filtered.length ? "none" : "block";
       filtered.forEach((order) => els.orderList.append(createOrderCard(order)));
+      renderReorderSuggestions();
+    }
+
+    function getDefaultVendor() {
+      return state.partners.find((partner) => partner.type === "vendor") || state.partners[0] || null;
+    }
+
+    function getRecentOrdersForItem(item) {
+      const key = getProductIdentityKey(item);
+      return state.orders
+        .filter((order) => getProductIdentityKey(order) === key)
+        .sort((a, b) => b.orderDate.localeCompare(a.orderDate) || b.createdAt.localeCompare(a.createdAt));
+    }
+
+    function getRecentOutboundQty(item, days = 30) {
+      const key = getProductIdentityKey(item);
+      const since = Date.now() - days * 86400000;
+      return state.inventoryTransactions
+        .filter((transaction) => {
+          const date = new Date(transaction.date || transaction.createdAt);
+          if (Number.isNaN(date.getTime()) || date.getTime() < since) return false;
+          if (!["out", "delete"].includes(transaction.type)) return false;
+          return getProductIdentityKey(transaction) === key;
+        })
+        .reduce((sum, transaction) => sum + transaction.qty, 0);
+    }
+
+    function getSmartReorderQty(item) {
+      const shortage = Math.max(0, item.min - item.qty);
+      const restockTarget = Math.max(0, item.min * 2 - item.qty);
+      const recentOutbound = getRecentOutboundQty(item, 30);
+      const demandTarget = Math.ceil(recentOutbound * 1.2);
+      return Math.max(1, shortage, restockTarget, demandTarget);
+    }
+
+    function getPreferredVendorForItem(item) {
+      const recentOrder = getRecentOrdersForItem(item)[0];
+      if (recentOrder?.partnerId || recentOrder?.partnerName) {
+        return state.partners.find((partner) => partner.id === recentOrder.partnerId)
+          || state.partners.find((partner) => normalizePartnerName(partner.name) === normalizePartnerName(recentOrder.partnerName))
+          || null;
+      }
+      return getDefaultVendor();
+    }
+
+    function getRecentUnitPriceForItem(item) {
+      const recentOrder = getRecentOrdersForItem(item).find((order) => order.unitPrice > 0);
+      return recentOrder?.unitPrice || item.price || 0;
+    }
+
+    function getReorderSuggestions() {
+      return state.inventory
+        .filter(isInventoryLow)
+        .map((item) => {
+          const recommendedQty = getSmartReorderQty(item);
+          const openOrder = state.orders.find((order) => (
+            order.status === "open" &&
+            getProductIdentityKey(order) === getProductIdentityKey(item)
+          ));
+          return { item, recommendedQty, openOrder, recentOutbound: getRecentOutboundQty(item, 30) };
+        })
+        .sort((a, b) => (a.item.qty - a.item.min) - (b.item.qty - b.item.min) || a.item.name.localeCompare(b.item.name, "ko-KR"));
+    }
+
+    function createReorderCard(suggestion, options = {}) {
+      const { item, recommendedQty, openOrder, recentOutbound } = suggestion;
+      const card = document.createElement("li");
+      card.className = "data-card low";
+
+      const top = document.createElement("div");
+      top.className = "data-top";
+      const main = document.createElement("div");
+      main.className = "data-main";
+      main.append(
+        textNode("div", "data-title", item.name),
+        textNode("div", "data-meta", [
+          item.sku ? `SKU ${item.sku}` : "SKU 없음",
+          item.location || "위치 없음",
+          `현재 ${item.qty.toLocaleString("ko-KR")}${item.unit}`,
+          `최소 ${item.min.toLocaleString("ko-KR")}${item.unit}`
+        ].join(" · "))
+      );
+      top.append(main, createStatusBadge(openOrder ? "발주 진행중" : "추천", openOrder ? "neutral" : "low"));
+
+      const meta = document.createElement("div");
+      meta.className = "data-meta";
+      meta.append(
+        textNode("span", "amount", `추천 ${recommendedQty.toLocaleString("ko-KR")}${item.unit}`),
+        textNode("span", "", `예상 ${formatMoney(recommendedQty * getRecentUnitPriceForItem(item))}`),
+        textNode("span", "", `30일 출고 ${recentOutbound.toLocaleString("ko-KR")}${item.unit}`)
+      );
+
+      const actions = document.createElement("div");
+      actions.className = "data-actions";
+      const create = document.createElement("button");
+      create.className = "small-btn";
+      create.type = "button";
+      create.textContent = openOrder ? "추가 발주" : "발주 생성";
+      create.addEventListener("click", () => createOrderFromSuggestion(item.id, recommendedQty));
+      actions.append(create);
+
+      card.append(top, meta);
+      if (!options.readOnly) card.append(actions);
+      return card;
+    }
+
+    function renderReorderSuggestions() {
+      if (!els.reorderList) return;
+      const suggestions = getReorderSuggestions();
+      els.reorderList.innerHTML = "";
+      els.reorderEmpty.style.display = suggestions.length ? "none" : "block";
+      suggestions.forEach((suggestion) => els.reorderList.append(createReorderCard(suggestion)));
+    }
+
+    function createOrderFromSuggestion(itemId, recommendedQty) {
+      const item = state.inventory.find((candidate) => candidate.id === itemId);
+      if (!item) return;
+      const vendor = getPreferredVendorForItem(item);
+      const todayKey = toDateKey(new Date());
+      const dueDate = toDateKey(addDays(new Date(), 7));
+      const qty = Math.max(1, normalizeNumber(recommendedQty, item.min || 1));
+
+      const order = {
+        id: createId(),
+        partnerId: vendor?.id || "",
+        partnerName: vendor?.name || "거래처 없음",
+        productId: findProductByIdentity(item)?.id || "",
+        inventoryId: item.id,
+        itemName: item.name,
+        sku: item.sku,
+        unit: item.unit,
+        qty,
+        unitPrice: getRecentUnitPriceForItem(item),
+        orderDate: todayKey,
+        dueDate,
+        status: "open",
+        memo: "자동 발주 제안에서 생성",
+        createdAt: new Date().toISOString()
+      };
+
+      state.orders.unshift(order);
+      saveOrders();
+      renderOrders();
+      renderReports();
+      showToast("발주 생성", `${item.name} ${qty.toLocaleString("ko-KR")}${item.unit} 발주를 추가했습니다.`);
     }
 
     function createOrderCard(order) {
@@ -5572,6 +7138,7 @@
       resetOrderForm();
       renderOrders();
       renderProducts();
+      renderReports();
     }
 
     function editOrder(orderId) {
@@ -5595,10 +7162,16 @@
     }
 
     function deleteOrder(orderId) {
+      const target = state.orders.find((order) => order.id === orderId);
+      if (!target) return;
+      if (!confirmAction(`${target.itemName} 발주를 삭제할까요?`)) return;
+      rememberDeletedItem("order", `발주 · ${target.itemName}`, { order: target });
       state.orders = state.orders.filter((order) => order.id !== orderId);
       if (state.editingOrder === orderId) resetOrderForm();
       saveOrders();
       renderOrders();
+      renderReports();
+      renderGlobalSearch();
     }
 
     function setOrderStatus(orderId, status) {
@@ -5607,6 +7180,7 @@
       order.status = orderStatusLabels[status] ? status : "open";
       saveOrders();
       renderOrders();
+      renderReports();
     }
 
     function receiveOrder(orderId) {
@@ -5624,6 +7198,9 @@
         min: 0,
         unit: order.unit,
         price: order.unitPrice,
+        lotNumber: "",
+        serialNumber: "",
+        expiryDate: "",
         memo: `발주 입고 · ${order.partnerName}`,
         createdAt: new Date().toISOString()
       };
@@ -5638,17 +7215,81 @@
         state.inventory.unshift(draft);
       }
       order.status = "received";
+      recordInventoryTransaction("in", existing || draft, draft.qty, {
+        toLocation: draft.location,
+        partner: order.partnerName,
+        memo: "발주 입고"
+      });
       upsertProductAndSave(order);
       saveInventory();
       saveOrders();
       renderInventory();
       renderOrders();
       renderProducts();
+      renderReports();
       showToast("입고 완료", `${order.itemName} ${order.qty.toLocaleString("ko-KR")}${order.unit} 입고 처리했습니다.`);
     }
 
     function isInventoryLow(item) {
       return item.min > 0 && item.qty <= item.min;
+    }
+
+    function recordInventoryTransaction(type, item, qty, options = {}) {
+      const amount = Math.max(0, normalizeNumber(qty));
+      if (!item || !amount) return;
+
+      state.inventoryTransactions.unshift({
+        id: createId(),
+        date: new Date().toISOString(),
+        type: inventoryActionLabels[type] ? type : "adjust",
+        itemId: item.id || "",
+        name: item.name || item.itemName || "이름 없는 품목",
+        sku: item.sku || "",
+        qty: amount,
+        unit: item.unit || "개",
+        fromLocation: options.fromLocation || "",
+        toLocation: options.toLocation || "",
+        partner: options.partner || "",
+        memo: options.memo || ""
+      });
+      saveInventoryTransactions();
+    }
+
+    function createTransactionCard(transaction) {
+      const item = document.createElement("li");
+      item.className = "transaction-item";
+
+      const direction = transaction.type === "in"
+        ? transaction.toLocation || "입고"
+        : transaction.type === "out" || transaction.type === "delete"
+          ? transaction.fromLocation || "출고"
+          : [transaction.fromLocation, transaction.toLocation].filter(Boolean).join(" → ") || "위치 변경";
+      const date = new Date(transaction.date || transaction.createdAt);
+      const dateText = Number.isNaN(date.getTime())
+        ? String(transaction.date || "").slice(0, 10)
+        : `${toDateKey(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+
+      item.append(
+        textNode("div", "data-title", `${inventoryActionLabels[transaction.type]} · ${transaction.name}`),
+        textNode("div", "data-meta", [
+          dateText,
+          transaction.sku ? `SKU ${transaction.sku}` : "SKU 없음",
+          `${transaction.qty.toLocaleString("ko-KR")}${transaction.unit}`,
+          direction
+        ].filter(Boolean).join(" · "))
+      );
+      if (transaction.partner || transaction.memo) {
+        item.append(textNode("div", "data-meta", [transaction.partner, transaction.memo].filter(Boolean).join(" · ")));
+      }
+      return item;
+    }
+
+    function renderInventoryTransactions() {
+      if (!els.inventoryTransactionList) return;
+      els.inventoryTransactionList.innerHTML = "";
+      const recent = state.inventoryTransactions.slice(0, 12);
+      els.inventoryTransactionEmpty.style.display = recent.length ? "none" : "block";
+      recent.forEach((transaction) => els.inventoryTransactionList.append(createTransactionCard(transaction)));
     }
 
     function renderInventory() {
@@ -5668,13 +7309,14 @@
           const low = isInventoryLow(item);
           if (state.inventoryFilter === "low" && !low) return false;
           if (state.inventoryFilter === "ok" && low) return false;
-          return matchesText([item.name, item.sku, item.category, item.location, item.memo], query);
+          return matchesText([item.name, item.sku, item.category, item.location, item.lotNumber, item.serialNumber, item.expiryDate, item.memo], query);
         })
         .sort((a, b) => Number(isInventoryLow(b)) - Number(isInventoryLow(a)) || a.name.localeCompare(b.name, "ko-KR"));
 
       els.inventoryEmpty.style.display = filtered.length ? "none" : "block";
       filtered.forEach((item) => els.inventoryList.append(createInventoryCard(item)));
       renderInventoryFlow();
+      renderInventoryTransactions();
     }
 
     function createInventoryCard(item) {
@@ -5682,6 +7324,7 @@
       const card = document.createElement("li");
       card.className = "data-card";
       card.classList.toggle("low", low);
+      card.classList.toggle("urgent", low && item.qty === 0);
 
       const top = document.createElement("div");
       top.className = "data-top";
@@ -5696,8 +7339,11 @@
           [
             item.sku ? `SKU ${item.sku}` : "SKU 없음",
             item.category || "분류 없음",
-            item.location || "위치 없음"
-          ].join(" · ")
+            item.location || "위치 없음",
+            item.lotNumber ? `로트 ${item.lotNumber}` : "",
+            item.serialNumber ? `시리얼 ${item.serialNumber}` : "",
+            item.expiryDate ? `기한 ${item.expiryDate}` : ""
+          ].filter(Boolean).join(" · ")
         )
       );
 
@@ -5734,6 +7380,12 @@
       inbound.textContent = "+ 입고";
       inbound.addEventListener("click", () => adjustInventory(item.id, 1));
 
+      const reorder = document.createElement("button");
+      reorder.className = "small-btn";
+      reorder.type = "button";
+      reorder.textContent = "발주";
+      reorder.addEventListener("click", () => createOrderFromSuggestion(item.id, getSmartReorderQty(item)));
+
       const remove = document.createElement("button");
       remove.className = "delete-btn";
       remove.type = "button";
@@ -5741,6 +7393,7 @@
       remove.textContent = "×";
       remove.addEventListener("click", () => deleteInventory(item.id));
 
+      if (low) actions.append(reorder);
       actions.append(outbound, inbound, remove);
       card.append(actions);
       return card;
@@ -5764,11 +7417,20 @@
         min: Math.max(0, normalizeNumber(els.inventoryMin.value)),
         unit: els.inventoryUnit.value.trim() || "개",
         price: Math.max(0, normalizeNumber(els.inventoryPrice.value)),
+        lotNumber: els.inventoryLot.value.trim(),
+        serialNumber: els.inventorySerial.value.trim(),
+        expiryDate: els.inventoryExpiry.value,
         memo: els.inventoryMemo.value.trim(),
         createdAt: new Date().toISOString()
       };
       state.inventory.unshift(item);
       upsertProductAndSave(item);
+      if (item.qty > 0) {
+        recordInventoryTransaction("in", item, item.qty, {
+          toLocation: item.location,
+          memo: "직접 등록"
+        });
+      }
 
       saveInventory();
       els.inventoryForm.reset();
@@ -5777,22 +7439,92 @@
       els.inventoryPrice.value = 0;
       renderInventory();
       renderProducts();
+      renderReports();
     }
 
     function adjustInventory(id, delta) {
       const item = state.inventory.find((candidate) => candidate.id === id);
       if (!item) return;
+      const previousQty = item.qty;
       item.qty = Math.max(0, item.qty + delta);
+      const changedQty = Math.abs(item.qty - previousQty);
+      if (changedQty > 0) {
+        recordInventoryTransaction(delta > 0 ? "in" : "out", item, changedQty, {
+          fromLocation: delta < 0 ? item.location : "",
+          toLocation: delta > 0 ? item.location : "",
+          memo: delta > 0 ? "수량 조정 입고" : "수량 조정 출고"
+        });
+      }
       saveInventory();
       renderInventory();
       renderProducts();
+      renderReports();
     }
 
     function deleteInventory(id) {
+      const item = state.inventory.find((candidate) => candidate.id === id);
+      if (!item) return;
+      if (!confirmAction(`${item.name} 재고를 삭제할까요?`)) return;
+      rememberDeletedItem("inventory", `재고 · ${item.name}`, { item });
+      if (item && item.qty > 0) {
+        recordInventoryTransaction("delete", item, item.qty, {
+          fromLocation: item.location,
+          memo: "재고 항목 삭제"
+        });
+      }
       state.inventory = state.inventory.filter((item) => item.id !== id);
       saveInventory();
       renderInventory();
       renderProducts();
+      renderReports();
+      renderGlobalSearch();
+    }
+
+    function findInventoryByCode(code) {
+      const query = code.trim().toLowerCase();
+      if (!query) return null;
+      return state.inventory.find((item) => (
+        item.sku.trim().toLowerCase() === query ||
+        item.serialNumber.trim().toLowerCase() === query ||
+        item.lotNumber.trim().toLowerCase() === query
+      )) || state.inventory.find((item) => matchesText([item.name, item.sku, item.lotNumber, item.serialNumber], query));
+    }
+
+    function updateScanStatus(message) {
+      if (els.scanStatus) els.scanStatus.textContent = message;
+    }
+
+    function handleScanAction(action) {
+      const code = els.scanCode.value.trim();
+      if (!code) {
+        updateScanStatus("SKU, 바코드, 품목명을 입력해 주세요.");
+        els.scanCode.focus();
+        return;
+      }
+
+      const item = findInventoryByCode(code);
+      if (!item) {
+        state.inventoryQuery = code;
+        updateScanStatus("일치하는 재고가 없어 검색 결과를 표시합니다.");
+        renderInventory();
+        return;
+      }
+
+      state.inventoryQuery = item.sku || item.serialNumber || item.lotNumber || item.name;
+      if (action === "in") {
+        adjustInventory(item.id, 1);
+        updateScanStatus(`${item.name} 1${item.unit} 입고 처리`);
+      } else if (action === "out") {
+        if (item.qty <= 0) {
+          updateScanStatus(`${item.name} 재고가 없습니다.`);
+        } else {
+          adjustInventory(item.id, -1);
+          updateScanStatus(`${item.name} 1${item.unit} 출고 처리`);
+        }
+      } else {
+        updateScanStatus(`${item.name} 재고를 찾았습니다.`);
+        renderInventory();
+      }
     }
 
     function getFlowNodeById(nodeId) {
@@ -6070,7 +7802,10 @@
     function getInventoryIdentityKey(item) {
       return [
         String(item.name || "").trim().toLowerCase(),
-        String(item.sku || "").trim().toLowerCase()
+        String(item.sku || "").trim().toLowerCase(),
+        String(item.lotNumber || "").trim().toLowerCase(),
+        String(item.serialNumber || "").trim().toLowerCase(),
+        String(item.expiryDate || "").trim()
       ].join("::");
     }
 
@@ -6092,6 +7827,11 @@
       if (current?.id === target.id) return;
 
       const amount = getMoveAmount(item);
+      recordInventoryTransaction("move", item, amount, {
+        fromLocation: current?.name || item.location,
+        toLocation: target.name,
+        memo: "공정 흐름 이동"
+      });
       const mergeTargets = findInventoryMergeTargets(item, target.id);
 
       if (mergeTargets.length) {
@@ -6130,6 +7870,7 @@
 
       saveInventory();
       renderInventory();
+      renderReports();
     }
 
     function shipInventoryItem(itemId) {
@@ -6143,6 +7884,10 @@
       const totalAmount = supplyAmount + vatAmount;
       const todayKey = toDateKey(new Date());
       const skuText = item.sku ? ` (${item.sku})` : "";
+      recordInventoryTransaction("out", item, shippedQty, {
+        fromLocation: item.location,
+        memo: "매출 출고"
+      });
 
       state.ledger.unshift({
         id: createId(),
@@ -6169,6 +7914,7 @@
       renderInventory();
       renderLedger();
       renderProducts();
+      renderReports();
       showToast("출고 완료", `${item.name}${skuText} ${shippedQty.toLocaleString("ko-KR")}${item.unit} 출고와 매출 등록이 완료되었습니다.`);
     }
 
@@ -6202,6 +7948,7 @@
     }
 
     function resetInventoryFlow() {
+      if (!confirmAction("공정 흐름 맵을 기본값으로 되돌릴까요?")) return;
       state.inventoryFlow = normalizeInventoryFlow(JSON.parse(JSON.stringify(defaultInventoryFlow)));
       state.flowMenuItemId = null;
       saveInventoryFlow();
@@ -6210,6 +7957,7 @@
     }
 
     function clearInventoryFlowLinks() {
+      if (!confirmAction("공정 연결선을 모두 삭제할까요?")) return;
       state.inventoryFlow.links = [];
       saveInventoryFlow();
       renderInventoryFlow();
@@ -6237,6 +7985,8 @@
       }
 
       const fallback = state.inventoryFlow.nodes.find((node) => node.id !== nodeId);
+      const node = getFlowNodeById(nodeId);
+      if (!confirmAction(`${node?.name || "선택한"} 공정 노드를 삭제할까요?`)) return;
       state.inventoryFlow.nodes = state.inventoryFlow.nodes.filter((node) => node.id !== nodeId);
       state.inventoryFlow.links = state.inventoryFlow.links.filter((link) => link.from !== nodeId && link.to !== nodeId);
       state.inventory.forEach((item) => {
@@ -6424,6 +8174,7 @@
       saveLedger();
       resetLedgerForm();
       renderLedger();
+      renderReports();
     }
 
     function resetLedgerForm() {
@@ -6449,10 +8200,58 @@
     }
 
     function deleteLedger(id) {
+      const target = state.ledger.find((entry) => entry.id === id);
+      if (!target) return;
+      if (!confirmAction(`${target.date} 장부 항목을 삭제할까요?`)) return;
+      rememberDeletedItem("ledger", `장부 · ${target.date} ${target.category || ledgerTypeLabels[target.type]}`, { entry: target });
       state.ledger = state.ledger.filter((entry) => entry.id !== id);
       if (state.editingLedger === id) resetLedgerForm();
       saveLedger();
       renderLedger();
+      renderReports();
+      renderGlobalSearch();
+    }
+
+    function normalizePartnerName(name) {
+      return String(name || "").trim().toLowerCase();
+    }
+
+    function getPartnerHistory(partner) {
+      const name = normalizePartnerName(partner.name);
+      const orders = state.orders
+        .filter((order) => normalizePartnerName(order.partnerName) === name || order.partnerId === partner.id)
+        .map((order) => ({
+          date: order.orderDate,
+          title: `발주 · ${order.itemName}`,
+          meta: `${orderStatusLabels[order.status]} · ${order.qty.toLocaleString("ko-KR")}${order.unit} · ${formatMoney(order.qty * order.unitPrice)}`
+        }));
+      const ledger = state.ledger
+        .filter((entry) => normalizePartnerName(entry.partner) === name)
+        .map((entry) => ({
+          date: entry.date,
+          title: `${ledgerTypeLabels[entry.type]} · ${entry.category || "분류 없음"}`,
+          meta: `${entry.type === "income" ? "+" : "-"}${formatMoney(entry.amount)} · ${entry.account || "결제수단 없음"}`
+        }));
+
+      return orders.concat(ledger)
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 8);
+    }
+
+    function createPartnerHistory(partner) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "partner-history";
+      const history = getPartnerHistory(partner);
+
+      if (!history.length) {
+        wrapper.append(textNode("div", "data-meta", "연결된 발주나 장부 내역이 없습니다."));
+        return wrapper;
+      }
+
+      history.forEach((entry) => {
+        wrapper.append(textNode("div", "data-meta", `${entry.date} · ${entry.title} · ${entry.meta}`));
+      });
+      return wrapper;
     }
 
     function renderPartners() {
@@ -6516,19 +8315,29 @@
 
       const actions = document.createElement("div");
       actions.className = "data-actions";
+      const detail = document.createElement("button");
+      detail.className = "small-btn";
+      detail.type = "button";
+      detail.textContent = state.partnerDetailId === partner.id ? "내역 닫기" : "내역";
+      detail.addEventListener("click", () => {
+        state.partnerDetailId = state.partnerDetailId === partner.id ? "" : partner.id;
+        renderPartners();
+      });
+
       const remove = document.createElement("button");
       remove.className = "delete-btn";
       remove.type = "button";
       remove.setAttribute("aria-label", "거래처 삭제");
       remove.textContent = "×";
       remove.addEventListener("click", () => deletePartner(partner.id));
-      actions.append(remove);
+      actions.append(detail, remove);
 
       if (partner.memo) {
         card.append(top, meta, textNode("div", "data-meta", partner.memo), actions);
       } else {
         card.append(top, meta, actions);
       }
+      if (state.partnerDetailId === partner.id) card.append(createPartnerHistory(partner));
       return card;
     }
 
@@ -6556,12 +8365,141 @@
       els.partnerForm.reset();
       els.partnerBalance.value = 0;
       renderPartners();
+      renderReports();
     }
 
     function deletePartner(id) {
+      const target = state.partners.find((partner) => partner.id === id);
+      if (!target) return;
+      if (!confirmAction(`${target.name} 거래처를 삭제할까요?`)) return;
+      rememberDeletedItem("partner", `거래처 · ${target.name}`, { partner: target });
       state.partners = state.partners.filter((partner) => partner.id !== id);
+      if (state.partnerDetailId === id) state.partnerDetailId = "";
       savePartners();
       renderPartners();
+      renderReports();
+      renderGlobalSearch();
+    }
+
+    function createSimpleReportCard(title, meta, statusText = "", statusType = "neutral") {
+      const card = document.createElement("li");
+      card.className = "data-card";
+      const top = document.createElement("div");
+      top.className = "data-top";
+      const main = document.createElement("div");
+      main.className = "data-main";
+      main.append(textNode("div", "data-title", title), textNode("div", "data-meta", meta));
+      top.append(main);
+      if (statusText) top.append(createStatusBadge(statusText, statusType));
+      card.append(top);
+      return card;
+    }
+
+    function renderReports() {
+      if (!els.reportInventoryValue) return;
+
+      const inventoryValue = state.inventory.reduce((sum, item) => sum + item.qty * item.price, 0);
+      const lowStock = state.inventory.filter(isInventoryLow).length;
+      const openOrders = state.orders.filter((order) => order.status === "open").length;
+      const month = state.reportMonth || toMonthKey(new Date());
+      const monthEntries = state.ledger.filter((entry) => entry.date.slice(0, 7) === month);
+      const income = monthEntries.filter((entry) => entry.type === "income").reduce((sum, entry) => sum + entry.amount, 0);
+      const expense = monthEntries.filter((entry) => entry.type === "expense").reduce((sum, entry) => sum + entry.amount, 0);
+      const profit = income - expense;
+
+      els.reportInventoryValue.textContent = formatMoney(inventoryValue);
+      els.reportLowStock.textContent = lowStock;
+      els.reportOpenOrders.textContent = openOrders;
+      els.reportMonthProfit.textContent = formatMoney(profit);
+      els.reportMonthProfit.classList.toggle("positive", profit >= 0);
+      els.reportMonthProfit.classList.toggle("negative", profit < 0);
+      els.reportMonth.value = month;
+
+      const transactions = state.inventoryTransactions.slice(0, 8);
+      els.reportTransactionList.innerHTML = "";
+      els.reportTransactionEmpty.style.display = transactions.length ? "none" : "block";
+      transactions.forEach((transaction) => els.reportTransactionList.append(createTransactionCard(transaction)));
+
+      const reorders = getReorderSuggestions().slice(0, 6);
+      els.reportReorderList.innerHTML = "";
+      els.reportReorderEmpty.style.display = reorders.length ? "none" : "block";
+      reorders.forEach((suggestion) => els.reportReorderList.append(createReorderCard(suggestion)));
+
+      const balances = state.partners
+        .filter((partner) => partner.balance !== 0)
+        .sort((a, b) => Math.abs(b.balance) - Math.abs(a.balance))
+        .slice(0, 6);
+      els.reportPartnerBalanceList.innerHTML = "";
+      els.reportPartnerBalanceEmpty.style.display = balances.length ? "none" : "block";
+      balances.forEach((partner) => {
+        els.reportPartnerBalanceList.append(createSimpleReportCard(
+          partner.name,
+          [partnerTypeLabels[partner.type], partner.contact || "담당자 없음", partner.lastDate ? `최근 ${partner.lastDate}` : "최근 거래일 없음"].join(" · "),
+          formatMoney(partner.balance),
+          partner.balance >= 0 ? "income" : "expense"
+        ));
+      });
+
+      els.reportLedgerSummary.innerHTML = "";
+      els.reportLedgerEmpty.style.display = monthEntries.length ? "none" : "block";
+      if (monthEntries.length) {
+        [
+          { title: "월 수입", meta: formatMoney(income), type: "income" },
+          { title: "월 지출", meta: formatMoney(expense), type: "expense" },
+          { title: "월 순이익", meta: formatMoney(profit), type: profit >= 0 ? "income" : "expense" }
+        ].forEach((entry) => {
+          const item = document.createElement("li");
+          item.className = "transaction-item";
+          item.append(textNode("div", "data-title", entry.title), textNode("div", `amount ${entry.type === "income" ? "positive" : "negative"}`, entry.meta));
+          els.reportLedgerSummary.append(item);
+        });
+      }
+    }
+
+    function getReportSummaryText() {
+      const inventoryValue = state.inventory.reduce((sum, item) => sum + item.qty * item.price, 0);
+      const lowStock = state.inventory.filter(isInventoryLow).length;
+      const openOrders = state.orders.filter((order) => order.status === "open").length;
+      const month = state.reportMonth || toMonthKey(new Date());
+      const monthEntries = state.ledger.filter((entry) => entry.date.slice(0, 7) === month);
+      const income = monthEntries.filter((entry) => entry.type === "income").reduce((sum, entry) => sum + entry.amount, 0);
+      const expense = monthEntries.filter((entry) => entry.type === "expense").reduce((sum, entry) => sum + entry.amount, 0);
+      return [
+        "월루매니저 리포트",
+        `기준월: ${month}`,
+        `재고 평가액: ${formatMoney(inventoryValue)}`,
+        `부족 재고: ${lowStock}건`,
+        `진행 발주: ${openOrders}건`,
+        `월 손익: ${formatMoney(income - expense)}`
+      ].join("\n");
+    }
+
+    function printView(view) {
+      const target = view === "inventory" ? "inventory" : view === "orders" ? "orders" : "reports";
+      if (target === "inventory") showInventory();
+      if (target === "orders") showOrders();
+      if (target === "reports") showReports();
+      document.body.dataset.printView = target;
+      window.setTimeout(() => {
+        window.print();
+        window.setTimeout(() => delete document.body.dataset.printView, 300);
+      }, 80);
+    }
+
+    async function shareReportSummary() {
+      const text = getReportSummaryText();
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "월루매니저 리포트", text });
+        } else if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast("요약 복사", "리포트 요약을 클립보드에 복사했습니다.");
+        } else {
+          window.prompt("리포트 요약", text);
+        }
+      } catch {
+        // 공유 취소는 실패로 취급하지 않습니다.
+      }
     }
 
     function renderBusinessViews() {
@@ -6570,6 +8508,8 @@
       renderInventory();
       renderLedger();
       renderPartners();
+      renderReports();
+      renderGlobalSearch();
     }
 
     function toggleScheduleComplete(schedule, completed) {
@@ -6663,9 +8603,14 @@
       saveSchedules();
       hideScheduleForm();
       renderAllScheduleViews();
+      renderGlobalSearch();
     }
 
     function deleteSchedule(sourceKey, scheduleId) {
+      const target = (state.schedules[sourceKey] || []).find((schedule) => schedule.id === scheduleId);
+      if (!target) return;
+      if (!confirmAction(`${target.title} 일정을 삭제할까요?`)) return;
+      rememberDeletedItem("schedule", `일정 · ${target.title}`, { sourceKey, schedule: target });
       state.schedules[sourceKey] = (state.schedules[sourceKey] || []).filter(
         (schedule) => schedule.id !== scheduleId
       );
@@ -6677,6 +8622,7 @@
       saveSchedules();
       hideScheduleForm();
       renderAllScheduleViews();
+      renderGlobalSearch();
     }
 
     function renderTodaySummary() {
@@ -6776,10 +8722,456 @@
       renderSearchResults();
     }
 
+    function makeGlobalResult(type, title, meta, action) {
+      return { type, title, meta, action };
+    }
+
+    function getGlobalSearchResults() {
+      const query = state.globalSearchQuery.trim();
+      if (query.length < 2) return [];
+      const results = [];
+
+      Object.entries(state.schedules).forEach(([sourceKey, schedules]) => {
+        schedules.forEach((schedule) => {
+          if (!matchesText([schedule.title, schedule.place, schedule.detail, categoryLabels[schedule.category]], query)) return;
+          results.push(makeGlobalResult("일정", schedule.title, `${sourceKey} · ${schedule.time} · ${schedule.place || categoryLabels[schedule.category]}`, () => {
+            showPlanner();
+            selectDate(parseDateKey(sourceKey));
+          }));
+        });
+      });
+
+      state.inventory.forEach((item) => {
+        if (!matchesText([item.name, item.sku, item.category, item.location, item.lotNumber, item.serialNumber, item.memo], query)) return;
+        results.push(makeGlobalResult("재고", item.name, `${item.sku || "SKU 없음"} · ${item.qty.toLocaleString("ko-KR")}${item.unit} · ${item.location || "위치 없음"}`, () => {
+          state.inventoryQuery = item.sku || item.name;
+          showInventory();
+        }));
+      });
+
+      state.products.forEach((product) => {
+        if (!matchesText([product.name, product.sku, product.category, product.memo], query)) return;
+        results.push(makeGlobalResult("품목", product.name, `${product.sku || "코드 없음"} · ${product.category || "분류 없음"} · ${formatMoney(product.price)}`, () => {
+          state.productQuery = product.sku || product.name;
+          showProducts();
+        }));
+      });
+
+      state.orders.forEach((order) => {
+        if (!matchesText([order.partnerName, order.itemName, order.sku, order.memo, orderStatusLabels[order.status]], query)) return;
+        results.push(makeGlobalResult("발주", order.itemName, `${order.partnerName} · ${orderStatusLabels[order.status]} · ${order.dueDate}`, () => {
+          state.orderQuery = order.sku || order.itemName;
+          state.orderFilter = "all";
+          showOrders();
+        }));
+      });
+
+      state.ledger.forEach((entry) => {
+        if (!matchesText([entry.category, entry.account, entry.partner, entry.memo, ledgerTypeLabels[entry.type]], query)) return;
+        results.push(makeGlobalResult("장부", entry.category || ledgerTypeLabels[entry.type], `${entry.date} · ${entry.partner || "거래처 없음"} · ${formatMoney(entry.amount)}`, () => {
+          state.ledgerQuery = entry.partner || entry.category || entry.memo;
+          state.ledgerMonth = entry.date.slice(0, 7);
+          showLedger();
+        }));
+      });
+
+      state.partners.forEach((partner) => {
+        if (!matchesText([partner.name, partner.contact, partner.phone, partner.email, partner.bizNo, partner.address, partner.memo], query)) return;
+        results.push(makeGlobalResult("거래처", partner.name, `${partnerTypeLabels[partner.type]} · ${partner.contact || "담당자 없음"} · ${partner.phone || "연락처 없음"}`, () => {
+          state.partnerQuery = partner.name;
+          state.partnerFilter = "all";
+          showPartners();
+        }));
+      });
+
+      state.notes.forEach((note) => {
+        if (!matchesText([note.text], query)) return;
+        results.push(makeGlobalResult("메모", note.text.slice(0, 42), "메모", () => {
+          showPlanner();
+          state.globalSearchQuery = "";
+        }));
+      });
+
+      return results.slice(0, 20);
+    }
+
+    function renderGlobalSearch() {
+      if (!els.globalSearch) return;
+      const results = getGlobalSearchResults();
+      const hasQuery = state.globalSearchQuery.trim().length >= 2;
+      els.globalSearch.value = state.globalSearchQuery;
+      els.globalSearchResults.hidden = !hasQuery;
+      els.globalSearchList.innerHTML = "";
+      els.globalSearchEmpty.style.display = results.length ? "none" : "block";
+
+      results.forEach((result) => {
+        const item = document.createElement("li");
+        item.className = "global-result";
+        const main = document.createElement("div");
+        main.append(
+          textNode("div", "data-title", result.title),
+          textNode("div", "data-meta", `${result.type} · ${result.meta}`)
+        );
+        const open = document.createElement("button");
+        open.className = "small-btn";
+        open.type = "button";
+        open.textContent = "이동";
+        open.addEventListener("click", () => {
+          result.action();
+          state.globalSearchQuery = "";
+          renderGlobalSearch();
+        });
+        item.append(main, open);
+        els.globalSearchList.append(item);
+      });
+    }
+
+    function clearGlobalSearch() {
+      state.globalSearchQuery = "";
+      renderGlobalSearch();
+      els.globalSearch.focus();
+    }
+
+    function normalizeWeatherLocation(rawLocation) {
+      const latitude = Number(rawLocation?.latitude);
+      const longitude = Number(rawLocation?.longitude);
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        return { ...defaultWeatherLocation };
+      }
+      return {
+        name: String(rawLocation?.name || "현재 위치").trim() || "현재 위치",
+        latitude,
+        longitude,
+        timezone: rawLocation?.timezone || "Asia/Seoul",
+        country: rawLocation?.country || "",
+        admin1: rawLocation?.admin1 || ""
+      };
+    }
+
+    function saveWeatherLocation() {
+      save(STORAGE.weatherLocation, state.weatherLocation);
+    }
+
+    function getWeatherLocationLabel(location = state.weatherLocation) {
+      const parts = [location.name, location.admin1, location.country]
+        .filter(Boolean)
+        .filter((part, index, list) => list.indexOf(part) === index);
+      return parts.join(" · ") || "현재 위치";
+    }
+
+    function getWeatherMeta(code) {
+      return weatherCodeMeta[Number(code)] || ["알 수 없음", "☁"];
+    }
+
+    function normalizeWeatherQuery(query) {
+      return String(query || "")
+        .trim()
+        .replace(/\s+/g, "")
+        .replace(/(특별자치시|특별자치도|특별시|광역시|자치도|도|시)$/u, "");
+    }
+
+    function getWeatherAliasLocation(query) {
+      const key = normalizeWeatherQuery(query);
+      const location = weatherLocationAliases[key];
+      return location ? normalizeWeatherLocation({
+        ...location,
+        timezone: "Asia/Seoul",
+        country: "대한민국"
+      }) : null;
+    }
+
+    function formatWeatherValue(value, unit = "", digits = 0) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return "--";
+      return `${number.toLocaleString("ko-KR", {
+        maximumFractionDigits: digits,
+        minimumFractionDigits: digits
+      })}${unit}`;
+    }
+
+    function formatWeatherDate(value) {
+      if (!value) return "";
+      return monthDayFormatter.format(parseDateKey(value));
+    }
+
+    function formatWeatherUpdatedAt(value) {
+      if (!value) return "";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "";
+      return `업데이트 ${date.toLocaleString("ko-KR", {
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      })}`;
+    }
+
+    function renderWeather() {
+      const location = state.weatherLocation;
+      const data = state.weatherData;
+      const current = data?.current || null;
+      const currentUnits = data?.current_units || {};
+      const daily = data?.daily || null;
+
+      if (els.weatherLocationInput && document.activeElement !== els.weatherLocationInput) {
+        els.weatherLocationInput.value = location.name || "";
+      }
+
+      els.weatherStatus.textContent = state.weatherLoading
+        ? "날씨 불러오는 중"
+        : state.weatherError
+          ? state.weatherError
+          : state.weatherLastUpdated
+            ? formatWeatherUpdatedAt(state.weatherLastUpdated)
+            : `${location.name} 기준`;
+
+      els.weatherRefresh.disabled = state.weatherLoading;
+      els.weatherSearch.disabled = state.weatherLoading;
+      els.weatherUseCurrent.disabled = state.weatherLoading;
+
+      if (!current) {
+        els.weatherIcon.textContent = "--";
+        els.weatherPlace.textContent = getWeatherLocationLabel(location);
+        els.weatherCondition.textContent = state.weatherError || "현재 날씨 정보가 없습니다.";
+        els.weatherTemperature.textContent = "--";
+        els.weatherDetails.textContent = "강수 -- · 구름 -- · 돌풍 --";
+        els.weatherFeelsLike.textContent = "--";
+        els.weatherHumidity.textContent = "--";
+        els.weatherWind.textContent = "--";
+        els.weatherForecastList.innerHTML = "";
+        els.weatherEmpty.style.display = "block";
+        return;
+      }
+
+      const [condition, icon] = getWeatherMeta(current.weather_code);
+      const temperatureUnit = currentUnits.temperature_2m || "°C";
+      const apparentUnit = currentUnits.apparent_temperature || temperatureUnit;
+      const humidityUnit = currentUnits.relative_humidity_2m || "%";
+      const windUnit = currentUnits.wind_speed_10m || "km/h";
+      const precipitationUnit = currentUnits.precipitation || "mm";
+
+      els.weatherIcon.textContent = icon;
+      els.weatherPlace.textContent = getWeatherLocationLabel(location);
+      els.weatherCondition.textContent = condition;
+      els.weatherTemperature.textContent = formatWeatherValue(current.temperature_2m, temperatureUnit, 0);
+      els.weatherDetails.textContent = [
+        `강수 ${formatWeatherValue(current.precipitation, precipitationUnit, 1)}`,
+        `구름 ${formatWeatherValue(current.cloud_cover, "%", 0)}`,
+        `돌풍 ${formatWeatherValue(current.wind_gusts_10m, windUnit, 0)}`
+      ].join(" · ");
+      els.weatherFeelsLike.textContent = formatWeatherValue(current.apparent_temperature, apparentUnit, 0);
+      els.weatherHumidity.textContent = formatWeatherValue(current.relative_humidity_2m, humidityUnit, 0);
+      els.weatherWind.textContent = formatWeatherValue(current.wind_speed_10m, windUnit, 0);
+
+      els.weatherForecastList.innerHTML = "";
+      const days = Array.isArray(daily?.time) ? daily.time.slice(0, 5) : [];
+      els.weatherEmpty.style.display = days.length ? "none" : "block";
+
+      days.forEach((dateKey, index) => {
+        const [dayCondition, dayIcon] = getWeatherMeta(daily.weather_code?.[index]);
+        const item = document.createElement("li");
+        item.className = "weather-day";
+        item.append(
+          textNode("span", "weather-day-date", formatWeatherDate(dateKey)),
+          textNode("span", "weather-day-icon", dayIcon),
+          textNode(
+            "strong",
+            "weather-day-temp",
+            `${formatWeatherValue(daily.temperature_2m_max?.[index], data.daily_units?.temperature_2m_max || "°C", 0)} / ${formatWeatherValue(daily.temperature_2m_min?.[index], data.daily_units?.temperature_2m_min || "°C", 0)}`
+          ),
+          textNode("span", "weather-day-meta", dayCondition),
+          textNode(
+            "span",
+            "weather-day-meta",
+            `강수확률 ${formatWeatherValue(daily.precipitation_probability_max?.[index], data.daily_units?.precipitation_probability_max || "%", 0)}`
+          ),
+          textNode(
+            "span",
+            "weather-day-meta",
+            `강수량 ${formatWeatherValue(daily.precipitation_sum?.[index], data.daily_units?.precipitation_sum || "mm", 1)}`
+          )
+        );
+        els.weatherForecastList.append(item);
+      });
+    }
+
+    async function fetchJson(url) {
+      const response = await fetch(url);
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || payload.error) {
+        throw new Error(payload.reason || "요청이 실패했습니다.");
+      }
+      return payload;
+    }
+
+    async function fetchWeatherLocations(query, countryCode = "") {
+      const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+      const params = {
+        name: query,
+        count: "10",
+        language: "ko",
+        format: "json"
+      };
+      if (countryCode) params.countryCode = countryCode;
+      url.search = new URLSearchParams(params).toString();
+      const data = await fetchJson(url);
+      return Array.isArray(data.results) ? data.results : [];
+    }
+
+    function scoreWeatherLocation(result) {
+      const adminScore = ["PPLC", "PPLA", "PPLA2", "PPLA3", "PPLA4"].includes(result.feature_code) ? 120 : 0;
+      const countryScore = result.country_code === "KR" ? 1000 : 0;
+      const timezoneScore = result.timezone === "Asia/Seoul" ? 180 : 0;
+      const populationScore = Math.min(Number(result.population) || 0, 10000000) / 100000;
+      return countryScore + timezoneScore + adminScore + populationScore;
+    }
+
+    function pickWeatherLocation(results) {
+      return [...results].sort((left, right) => scoreWeatherLocation(right) - scoreWeatherLocation(left))[0] || null;
+    }
+
+    async function findWeatherLocation(query) {
+      const normalizedQuery = query.trim();
+      if (normalizedQuery.length < 2) {
+        throw new Error("지역명을 두 글자 이상 입력해 주세요.");
+      }
+
+      const aliasLocation = getWeatherAliasLocation(normalizedQuery);
+      if (aliasLocation) return aliasLocation;
+
+      const preferKorea = /[가-힣]/u.test(normalizedQuery);
+      const koreaResults = preferKorea ? await fetchWeatherLocations(normalizedQuery, "KR") : [];
+      const globalResults = koreaResults.length ? koreaResults : await fetchWeatherLocations(normalizedQuery);
+      const result = pickWeatherLocation(globalResults);
+      if (!result) {
+        throw new Error("검색된 지역이 없습니다.");
+      }
+      return normalizeWeatherLocation({
+        name: result.name,
+        latitude: result.latitude,
+        longitude: result.longitude,
+        timezone: result.timezone || "Asia/Seoul",
+        country: result.country,
+        admin1: result.admin1
+      });
+    }
+
+    async function loadWeather(location = state.weatherLocation) {
+      const nextLocation = normalizeWeatherLocation(location);
+      state.weatherLoading = true;
+      state.weatherError = "";
+      renderWeather();
+
+      try {
+        const url = new URL("https://api.open-meteo.com/v1/forecast");
+        url.search = new URLSearchParams({
+          latitude: String(nextLocation.latitude),
+          longitude: String(nextLocation.longitude),
+          current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+          daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max",
+          timezone: nextLocation.timezone || "Asia/Seoul",
+          forecast_days: "5",
+          wind_speed_unit: "kmh",
+          precipitation_unit: "mm"
+        }).toString();
+        const data = await fetchJson(url);
+        state.weatherLocation = nextLocation;
+        state.weatherData = data;
+        state.weatherLastUpdated = new Date().toISOString();
+        saveWeatherLocation();
+      } catch (error) {
+        state.weatherError = error.message || "날씨 정보를 불러오지 못했습니다.";
+        showToast("날씨 조회 실패", state.weatherError);
+      } finally {
+        state.weatherLoading = false;
+        renderWeather();
+      }
+    }
+
+    async function searchWeather(event) {
+      event.preventDefault();
+      try {
+        const location = await findWeatherLocation(els.weatherLocationInput.value);
+        await loadWeather(location);
+      } catch (error) {
+        state.weatherError = error.message || "지역을 찾지 못했습니다.";
+        showToast("지역 검색 실패", state.weatherError);
+        renderWeather();
+      }
+    }
+
+    async function getGeolocationPermissionState() {
+      try {
+        if (!navigator.permissions?.query) return "";
+        const permission = await navigator.permissions.query({ name: "geolocation" });
+        return permission.state || "";
+      } catch {
+        return "";
+      }
+    }
+
+    function getGeolocationErrorMessage(error) {
+      if (error?.code === error?.PERMISSION_DENIED) {
+        return "Chrome 주소창 왼쪽 사이트 설정에서 위치를 허용한 뒤 다시 눌러 주세요.";
+      }
+      if (error?.code === error?.POSITION_UNAVAILABLE) {
+        return "현재 위치를 확인하지 못했습니다. 지역명으로 검색해 주세요.";
+      }
+      if (error?.code === error?.TIMEOUT) {
+        return "위치 확인 시간이 초과됐습니다. 다시 누르거나 지역명으로 검색해 주세요.";
+      }
+      return "현재 위치를 사용할 수 없습니다. 지역명으로 검색해 주세요.";
+    }
+
+    async function useCurrentWeatherLocation() {
+      if (!navigator.geolocation) {
+        state.weatherError = "현재 위치를 사용할 수 없습니다. 지역명으로 검색해 주세요.";
+        showToast("위치 확인 실패", state.weatherError);
+        renderWeather();
+        return;
+      }
+
+      const permissionState = await getGeolocationPermissionState();
+      if (permissionState === "denied") {
+        state.weatherError = "Chrome 주소창 왼쪽 사이트 설정에서 위치를 허용해 주세요.";
+        showToast("위치 권한 차단됨", state.weatherError);
+        renderWeather();
+        return;
+      }
+
+      state.weatherLoading = true;
+      state.weatherError = "";
+      renderWeather();
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Seoul";
+          loadWeather({
+            name: "현재 위치",
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            timezone
+          });
+        },
+        (error) => {
+          state.weatherLoading = false;
+          state.weatherError = getGeolocationErrorMessage(error);
+          showToast("위치 확인 실패", state.weatherError);
+          renderWeather();
+        },
+        {
+          enableHighAccuracy: false,
+          timeout: 10000,
+          maximumAge: 600000
+        }
+      );
+    }
+
     function exportData() {
+      const now = new Date();
       const backup = {
-        version: 4,
-        exportedAt: new Date().toISOString(),
+        version: 6,
+        exportedAt: now.toISOString(),
         alarms: state.alarms,
         schedules: state.schedules,
         notes: state.notes,
@@ -6787,21 +9179,26 @@
         products: state.products,
         inventory: state.inventory,
         inventoryFlow: state.inventoryFlow,
+        inventoryTransactions: state.inventoryTransactions,
         ledger: state.ledger,
         partners: state.partners,
         arcadeRecords: state.arcadeRecords,
         preferences: {
           themeMode: state.themeMode,
-          calendarProfile: state.calendarProfile
+          calendarProfile: state.calendarProfile,
+          weatherLocation: state.weatherLocation
         }
       };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `scheduler-backup-${toDateKey(new Date())}.json`;
+      link.download = `wollu-manager-backup-${toDateKey(now)}-${pad(now.getHours())}${pad(now.getMinutes())}.json`;
       link.click();
       URL.revokeObjectURL(url);
+      state.backupMeta.lastBackupAt = now.toISOString();
+      saveBackupMeta();
+      renderSafetyPanel();
     }
 
     function importData(event) {
@@ -6811,6 +9208,7 @@
       const reader = new FileReader();
       reader.addEventListener("load", () => {
         try {
+          if (!confirmAction("JSON 가져오기는 현재 브라우저의 데이터를 백업 파일 내용으로 교체합니다. 계속할까요?")) return;
           const data = JSON.parse(reader.result);
           state.alarms = Array.isArray(data.alarms) ? data.alarms : [];
           state.schedules = normalizeSchedules(data.schedules || {});
@@ -6819,6 +9217,7 @@
           state.products = normalizeProducts(data.products || []);
           state.inventory = normalizeInventory(data.inventory || []);
           state.inventoryFlow = normalizeInventoryFlow(data.inventoryFlow || defaultInventoryFlow);
+          state.inventoryTransactions = normalizeInventoryTransactions(data.inventoryTransactions || []);
           state.ledger = normalizeLedger(data.ledger || []);
           state.partners = normalizePartners(data.partners || []);
           state.arcadeRecords = normalizeArcadeRecords(data.arcadeRecords || {});
@@ -6833,6 +9232,13 @@
               : "business";
             els.calendarProfile.value = state.calendarProfile;
           }
+          if (data.preferences?.weatherLocation) {
+            state.weatherLocation = normalizeWeatherLocation(data.preferences.weatherLocation);
+            saveWeatherLocation();
+            state.weatherData = null;
+            state.weatherLastUpdated = "";
+            renderWeather();
+          }
           save(STORAGE.alarms, state.alarms);
           saveSchedules();
           save(STORAGE.notes, state.notes);
@@ -6841,6 +9247,7 @@
           saveProducts();
           saveInventory();
           saveInventoryFlow();
+          saveInventoryTransactions();
           saveLedger();
           savePartners();
           saveArcadeRecords();
@@ -6848,6 +9255,8 @@
           renderNotes();
           renderAllScheduleViews();
           renderBusinessViews();
+          renderSafetyPanel();
+          renderGlobalSearch();
           if (!els.gameView.hidden) renderActiveMiniGame();
           showToast("가져오기 완료", "백업 데이터를 불러왔습니다.");
         } catch {
@@ -6893,21 +9302,168 @@
       }
     }
 
+    function csvEscape(value) {
+      const text = String(value ?? "");
+      if (/[",\r\n]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
+      return text;
+    }
+
+    function getCsvDatasetKey() {
+      const key = els.csvDataset?.value || "inventory";
+      return csvDatasets[key] ? key : "inventory";
+    }
+
+    function downloadTextFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCsv() {
+      const key = getCsvDatasetKey();
+      const dataset = csvDatasets[key];
+      const source = key === "transactions" ? state.inventoryTransactions : state[key];
+      const rows = [
+        dataset.fields.join(","),
+        ...(Array.isArray(source) ? source : []).map((row) => dataset.fields.map((field) => csvEscape(row[field])).join(","))
+      ];
+      downloadTextFile(`wollu-${key}-${toDateKey(new Date())}.csv`, rows.join("\r\n"), "text/csv;charset=utf-8");
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let quoted = false;
+
+      for (let index = 0; index < text.length; index += 1) {
+        const char = text[index];
+        const next = text[index + 1];
+
+        if (char === '"') {
+          if (quoted && next === '"') {
+            cell += '"';
+            index += 1;
+          } else {
+            quoted = !quoted;
+          }
+        } else if (char === "," && !quoted) {
+          row.push(cell);
+          cell = "";
+        } else if ((char === "\n" || char === "\r") && !quoted) {
+          if (char === "\r" && next === "\n") index += 1;
+          row.push(cell);
+          if (row.some((value) => value.trim())) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += char;
+        }
+      }
+
+      row.push(cell);
+      if (row.some((value) => value.trim())) rows.push(row);
+      return rows;
+    }
+
+    function csvRowsToObjects(rows) {
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((header) => header.trim());
+      return rows.slice(1).map((row) => Object.fromEntries(headers.map((header, index) => [header, row[index] ?? ""])));
+    }
+
+    function importCsv(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const key = getCsvDatasetKey();
+      const reader = new FileReader();
+
+      reader.addEventListener("load", () => {
+        try {
+          const rows = parseCsv(String(reader.result || ""));
+          const objects = csvRowsToObjects(rows);
+          if (!objects.length) throw new Error("Empty CSV");
+
+          if (key === "inventory") {
+            state.inventory = normalizeInventory(state.inventory.concat(objects));
+            state.inventory.forEach((item) => upsertProductFromItem(item));
+            saveInventory();
+            saveProducts();
+          } else if (key === "products") {
+            state.products = normalizeProducts(state.products.concat(objects));
+            saveProducts();
+          } else if (key === "orders") {
+            state.orders = normalizeOrders(state.orders.concat(objects));
+            saveOrders();
+          } else if (key === "ledger") {
+            state.ledger = normalizeLedger(state.ledger.concat(objects));
+            saveLedger();
+          } else if (key === "partners") {
+            state.partners = normalizePartners(state.partners.concat(objects));
+            savePartners();
+          } else if (key === "transactions") {
+            state.inventoryTransactions = normalizeInventoryTransactions(state.inventoryTransactions.concat(objects));
+            saveInventoryTransactions();
+          }
+
+          renderBusinessViews();
+          showToast("CSV 가져오기 완료", `${csvDatasets[key].label} ${objects.length.toLocaleString("ko-KR")}건을 추가했습니다.`);
+        } catch {
+          showToast("CSV 가져오기 실패", "CSV 헤더와 형식을 확인해 주세요.");
+        } finally {
+          els.importCsv.value = "";
+        }
+      });
+      reader.readAsText(file, "utf-8");
+    }
+
     let appTabAnimationTimers = [];
     let themeTabAnimationTimers = [];
 
+    function getAppTabButton(tabName) {
+      return {
+        planner: els.plannerTab,
+        weather: els.weatherTab,
+        orders: els.ordersTab,
+        products: els.productsTab,
+        inventory: els.inventoryTab,
+        ledger: els.ledgerTab,
+        partners: els.partnersTab,
+        reports: els.reportsTab,
+        game: els.openGame
+      }[tabName] || els.plannerTab;
+    }
+
+    function scrollActiveAppTab(tabName) {
+      const button = getAppTabButton(tabName);
+      if (!els.appTabs || !button || els.appTabs.scrollWidth <= els.appTabs.clientWidth) return;
+      const left = button.offsetLeft - Math.max(0, (els.appTabs.clientWidth - button.offsetWidth) / 2);
+      if (typeof els.appTabs.scrollTo === "function") {
+        els.appTabs.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      } else {
+        els.appTabs.scrollLeft = Math.max(0, left);
+      }
+    }
+
     function setAppTab(activeTab, animate = true) {
-      const tabs = ["planner", "orders", "products", "inventory", "ledger", "partners", "game"];
+      const tabs = ["planner", "weather", "orders", "products", "inventory", "ledger", "partners", "reports", "game"];
       const nextTab = tabs.includes(activeTab) ? activeTab : "planner";
       const currentTab = els.appTabs?.dataset.active || "planner";
       const applyActiveText = () => {
         els.plannerTab.classList.toggle("active", nextTab === "planner");
+        els.weatherTab.classList.toggle("active", nextTab === "weather");
         els.ordersTab.classList.toggle("active", nextTab === "orders");
         els.productsTab.classList.toggle("active", nextTab === "products");
         els.inventoryTab.classList.toggle("active", nextTab === "inventory");
         els.ledgerTab.classList.toggle("active", nextTab === "ledger");
         els.partnersTab.classList.toggle("active", nextTab === "partners");
+        els.reportsTab.classList.toggle("active", nextTab === "reports");
         els.openGame.classList.toggle("active", nextTab === "game");
+        scrollActiveAppTab(nextTab);
       };
 
       appTabAnimationTimers.forEach((timer) => window.clearTimeout(timer));
@@ -7005,29 +9561,36 @@
     }
 
     function normalizeReturnView(view) {
-      return ["planner", "orders", "products", "inventory", "ledger", "partners"].includes(view) ? view : "planner";
+      return ["planner", "weather", "orders", "products", "inventory", "ledger", "partners", "reports"].includes(view) ? view : "planner";
     }
 
     function showView(view, options = {}) {
-      const nextView = ["planner", "orders", "products", "inventory", "ledger", "partners", "game"].includes(view) ? view : "planner";
+      const nextView = ["planner", "weather", "orders", "products", "inventory", "ledger", "partners", "reports", "game"].includes(view) ? view : "planner";
       if (nextView !== "game") stopMiniGameTimers();
       state.activeView = nextView;
       closeConfigPanel();
 
       els.plannerView.hidden = nextView !== "planner";
+      els.weatherView.hidden = nextView !== "weather";
       els.ordersView.hidden = nextView !== "orders";
       els.productView.hidden = nextView !== "products";
       els.inventoryView.hidden = nextView !== "inventory";
       els.ledgerView.hidden = nextView !== "ledger";
       els.partnersView.hidden = nextView !== "partners";
+      els.reportsView.hidden = nextView !== "reports";
       els.gameView.hidden = nextView !== "game";
       setAppTab(nextView, options.animateTab !== false);
 
+      if (nextView === "weather") {
+        renderWeather();
+        if (!state.weatherData && !state.weatherLoading) loadWeather();
+      }
       if (nextView === "orders") renderOrders();
       if (nextView === "products") renderProducts();
       if (nextView === "inventory") renderInventory();
       if (nextView === "ledger") renderLedger();
       if (nextView === "partners") renderPartners();
+      if (nextView === "reports") renderReports();
       if (nextView === "game") {
         renderGameMenu();
         selectMiniGame(state.activeMiniGame || "sliding");
@@ -7036,6 +9599,10 @@
 
     function showPlanner() {
       showView("planner");
+    }
+
+    function showWeather() {
+      showView("weather");
     }
 
     function showInventory() {
@@ -7056,6 +9623,10 @@
 
     function showPartners() {
       showView("partners");
+    }
+
+    function showReports() {
+      showView("reports");
     }
 
     function showGame() {
@@ -7246,6 +9817,7 @@
       if (state.arcade.reactionTimer) clearTimeout(state.arcade.reactionTimer);
       if (state.arcade.typingTimer) clearInterval(state.arcade.typingTimer);
       if (state.arcade.rouletteTimer) clearTimeout(state.arcade.rouletteTimer);
+      if (state.arcade.slidingFlashTimer) clearTimeout(state.arcade.slidingFlashTimer);
       if (state.arcade.ladderFrame) cancelAnimationFrame(state.arcade.ladderFrame);
       if (state.arcade.bombTimer) clearInterval(state.arcade.bombTimer);
       if (state.arcade.bombEndTimer) clearTimeout(state.arcade.bombEndTimer);
@@ -7256,6 +9828,7 @@
       state.arcade.reactionTimer = null;
       state.arcade.typingTimer = null;
       state.arcade.rouletteTimer = null;
+      state.arcade.slidingFlashTimer = null;
       state.arcade.ladderFrame = null;
       state.arcade.bombTimer = null;
       state.arcade.bombEndTimer = null;
@@ -7271,16 +9844,50 @@
         button.className = "small-btn";
         button.classList.toggle("active", state.activeMiniGame === game.id);
         button.type = "button";
-        button.textContent = game.name;
+        const icon = document.createElement("img");
+        icon.className = "game-icon";
+        icon.src = `assets/game-icons/${game.id}.png`;
+        icon.alt = "";
+        icon.setAttribute("aria-hidden", "true");
+
+        const label = textNode("span", "game-label", game.name);
+        button.append(icon, label);
         button.addEventListener("click", () => selectMiniGame(game.id));
         els.gameMenu.append(button);
+      });
+      renderGameRecords();
+    }
+
+    function renderGameRecords() {
+      if (!els.gameRecords) return;
+      els.gameRecords.innerHTML = "";
+      const recorded = miniGames
+        .map((game) => ({ game, text: getArcadeRecordText(game.id), updatedAt: state.arcadeRecords?.[game.id]?.updatedAt || "" }))
+        .filter((entry) => entry.text)
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+        .slice(0, 6);
+
+      if (!recorded.length) {
+        const empty = document.createElement("li");
+        empty.className = "game-record";
+        empty.append(textNode("strong", "", "아직 기록 없음"), textNode("span", "", "게임을 완료하면 여기에 표시됩니다."));
+        els.gameRecords.append(empty);
+        return;
+      }
+
+      recorded.forEach(({ game, text }) => {
+        const item = document.createElement("li");
+        item.className = "game-record";
+        item.append(textNode("strong", "", game.name), textNode("span", "", text));
+        els.gameRecords.append(item);
       });
     }
 
     function selectMiniGame(gameId) {
       stopMiniGameTimers();
-      state.activeMiniGame = gameId;
-      resetMiniGame(gameId);
+      state.activeMiniGame = normalizeMiniGameId(gameId);
+      save(STORAGE.activeMiniGame, state.activeMiniGame);
+      resetMiniGame(state.activeMiniGame);
       renderGameMenu();
       renderActiveMiniGame();
     }
@@ -7465,7 +10072,7 @@
           <h3 class="mini-game-title">${title}</h3>
           <button class="btn primary" data-action="reset-mini" type="button">${resetLabel}</button>
         </div>
-        <p class="mini-game-status">${statusText}</p>
+        <p class="mini-game-status" data-mini-status>${statusText}</p>
       `;
     }
 
@@ -7504,30 +10111,74 @@
     function renderSliding() {
       const game = state.arcade.sliding;
       const assets = ensureArcadeAssets();
-      const solved = [...Array(game.cols * game.rows - 1)].map((_, index) => index + 1).concat(0).join(",");
-      const won = game.tiles.join(",") === solved;
+      const won = isSlidingSolved();
       els.miniGameRoot.innerHTML = `
-        ${miniHeader("슬라이딩 퍼즐", `${game.cols}x${game.rows} · 이동 ${game.moves}회${won ? " · 완성!" : ""}${assets.slidingImage ? " · 사진 모드" : ""}`)}
+        ${miniHeader("슬라이딩 퍼즐", getSlidingStatusText(game, assets, won))}
         <div class="mini-toolbar">
           <label class="small-btn" for="slidingImageInput">사진 넣기</label>
           <input id="slidingImageInput" data-action="sliding-image" type="file" accept="image/*" hidden>
           ${assets.slidingImage ? `<button class="small-btn" data-action="clear-sliding-image" type="button">사진 제거</button>` : ""}
           <span class="upload-note">사진 비율에 따라 3x3, 3x4, 4x3 중 자동으로 고릅니다.</span>
         </div>
-        <div class="mini-board sliding-board" style="--puzzle-cols:${game.cols}; --puzzle-rows:${game.rows};">
+        <div class="mini-board sliding-board ${assets.slidingImage ? "image-mode" : ""}" style="--puzzle-cols:${game.cols}; --puzzle-rows:${game.rows};">
           ${game.tiles.map((tile, index) => renderSlidingTile(tile, index, assets.slidingImage, game.flash, game.cols, game.rows)).join("")}
         </div>
       `;
+      if (assets.slidingImage) updateSlidingBoard();
     }
 
     function renderSlidingTile(tile, index, image, flash, cols, rows) {
       const imageClass = image && tile ? "image-tile" : "";
-      const style = image && tile ? `style="background-image:url('${image}'); ${getSlidingPieceStyle(tile, cols, rows)}"` : "";
+      const style = image && tile ? `style="${getSlidingPieceStyle(tile, cols, rows)}"` : "";
       return `
-        <button class="mini-tile ${imageClass} ${flash === index ? "sliding-flash" : ""}" ${style} data-action="slide" data-index="${index}" type="button" ${tile ? "" : "disabled"}>
+        <button class="mini-tile ${imageClass} ${flash === index ? "sliding-flash" : ""}" ${style} data-action="slide" data-index="${index}" data-tile="${tile || ""}" type="button" ${tile ? "" : "disabled"}>
           ${image && tile ? "" : (tile || "")}
         </button>
       `;
+    }
+
+    function getSlidingStatusText(game, assets, won = isSlidingSolved()) {
+      return `${game.cols}x${game.rows} · 이동 ${game.moves}회${won ? " · 완성!" : ""}${assets.slidingImage ? " · 사진 모드" : ""}`;
+    }
+
+    function updateSlidingBoard() {
+      const game = state.arcade.sliding;
+      const assets = ensureArcadeAssets();
+      const board = els.miniGameRoot.querySelector(".sliding-board");
+      if (!board) {
+        renderSliding();
+        return;
+      }
+
+      const status = els.miniGameRoot.querySelector("[data-mini-status]");
+      if (status) {
+        const text = getSlidingStatusText(game, assets);
+        const recordText = getArcadeRecordText("sliding");
+        status.textContent = recordText ? `${text} · ${recordText}` : text;
+      }
+
+      board.classList.toggle("image-mode", Boolean(assets.slidingImage));
+      if (assets.slidingImage) {
+        board.style.setProperty("--sliding-image", `url("${assets.slidingImage.replace(/"/g, "%22")}")`);
+      } else {
+        board.style.removeProperty("--sliding-image");
+      }
+
+      const buttons = board.querySelectorAll("[data-action='slide']");
+      buttons.forEach((button, index) => {
+        const tile = game.tiles[index];
+        button.dataset.index = String(index);
+        button.dataset.tile = tile ? String(tile) : "";
+        button.disabled = !tile;
+        button.className = `mini-tile ${assets.slidingImage && tile ? "image-tile" : ""} ${game.flash === index ? "sliding-flash" : ""}`;
+        if (assets.slidingImage && tile) {
+          button.setAttribute("style", getSlidingPieceStyle(tile, game.cols, game.rows));
+          button.textContent = "";
+        } else {
+          button.removeAttribute("style");
+          button.textContent = tile || "";
+        }
+      });
     }
 
     function getSlidingPieceStyle(tile, cols, rows) {
@@ -7539,6 +10190,20 @@
       return `background-size:${cols * 100}% ${rows * 100}%; background-position:${x}% ${y}%;`;
     }
 
+    function clearSlidingFlashSoon(flashIndex) {
+      clearTimeout(state.arcade.slidingFlashTimer);
+      state.arcade.slidingFlashTimer = window.setTimeout(() => {
+        const game = state.arcade.sliding;
+        if (state.activeMiniGame !== "sliding" || !game || game.flash !== flashIndex) return;
+        game.flash = null;
+        if (ensureArcadeAssets().slidingImage) {
+          updateSlidingBoard();
+        } else {
+          renderSliding();
+        }
+      }, 220);
+    }
+
     function moveSliding(index) {
       const game = state.arcade.sliding;
       const blank = game.tiles.indexOf(0);
@@ -7547,7 +10212,12 @@
       game.flash = blank;
       game.moves += 1;
       if (isSlidingSolved()) setArcadeRecord("sliding", game.moves);
-      renderSliding();
+      if (ensureArcadeAssets().slidingImage) {
+        updateSlidingBoard();
+      } else {
+        renderSliding();
+      }
+      clearSlidingFlashSoon(blank);
     }
 
     function moveSlidingByDirection(direction) {
@@ -7577,6 +10247,7 @@
       const matched = game.cards.filter((card) => card.matched).length / 2;
       const columns = Math.min(4, Math.max(2, Math.ceil(Math.sqrt(game.cards.length))));
       const ratio = getMemoryRatioValue(assets.memoryRatio);
+      const hasImages = assets.memoryImages.length > 0;
       els.miniGameRoot.innerHTML = `
         ${miniHeader("기억력 카드 맞추기", `이동 ${game.moves}회 · 맞춘 쌍 ${matched}/${game.cards.length / 2}${assets.memoryImages.length ? ` · 이미지 ${assets.memoryImages.length}장` : ""}`)}
         <div class="mini-toolbar">
@@ -7593,12 +10264,21 @@
           ${assets.memoryImages.length ? `<button class="small-btn" data-action="clear-memory-images" type="button">이미지 제거</button>` : ""}
           <span class="upload-note">최대 8장까지 카드 쌍으로 사용합니다.</span>
         </div>
-        <div class="mini-board memory-board" style="grid-template-columns: repeat(${columns}, 1fr); --memory-ratio:${ratio};">
-          ${game.cards.map((card, index) => `
-            <button class="mini-tile ${game.lastFlip === index ? "memory-flip" : ""}" data-action="memory" data-index="${index}" type="button" ${card.matched ? "disabled" : ""}>
+        <div class="mini-board memory-board ${hasImages ? "has-images" : ""}" style="grid-template-columns: repeat(${columns}, 1fr); --memory-ratio:${ratio};">
+          ${game.cards.map((card, index) => {
+            const classes = [
+              "mini-tile",
+              game.lastFlip === index ? "memory-flip" : "",
+              card.matched ? "memory-matched" : "",
+              card.image ? "memory-image-card" : "",
+              game.picks.includes(index) && card.open && !card.matched ? "memory-selected" : ""
+            ].filter(Boolean).join(" ");
+            return `
+            <button class="${classes}" data-action="memory" data-index="${index}" type="button" ${card.matched ? "disabled" : ""}>
               ${renderMemoryFace(card)}
             </button>
-          `).join("")}
+          `;
+          }).join("")}
         </div>
       `;
     }
@@ -8210,12 +10890,25 @@
       renderSimon();
     }
 
+    function renderGomokuStone(mark) {
+      if (mark === "●") {
+        return `<img class="gomoku-stone" src="assets/game-stones/black.png" alt="흑돌">`;
+      }
+      if (mark === "○") {
+        return `<img class="gomoku-stone" src="assets/game-stones/white.png" alt="백돌">`;
+      }
+      return "";
+    }
+
     function renderGomoku() {
       const game = state.arcade.gomoku;
       els.miniGameRoot.innerHTML = `
         ${miniHeader("간단 오목 5목", game.message)}
         <div class="mini-board gomoku-board" style="grid-template-columns: repeat(10, 1fr);">
-          ${game.board.map((mark, index) => `<button class="mini-cell gomoku-cell" data-action="gomoku" data-index="${index}" type="button" ${mark || !game.active ? "disabled" : ""}>${mark}</button>`).join("")}
+          ${game.board.map((mark, index) => {
+            const stoneClass = mark === "●" ? "black-stone" : mark === "○" ? "white-stone" : "is-empty";
+            return `<button class="mini-cell gomoku-cell ${stoneClass}" data-action="gomoku" data-index="${index}" type="button" ${mark || !game.active ? "disabled" : ""}>${renderGomokuStone(mark)}</button>`;
+          }).join("")}
         </div>
       `;
     }
@@ -9672,7 +12365,7 @@
       if (!files.length) return;
 
       if (action === "sliding-image") {
-        const [image] = await readImageFiles(files.slice(0, 1), true);
+        const image = await readSlidingImageFile(files[0]);
         const assets = ensureArcadeAssets();
         assets.slidingImage = image.src;
         assets.slidingMeta = chooseSlidingGrid(image.width, image.height);
@@ -9686,6 +12379,41 @@
         resetMiniGame("memory");
         renderMemory();
       }
+    }
+
+    function readSlidingImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.addEventListener("load", () => {
+          const image = new Image();
+          image.addEventListener("load", () => {
+            const maxEdge = 900;
+            const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
+            const width = Math.max(1, Math.round(image.naturalWidth * scale));
+            const height = Math.max(1, Math.round(image.naturalHeight * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext("2d", { alpha: false });
+            if (!context) {
+              reject(new Error("Canvas unavailable"));
+              return;
+            }
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, width, height);
+            context.drawImage(image, 0, 0, width, height);
+            resolve({
+              src: canvas.toDataURL("image/jpeg", 0.86),
+              width,
+              height
+            });
+          });
+          image.addEventListener("error", reject);
+          image.src = reader.result;
+        });
+        reader.addEventListener("error", reject);
+        reader.readAsDataURL(file);
+      });
     }
 
     function readImageFiles(files, includeMeta = false) {
@@ -9870,12 +12598,21 @@
     }
 
     function bindEvents() {
+      els.globalSearch.addEventListener("input", () => {
+        state.globalSearchQuery = els.globalSearch.value;
+        renderGlobalSearch();
+      });
+      els.globalSearch.addEventListener("focus", renderGlobalSearch);
+      els.globalSearchClear.addEventListener("click", clearGlobalSearch);
+      els.globalSearchResults.addEventListener("click", (event) => event.stopPropagation());
       els.plannerTab.addEventListener("click", showPlanner);
+      els.weatherTab.addEventListener("click", showWeather);
       els.ordersTab.addEventListener("click", showOrders);
       els.productsTab.addEventListener("click", showProducts);
       els.inventoryTab.addEventListener("click", showInventory);
       els.ledgerTab.addEventListener("click", showLedger);
       els.partnersTab.addEventListener("click", showPartners);
+      els.reportsTab.addEventListener("click", showReports);
       els.openGame.addEventListener("click", showGame);
       els.configToggle.addEventListener("click", (event) => {
         event.stopPropagation();
@@ -9883,6 +12620,9 @@
       });
       els.configPanel.addEventListener("click", (event) => event.stopPropagation());
       document.addEventListener("click", closeConfigPanel);
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".global-search")) els.globalSearchResults.hidden = true;
+      });
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
           closeConfigPanel();
@@ -9921,6 +12661,14 @@
       els.exportData.addEventListener("click", exportData);
       els.importDataButton.addEventListener("click", () => els.importData.click());
       els.importData.addEventListener("change", importData);
+      els.restoreLastDeleted.addEventListener("click", () => restoreDeletedItem());
+      els.clearDeletedHistory.addEventListener("click", clearDeletedHistory);
+      els.exportCsv.addEventListener("click", exportCsv);
+      els.importCsvButton.addEventListener("click", () => els.importCsv.click());
+      els.importCsv.addEventListener("change", importCsv);
+      els.weatherForm.addEventListener("submit", searchWeather);
+      els.weatherRefresh.addEventListener("click", () => loadWeather());
+      els.weatherUseCurrent.addEventListener("click", useCurrentWeatherLocation);
       els.orderForm.addEventListener("submit", addOrUpdateOrder);
       els.orderPartnerSelect.addEventListener("change", fillOrderPartnerFromSelect);
       els.orderItemSelect.addEventListener("change", fillOrderItemFromSelect);
@@ -9936,6 +12684,10 @@
         state.orderQuery = "";
         state.orderFilter = "all";
         renderOrders();
+      });
+      els.reorderRefresh.addEventListener("click", () => {
+        renderReorderSuggestions();
+        renderReports();
       });
       els.productForm.addEventListener("submit", addOrUpdateProduct);
       els.productSearch.addEventListener("input", () => {
@@ -9959,6 +12711,15 @@
         state.inventoryQuery = "";
         state.inventoryFilter = "all";
         renderInventory();
+      });
+      els.scanFind.addEventListener("click", () => handleScanAction("find"));
+      els.scanInbound.addEventListener("click", () => handleScanAction("in"));
+      els.scanOutbound.addEventListener("click", () => handleScanAction("out"));
+      els.scanCode.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          handleScanAction("find");
+        }
       });
       els.flowAddNode.addEventListener("click", addFlowNode);
       els.flowNodeName.addEventListener("keydown", (event) => {
@@ -10002,6 +12763,15 @@
         state.partnerFilter = "all";
         renderPartners();
       });
+      els.reportMonth.addEventListener("change", () => {
+        state.reportMonth = els.reportMonth.value || toMonthKey(new Date());
+        renderReports();
+      });
+      els.printReport.addEventListener("click", () => printView("reports"));
+      els.printInventory.addEventListener("click", () => printView("inventory"));
+      els.printOrders.addEventListener("click", () => printView("orders"));
+      els.shareReport.addEventListener("click", shareReportSummary);
+      els.resumeLastGame.addEventListener("click", () => selectMiniGame(normalizeMiniGameId(load(STORAGE.activeMiniGame, state.activeMiniGame))));
       els.monthView.addEventListener("click", () => setViewMode("month"));
       els.weekView.addEventListener("click", () => setViewMode("week"));
       els.dayView.addEventListener("click", () => setViewMode("day"));
@@ -10017,14 +12787,25 @@
       els.scheduleForm.addEventListener("submit", addOrUpdateSchedule);
     }
 
+    function registerServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
     function init() {
+      state.activeMiniGame = normalizeMiniGameId(state.activeMiniGame);
       state.themeMode = normalizeThemeMode(state.themeMode);
       setThemeMode(state.themeMode, false);
       bindEvents();
+      registerServiceWorker();
       renderStopwatch();
       renderLaps();
       renderAlarms();
       renderNotes();
+      renderSafetyPanel();
+      renderGlobalSearch();
+      renderWeather();
       renderAllScheduleViews();
       bootstrapProductsFromSources();
       resetOrderForm();
@@ -10035,8 +12816,16 @@
       renderGameMenu();
       resetMiniGame(state.activeMiniGame);
       renderActiveMiniGame();
+      renderGameRecords();
+      const initialView = new URLSearchParams(location.search).get("view");
+      if (initialView) {
+        showView(initialView, { animateTab: false });
+      } else {
+        setAppTab("planner", false);
+      }
       updateClock();
       setInterval(updateClock, 1000);
+      checkBackupReminder();
       window.setTimeout(showIntroModal, 250);
     }
 

@@ -1,9 +1,11 @@
 {
   "name": "월루매니저",
   "short_name": "월루매니저",
-  "description": "일정, 발주, 품목, 재고, 장부, 거래처와 미니게임을 한 화면에서 관리하는 웹앱입니다.",
+  "description": "일정, 날씨, 발주, 품목, 재고, 장부, 거래처, 리포트와 미니게임을 한 화면에서 관리하는 웹앱입니다.",
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
   "background_color": "#edf3f8",
   "theme_color": "#3158d4",
   "icons": [
@@ -16,6 +18,18 @@
       "src": "assets/favicon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "재고관리",
+      "url": "./?view=inventory",
+      "description": "재고 현황을 엽니다."
+    },
+    {
+      "name": "리포트",
+      "url": "./?view=reports",
+      "description": "운영 리포트를 엽니다."
     }
   ]
 }
