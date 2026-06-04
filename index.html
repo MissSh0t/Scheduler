@@ -211,7 +211,9 @@
       display: grid;
       gap: 14px;
       width: min(360px, calc(100vw - 32px));
+      max-height: calc(100vh - 24px);
       padding: 14px;
+      overflow: auto;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: rgba(255, 255, 255, 0.94);
@@ -221,6 +223,18 @@
 
     .config-panel[hidden] {
       display: none;
+    }
+
+    .config-panel *,
+    .config-panel *::before,
+    .config-panel *::after {
+      min-width: 0;
+    }
+
+    .config-panel a,
+    .config-panel p,
+    .config-panel button {
+      overflow-wrap: anywhere;
     }
 
     .global-search {
@@ -298,6 +312,7 @@
     .config-section {
       display: grid;
       gap: 10px;
+      min-width: 0;
     }
 
     .config-title {
@@ -335,6 +350,7 @@
     .theme-tabs {
       --indicator-width: calc((100% - 16px) / 3);
       grid-template-columns: repeat(3, minmax(74px, 1fr));
+      min-width: 0;
     }
 
     .app-tabs[data-active="weather"] {
@@ -1342,6 +1358,24 @@
       grid-template-columns: 1fr 1fr;
     }
 
+    .config-panel .backup-actions,
+    .config-panel .csv-actions {
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    }
+
+    .config-panel .btn,
+    .config-panel .small-btn,
+    .config-panel select {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .config-panel .btn,
+    .config-panel .small-btn {
+      white-space: normal;
+      line-height: 1.2;
+    }
+
     .management-grid {
       display: grid;
       grid-template-columns: minmax(300px, 0.78fr) minmax(460px, 1.22fr);
@@ -2002,6 +2036,34 @@
       color: #5d4525;
     }
 
+    .update-toast {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 70;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      width: min(460px, calc(100% - 36px));
+      padding: 14px;
+      border: 1px solid rgba(49, 88, 212, 0.28);
+      border-radius: var(--radius);
+      background: rgba(248, 250, 255, 0.96);
+      box-shadow: 0 18px 55px rgba(15, 23, 42, 0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .update-toast[hidden] {
+      display: none;
+    }
+
+    .update-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
     body.modal-open {
       overflow: hidden;
     }
@@ -2105,6 +2167,79 @@
       align-items: start;
     }
 
+    .game-menu-column {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .game-menu-tools {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .game-filter-tabs {
+      display: flex;
+      gap: 6px;
+      min-width: 0;
+      padding: 6px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: var(--shadow-soft);
+      scrollbar-width: thin;
+    }
+
+    .game-filter-tabs button {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: none;
+    }
+
+    .game-filter-tabs button.active {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .game-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .game-quick-row[hidden] {
+      display: none;
+    }
+
+    .game-quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 850;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .game-quick-chip img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(16, 24, 40, 0.14));
+    }
+
     .game-menu {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2118,7 +2253,14 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .game-menu button {
+    .game-menu-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 34px;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .game-menu-select {
       display: grid;
       grid-template-columns: 32px minmax(0, 1fr);
       gap: 8px;
@@ -2134,6 +2276,28 @@
       box-shadow: none;
     }
 
+    .game-favorite-button {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      min-width: 34px;
+      min-height: 48px;
+      padding: 0;
+      border-color: transparent;
+      background: rgba(255, 255, 255, 0.62);
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1;
+      box-shadow: none;
+    }
+
+    .game-favorite-button.active {
+      border-color: rgba(245, 158, 11, 0.36);
+      background: rgba(254, 243, 199, 0.9);
+      color: #b7791f;
+      box-shadow: 0 8px 16px rgba(245, 158, 11, 0.12);
+    }
+
     .game-icon {
       display: block;
       width: 32px;
@@ -2147,23 +2311,36 @@
       overflow-wrap: anywhere;
     }
 
-    .game-menu button.active {
+    .game-menu-select.active {
       color: #fff;
       background: var(--blue);
       border-color: var(--blue);
       box-shadow: 0 8px 18px rgba(49, 88, 212, 0.18);
     }
 
-    .game-menu button:hover:not(.active) {
+    .game-menu-select:hover:not(.active),
+    .game-favorite-button:hover {
       border-color: var(--line);
       background: rgba(255, 255, 255, 0.88);
       transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
     }
 
-    .game-menu button.active:hover {
+    .game-menu-select.active:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 22px rgba(49, 88, 212, 0.24);
+    }
+
+    .game-menu-empty {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      font-weight: 800;
+      text-align: center;
     }
 
     .game-record-panel {
@@ -2177,21 +2354,78 @@
       box-shadow: var(--shadow-soft);
     }
 
+    .game-record-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .game-record-stat {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .game-record-stat img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 5px rgba(16, 24, 40, 0.16));
+    }
+
+    .game-record-stat span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .game-record-stat strong {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      font-size: 14px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .game-records {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .game-record {
       display: grid;
-      gap: 3px;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
       min-width: 0;
       padding: 8px;
       border: 1px solid var(--line);
       border-radius: 7px;
       background: rgba(255, 255, 255, 0.78);
+      cursor: pointer;
+    }
+
+    .game-record.empty {
+      grid-template-columns: 1fr;
+      cursor: default;
+    }
+
+    .game-record img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 5px rgba(16, 24, 40, 0.14));
     }
 
     .game-record strong {
+      display: block;
       overflow-wrap: anywhere;
       font-size: 12px;
     }
@@ -2413,6 +2647,120 @@
       background: var(--red);
     }
 
+    .mines-stage {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: clamp(330px, 42vw, 430px);
+      padding: clamp(18px, 3vw, 30px);
+      overflow: hidden;
+      border: 1px solid rgba(245, 197, 94, 0.36);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(3, 10, 25, 0.1), rgba(3, 10, 25, 0.32)),
+        url("assets/game-art/mines-stage.webp") center / cover no-repeat,
+        #071827;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 18px 36px rgba(15, 23, 42, 0.18);
+    }
+
+    .mines-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.18), transparent 52%),
+        linear-gradient(180deg, transparent, rgba(3, 7, 18, 0.18));
+      pointer-events: none;
+    }
+
+    .mines-board {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 380px);
+      padding: clamp(10px, 2.2vw, 16px);
+      gap: clamp(5px, 1vw, 8px);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(5, 14, 31, 0.42);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 18px 36px rgba(5, 12, 28, 0.26);
+      backdrop-filter: blur(5px);
+    }
+
+    .mines-board .mine-cell {
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      border-radius: 10px;
+      background: url("assets/game-art/mines-tile.webp") center / cover no-repeat;
+      color: #e0f2fe;
+      font-size: clamp(18px, 4.8vw, 28px);
+      font-weight: 950;
+      line-height: 1;
+      text-shadow: 0 2px 5px rgba(2, 6, 23, 0.52);
+      box-shadow:
+        0 7px 14px rgba(3, 7, 18, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+    }
+
+    .mines-board .mine-cell:hover:not(:disabled) {
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow:
+        0 13px 22px rgba(3, 7, 18, 0.34),
+        0 0 18px rgba(34, 211, 238, 0.22),
+        0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+    }
+
+    .mines-board .mine-cell.revealed {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.72), transparent 36%),
+        linear-gradient(145deg, #e7f7ff, #c7d9ea);
+      color: #1d4ed8;
+      box-shadow:
+        inset 0 3px 10px rgba(15, 23, 42, 0.16),
+        0 0 0 1px rgba(255, 255, 255, 0.58);
+    }
+
+    .mines-board .mine-cell.flagged {
+      box-shadow:
+        0 9px 18px rgba(3, 7, 18, 0.28),
+        0 0 20px rgba(248, 113, 113, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+    }
+
+    .mine-flag {
+      color: #fee2e2;
+      font-size: 1.15em;
+      filter: drop-shadow(0 3px 4px rgba(127, 29, 29, 0.45));
+    }
+
+    .mine-count {
+      color: currentColor;
+    }
+
+    .mine-count-1 { color: #2563eb; }
+    .mine-count-2 { color: #0f766e; }
+    .mine-count-3 { color: #dc2626; }
+    .mine-count-4 { color: #7c3aed; }
+    .mine-count-5,
+    .mine-count-6,
+    .mine-count-7,
+    .mine-count-8 { color: #9a3412; }
+
+    .mines-board .mine-cell.bomb {
+      background: url("assets/game-art/mines-bomb.webp") center / cover no-repeat;
+      color: transparent;
+      text-shadow: none;
+      box-shadow:
+        0 0 26px rgba(248, 113, 113, 0.42),
+        0 12px 24px rgba(127, 29, 29, 0.3);
+    }
+
     .tile-2048 {
       font-size: 20px;
       background: #eef2f6;
@@ -2614,20 +2962,50 @@
 
     .roulette-stage {
       position: relative;
+      isolation: isolate;
       display: grid;
       place-items: center;
       min-height: 430px;
       padding: 18px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(245, 197, 94, 0.38);
       border-radius: var(--radius);
-      background: var(--surface);
+      background:
+        linear-gradient(180deg, rgba(3, 10, 25, 0.04), rgba(3, 10, 25, 0.28)),
+        url("assets/game-art/roulette-stage.webp") center / cover no-repeat,
+        #071827;
       overflow: hidden;
-      box-shadow: var(--shadow-soft);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        0 18px 36px rgba(15, 23, 42, 0.18);
+    }
+
+    .roulette-stage::before,
+    .roulette-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .roulette-stage::before {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18), transparent 34%),
+        radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.22), transparent 58%);
+      mix-blend-mode: screen;
+    }
+
+    .roulette-stage::after {
+      background: linear-gradient(180deg, rgba(3, 7, 18, 0), rgba(3, 7, 18, 0.22));
     }
 
     .roulette-wheel-wrap {
+      position: relative;
+      z-index: 1;
       width: min(100%, 390px);
       aspect-ratio: 1 / 1;
+      border-radius: 999px;
+      filter: drop-shadow(0 24px 30px rgba(3, 7, 18, 0.34));
       will-change: transform;
     }
 
@@ -2635,37 +3013,42 @@
       display: block;
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 18px 24px rgba(16, 24, 40, 0.12));
+      filter: drop-shadow(0 0 22px rgba(20, 184, 166, 0.2));
     }
 
     .roulette-pointer {
       position: absolute;
-      top: 12px;
+      top: 20px;
       left: 50%;
-      z-index: 3;
+      z-index: 4;
       width: 0;
       height: 0;
-      border-right: 15px solid transparent;
-      border-left: 15px solid transparent;
-      border-top: 28px solid var(--red);
+      border-right: 18px solid transparent;
+      border-left: 18px solid transparent;
+      border-top: 32px solid #f43f5e;
       transform: translateX(-50%);
-      filter: drop-shadow(0 5px 8px rgba(16, 24, 40, 0.18));
+      filter:
+        drop-shadow(0 4px 0 rgba(255, 255, 255, 0.26))
+        drop-shadow(0 8px 10px rgba(3, 7, 18, 0.34));
     }
 
     .roulette-hub {
       position: absolute;
-      z-index: 2;
+      top: 50%;
+      left: 50%;
+      z-index: 3;
       display: grid;
       place-items: center;
-      width: 86px;
-      height: 86px;
-      border: 1px solid var(--line);
+      width: clamp(78px, 16vw, 104px);
+      height: clamp(78px, 16vw, 104px);
+      border: 0;
       border-radius: 999px;
-      background: var(--panel);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 850;
-      box-shadow: 0 12px 26px rgba(16, 24, 40, 0.14);
+      background: url("assets/game-art/roulette-hub.webp") center / cover no-repeat;
+      color: transparent;
+      box-shadow:
+        0 16px 28px rgba(3, 7, 18, 0.34),
+        0 0 0 1px rgba(255, 255, 255, 0.24) inset;
+      transform: translate(-50%, -50%);
       pointer-events: none;
     }
 
@@ -2785,6 +3168,53 @@
       align-content: center;
     }
 
+    .party-art-stage {
+      --party-stage-bg: none;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      align-content: center;
+      border-color: rgba(245, 197, 94, 0.36);
+      background:
+        linear-gradient(180deg, rgba(3, 10, 25, 0.08), rgba(3, 10, 25, 0.34)),
+        var(--party-stage-bg) center / cover no-repeat,
+        #071827;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        0 18px 36px rgba(15, 23, 42, 0.18);
+    }
+
+    .party-art-stage::before,
+    .party-art-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .party-art-stage::before {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18), transparent 34%),
+        radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.18), transparent 58%);
+      mix-blend-mode: screen;
+    }
+
+    .party-art-stage::after {
+      background: linear-gradient(180deg, rgba(3, 7, 18, 0), rgba(3, 7, 18, 0.24));
+    }
+
+    .party-art-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .drawlots-stage { --party-stage-bg: url("assets/game-art/drawlots-stage.webp"); }
+    .bingo-stage { --party-stage-bg: url("assets/game-art/bingo-stage.webp"); }
+    .mission-stage { --party-stage-bg: url("assets/game-art/mission-stage.webp"); }
+    .order-stage { --party-stage-bg: url("assets/game-art/order-stage.webp"); }
+    .bomb-stage { --party-stage-bg: url("assets/game-art/bomb-stage.webp"); }
+
     .party-panel {
       align-content: start;
     }
@@ -2823,6 +3253,18 @@
       text-align: center;
       overflow-wrap: anywhere;
       box-shadow: var(--shadow-soft);
+    }
+
+    .party-art-stage .party-card,
+    .party-art-stage .team-box,
+    .party-art-stage .tournament-match,
+    .party-art-stage .search-item {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(248, 250, 252, 0.9);
+      box-shadow:
+        0 12px 24px rgba(3, 7, 18, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(6px);
     }
 
     button.party-card {
@@ -2865,6 +3307,18 @@
       text-align: center;
       box-shadow: var(--shadow-soft);
       overflow-wrap: anywhere;
+    }
+
+    .party-art-stage .party-big {
+      border-color: rgba(255, 255, 255, 0.26);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.34), transparent 32%),
+        rgba(248, 250, 252, 0.9);
+      box-shadow:
+        0 18px 32px rgba(3, 7, 18, 0.26),
+        0 0 34px rgba(20, 184, 166, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(8px);
     }
 
     .party-list {
@@ -2918,14 +3372,16 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
+      width: min(100%, 430px);
+      margin: 0 auto;
     }
 
     .bingo-cell {
       min-height: 74px;
       padding: 7px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(203, 213, 225, 0.88);
       border-radius: 7px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.9);
       color: var(--ink);
       font-size: 13px;
       font-weight: 800;
@@ -2936,71 +3392,334 @@
 
     .bingo-cell.marked {
       border-color: var(--teal);
-      background: var(--teal-soft);
-      color: #0f5b50;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.48), transparent 34%),
+        linear-gradient(145deg, #5eead4, #0f766e);
+      color: #ecfeff;
+      text-shadow: 0 2px 4px rgba(15, 118, 110, 0.5);
+      box-shadow:
+        0 10px 18px rgba(15, 118, 110, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .chance-stage {
+      --chance-bg: none;
+      position: relative;
+      isolation: isolate;
+      min-height: clamp(320px, 42vw, 430px);
+      overflow: hidden;
+      align-content: center;
+      border-color: rgba(245, 197, 94, 0.38);
+      background:
+        linear-gradient(180deg, rgba(3, 10, 25, 0.1), rgba(3, 10, 25, 0.32)),
+        var(--chance-bg) center / cover no-repeat,
+        #071827;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 18px 36px rgba(15, 23, 42, 0.18);
+    }
+
+    .chance-stage::before,
+    .chance-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .chance-stage::before {
+      background:
+        radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.2), transparent 34%),
+        radial-gradient(circle at 50% 52%, rgba(20, 184, 166, 0.22), transparent 58%);
+      mix-blend-mode: screen;
+    }
+
+    .chance-stage::after {
+      background: linear-gradient(180deg, rgba(3, 7, 18, 0), rgba(3, 7, 18, 0.22));
+    }
+
+    .chance-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dice-stage {
+      --chance-bg: url("assets/game-art/dice-stage.webp");
+    }
+
+    .coin-stage {
+      --chance-bg: url("assets/game-art/coin-stage.webp");
+    }
+
+    .dice-scene,
+    .coin-scene {
+      display: grid;
+      place-items: center;
+      min-height: 250px;
     }
 
     .dice-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: clamp(8px, 1.6vw, 16px);
+      max-width: min(100%, 680px);
+      margin: 0 auto;
+      padding: clamp(8px, 2vw, 18px);
     }
 
-    .dice-face,
-    .coin-face {
+    .dice-face {
+      position: relative;
       display: grid;
       place-items: center;
-      min-width: 86px;
-      min-height: 86px;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
-      color: var(--blue);
-      font-size: 30px;
-      font-weight: 900;
-      box-shadow: var(--shadow-soft);
+      width: clamp(78px, 12vw, 116px);
+      height: clamp(78px, 12vw, 116px);
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 24px;
+      background: url("assets/game-art/dice-face.webp") center / cover no-repeat;
+      color: #111827;
+      font-size: clamp(32px, 5.4vw, 56px);
+      font-weight: 950;
+      line-height: 1;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 14px 24px rgba(5, 12, 28, 0.32),
+        0 0 0 1px rgba(255, 255, 255, 0.32) inset;
       transform-origin: center;
       will-change: transform;
     }
 
-    .coin-face {
-      width: 180px;
-      height: 180px;
-      margin: 0 auto;
+    .dice-face::after {
+      content: "";
+      position: absolute;
+      inset: 9%;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 44%);
+      pointer-events: none;
+    }
+
+    .dice-value,
+    .dice-pips {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dice-pips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      place-items: center;
+      width: 64%;
+      height: 64%;
+    }
+
+    .dice-pip {
+      width: clamp(9px, 1.45vw, 15px);
+      height: clamp(9px, 1.45vw, 15px);
       border-radius: 999px;
-      font-size: 38px;
-      color: #fff;
-      background: var(--blue);
+      background:
+        radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.36), transparent 34%),
+        #172033;
+      box-shadow:
+        inset 0 2px 3px rgba(0, 0, 0, 0.38),
+        0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .dice-pip.empty {
+      visibility: hidden;
     }
 
     .dice-face.rolling {
       animation: diceRoll 260ms linear infinite;
-      box-shadow: 0 16px 26px rgba(16, 24, 40, 0.16);
+      box-shadow:
+        0 22px 34px rgba(5, 12, 28, 0.38),
+        0 0 28px rgba(20, 184, 166, 0.32);
+    }
+
+    .coin-scene {
+      min-height: 280px;
+      perspective: 900px;
+    }
+
+    .coin-guide {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .coin-guide-item {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 5px 9px 5px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(6, 18, 38, 0.56);
+      color: #fff8df;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 8px 16px rgba(5, 12, 28, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .coin-guide-mark {
+      width: 24px;
+      height: 24px;
+      margin-right: 6px;
+      border-radius: 999px;
+      background: url("assets/game-art/coin-front.webp") center / cover no-repeat;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset,
+        0 3px 6px rgba(5, 12, 28, 0.24);
+    }
+
+    .coin-guide-mark.back {
+      background-image: url("assets/game-art/coin-back.webp");
+    }
+
+    .coin-face {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(178px, 32vw, 242px);
+      height: clamp(178px, 32vw, 242px);
+      margin: 0 auto;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 999px;
+      background: url("assets/game-art/coin-front.webp") center / cover no-repeat;
+      color: #fffbea;
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 950;
+      text-shadow:
+        0 2px 0 rgba(79, 46, 7, 0.68),
+        0 8px 18px rgba(79, 46, 7, 0.3);
+      box-shadow:
+        0 24px 38px rgba(5, 12, 28, 0.36),
+        0 0 36px rgba(250, 204, 21, 0.24);
+      transform-style: preserve-3d;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .coin-face.back {
+      background-image: url("assets/game-art/coin-back.webp");
+    }
+
+    .coin-face::before,
+    .coin-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .coin-face::before {
+      background: radial-gradient(circle at 34% 22%, rgba(255, 255, 255, 0.62), transparent 18%);
+      mix-blend-mode: screen;
+    }
+
+    .coin-face::after {
+      border-radius: inherit;
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.28),
+        inset 0 -18px 30px rgba(77, 43, 5, 0.18);
     }
 
     .coin-face.flipping {
-      animation: coinFlipStretch 300ms linear infinite;
-      box-shadow: 0 18px 30px rgba(49, 88, 212, 0.26);
+      animation: coinFlipStretch 760ms cubic-bezier(0.22, 0.72, 0.28, 1) infinite;
+      box-shadow:
+        0 30px 46px rgba(5, 12, 28, 0.42),
+        0 0 42px rgba(20, 184, 166, 0.34),
+        0 0 46px rgba(250, 204, 21, 0.3);
     }
 
     .bomb-display {
+      position: relative;
       display: grid;
+      grid-template-rows: auto auto;
+      gap: 10px;
       place-items: center;
       min-height: 220px;
-      border: 1px solid var(--line);
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.26);
       border-radius: var(--radius);
-      background: #fff;
-      color: var(--red);
-      font-size: clamp(32px, 8vw, 70px);
+      background:
+        radial-gradient(circle at 50% 32%, rgba(248, 113, 113, 0.18), transparent 34%),
+        rgba(5, 14, 31, 0.58);
+      color: #fff7ed;
+      font-size: clamp(24px, 6vw, 54px);
       font-weight: 900;
       text-align: center;
-      box-shadow: var(--shadow-soft);
+      text-shadow: 0 4px 12px rgba(2, 6, 23, 0.54);
+      box-shadow:
+        0 18px 34px rgba(3, 7, 18, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .bomb-orb {
+      position: relative;
+      width: clamp(84px, 18vw, 128px);
+      height: clamp(84px, 18vw, 128px);
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.42), transparent 18%),
+        radial-gradient(circle at 55% 60%, #101827 0 58%, #020617 100%);
+      box-shadow:
+        0 18px 28px rgba(2, 6, 23, 0.46),
+        inset -14px -16px 24px rgba(0, 0, 0, 0.34),
+        inset 9px 8px 16px rgba(148, 163, 184, 0.16);
+    }
+
+    .bomb-orb::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      width: 42px;
+      height: 26px;
+      border: 7px solid #b7791f;
+      border-bottom: 0;
+      border-radius: 999px 999px 0 0;
+      transform: translateX(-50%) rotate(5deg);
+    }
+
+    .bomb-orb::after {
+      content: "";
+      position: absolute;
+      top: -33px;
+      left: calc(50% + 22px);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle, #fff7ed 0 16%, #facc15 17% 34%, #f97316 35% 58%, transparent 60%);
+      filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.72));
+      transform: rotate(12deg);
+    }
+
+    .bomb-holder {
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .bomb-display.running {
       animation: bombPulse 620ms ease-in-out infinite alternate;
+    }
+
+    .bomb-display.running .bomb-orb {
+      animation: bombWobble 420ms ease-in-out infinite alternate;
     }
 
     @keyframes partyPop {
@@ -3032,34 +3751,49 @@
 
     @keyframes coinFlipStretch {
       0% {
-        transform: translateY(0) scaleX(1) scaleY(1);
+        transform: translateY(0) rotateY(0deg) rotateZ(0deg) scale(1);
       }
       15% {
-        transform: translateY(-26px) scaleX(0.58) scaleY(1.32);
+        transform: translateY(-34px) rotateY(150deg) rotateZ(6deg) scale(1.04);
       }
       32% {
-        transform: translateY(-2px) scaleX(1.34) scaleY(0.46);
+        transform: translateY(-8px) rotateY(320deg) rotateZ(-4deg) scale(0.94);
       }
       50% {
-        transform: translateY(-24px) scaleX(0.5) scaleY(1.38);
+        transform: translateY(-38px) rotateY(540deg) rotateZ(5deg) scale(1.08);
       }
       68% {
-        transform: translateY(-2px) scaleX(1.28) scaleY(0.5);
+        transform: translateY(-6px) rotateY(720deg) rotateZ(-4deg) scale(0.98);
       }
       84% {
-        transform: translateY(-16px) scaleX(0.7) scaleY(1.24);
+        transform: translateY(-20px) rotateY(880deg) rotateZ(3deg) scale(1.03);
       }
       100% {
-        transform: translateY(0) scaleX(1) scaleY(1);
+        transform: translateY(0) rotateY(1080deg) rotateZ(0deg) scale(1);
       }
     }
 
     @keyframes bombPulse {
       0% {
-        box-shadow: 0 0 0 0 rgba(194, 65, 60, 0.18);
+        box-shadow:
+          0 18px 34px rgba(3, 7, 18, 0.28),
+          0 0 0 0 rgba(248, 113, 113, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
       }
       100% {
-        box-shadow: 0 0 0 12px rgba(194, 65, 60, 0.02);
+        box-shadow:
+          0 22px 42px rgba(3, 7, 18, 0.34),
+          0 0 0 14px rgba(248, 113, 113, 0.02),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    @keyframes bombWobble {
+      0% {
+        transform: rotate(-4deg) scale(0.98);
+      }
+      100% {
+        transform: rotate(5deg) scale(1.04);
       }
     }
 
@@ -3250,6 +3984,95 @@
       color: var(--ink);
     }
 
+    :root[data-theme="dark"] .chance-stage {
+      border-color: rgba(245, 197, 94, 0.34);
+      background:
+        linear-gradient(180deg, rgba(3, 7, 18, 0.1), rgba(3, 7, 18, 0.4)),
+        var(--chance-bg) center / cover no-repeat,
+        #071827;
+    }
+
+    :root[data-theme="dark"] .party-art-stage {
+      border-color: rgba(245, 197, 94, 0.34);
+      background:
+        linear-gradient(180deg, rgba(3, 7, 18, 0.08), rgba(3, 7, 18, 0.42)),
+        var(--party-stage-bg) center / cover no-repeat,
+        #071827;
+    }
+
+    :root[data-theme="dark"] .party-art-stage .party-card,
+    :root[data-theme="dark"] .party-art-stage .party-big,
+    :root[data-theme="dark"] .party-art-stage .team-box,
+    :root[data-theme="dark"] .party-art-stage .tournament-match,
+    :root[data-theme="dark"] .party-art-stage .search-item,
+    :root[data-theme="dark"] .party-art-stage .bingo-cell {
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(248, 250, 252, 0.9);
+      color: #0f172a;
+    }
+
+    :root[data-theme="dark"] .party-art-stage .bingo-cell.marked {
+      border-color: rgba(94, 234, 212, 0.72);
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.48), transparent 34%),
+        linear-gradient(145deg, #5eead4, #0f766e);
+      color: #ecfeff;
+    }
+
+    :root[data-theme="dark"] .game-filter-tabs,
+    :root[data-theme="dark"] .game-quick-chip,
+    :root[data-theme="dark"] .game-record-stat,
+    :root[data-theme="dark"] .game-menu-empty {
+      border-color: var(--line);
+      background: #111827;
+      color: var(--ink);
+    }
+
+    :root[data-theme="dark"] .mines-stage {
+      border-color: rgba(245, 197, 94, 0.34);
+      background:
+        linear-gradient(180deg, rgba(3, 7, 18, 0.1), rgba(3, 7, 18, 0.4)),
+        url("assets/game-art/mines-stage.webp") center / cover no-repeat,
+        #071827;
+    }
+
+    :root[data-theme="dark"] .mines-board {
+      border-color: rgba(125, 211, 252, 0.26);
+      background: rgba(5, 14, 31, 0.52);
+    }
+
+    :root[data-theme="dark"] .mines-board .mine-cell {
+      border-color: rgba(125, 211, 252, 0.32);
+      background: url("assets/game-art/mines-tile.webp") center / cover no-repeat;
+      color: #e0f2fe;
+    }
+
+    :root[data-theme="dark"] .mines-board .mine-cell.revealed {
+      border-color: rgba(255, 255, 255, 0.48);
+      background: linear-gradient(145deg, rgba(248, 250, 252, 0.93), rgba(186, 230, 253, 0.88));
+      color: #0f172a;
+    }
+
+    :root[data-theme="dark"] .mines-board .mine-cell.bomb {
+      border-color: rgba(248, 113, 113, 0.78);
+      background: url("assets/game-art/mines-bomb.webp") center / cover no-repeat;
+      color: transparent;
+    }
+
+    :root[data-theme="dark"] .dice-face {
+      background: url("assets/game-art/dice-face.webp") center / cover no-repeat;
+      color: #111827;
+    }
+
+    :root[data-theme="dark"] .coin-face {
+      background: url("assets/game-art/coin-front.webp") center / cover no-repeat;
+      color: #fffbea;
+    }
+
+    :root[data-theme="dark"] .coin-face.back {
+      background-image: url("assets/game-art/coin-back.webp");
+    }
+
     :root[data-theme="dark"] .tile-v-2 { background: #dbeafe; color: #1e3a8a; }
     :root[data-theme="dark"] .tile-v-4 { background: #ccfbf1; color: #115e59; }
     :root[data-theme="dark"] .tile-v-8 { background: #fef3c7; color: #92400e; }
@@ -3300,6 +4123,59 @@
       background: var(--surface);
     }
 
+    :root[data-theme="dark"] .chance-stage {
+      border-color: rgba(245, 197, 94, 0.34);
+      background:
+        linear-gradient(180deg, rgba(3, 7, 18, 0.1), rgba(3, 7, 18, 0.4)),
+        var(--chance-bg) center / cover no-repeat,
+        #071827;
+    }
+
+    :root[data-theme="dark"] .party-art-stage {
+      border-color: rgba(245, 197, 94, 0.34);
+      background:
+        linear-gradient(180deg, rgba(3, 7, 18, 0.08), rgba(3, 7, 18, 0.42)),
+        var(--party-stage-bg) center / cover no-repeat,
+        #071827;
+    }
+
+    :root[data-theme="dark"] .party-art-stage .party-card,
+    :root[data-theme="dark"] .party-art-stage .party-big,
+    :root[data-theme="dark"] .party-art-stage .team-box,
+    :root[data-theme="dark"] .party-art-stage .tournament-match,
+    :root[data-theme="dark"] .party-art-stage .search-item,
+    :root[data-theme="dark"] .party-art-stage .bingo-cell {
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(248, 250, 252, 0.9);
+      color: #0f172a;
+    }
+
+    :root[data-theme="dark"] .party-art-stage .bingo-cell.marked {
+      border-color: rgba(94, 234, 212, 0.72);
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.48), transparent 34%),
+        linear-gradient(145deg, #5eead4, #0f766e);
+      color: #ecfeff;
+    }
+
+    :root[data-theme="dark"] .mines-board {
+      border-color: rgba(125, 211, 252, 0.26);
+      background: rgba(5, 14, 31, 0.52);
+    }
+
+    :root[data-theme="dark"] .roulette-stage {
+      border-color: rgba(245, 197, 94, 0.34);
+      background:
+        linear-gradient(180deg, rgba(3, 7, 18, 0.1), rgba(3, 7, 18, 0.4)),
+        url("assets/game-art/roulette-stage.webp") center / cover no-repeat,
+        #071827;
+    }
+
+    :root[data-theme="dark"] .roulette-hub {
+      background: url("assets/game-art/roulette-hub.webp") center / cover no-repeat;
+      color: transparent;
+    }
+
     :root[data-theme="dark"] .transaction-item {
       border-color: var(--line);
       background: #111827;
@@ -3331,7 +4207,8 @@
     }
 
     :root[data-theme="dark"] .btn.ghost:hover:not(:disabled),
-    :root[data-theme="dark"] .game-menu button:hover:not(.active),
+    :root[data-theme="dark"] .game-menu-select:hover:not(.active),
+    :root[data-theme="dark"] .game-favorite-button:hover,
     :root[data-theme="dark"] .lap-list li:hover,
     :root[data-theme="dark"] .alarm-item:hover,
     :root[data-theme="dark"] .note-item:hover,
@@ -3371,7 +4248,8 @@
     :root[data-theme="dark"] .backup-note,
     :root[data-theme="dark"] .developer-info,
     :root[data-theme="dark"] .intro-card,
-    :root[data-theme="dark"] .intro-notice {
+    :root[data-theme="dark"] .intro-notice,
+    :root[data-theme="dark"] .update-toast {
       border-color: var(--line);
       background: var(--surface);
     }
@@ -3479,7 +4357,6 @@
       color: #fff;
     }
 
-    :root[data-theme="dark"] .coin-face,
     :root[data-theme="dark"] .party-card.active {
       background: var(--blue);
       color: #fff;
@@ -3596,6 +4473,19 @@
         flex: 0 0 auto;
       }
 
+      .settings-wrap {
+        position: static;
+      }
+
+      .config-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        width: auto;
+        max-height: calc(100dvh - 48px);
+      }
+
       .now {
         text-align: left;
       }
@@ -3630,8 +4520,12 @@
         box-shadow: 0 8px 18px rgba(49, 88, 212, 0.22);
       }
 
-      .game-menu button {
+      .game-menu-select,
+      .game-favorite-button {
         min-height: 44px;
+      }
+
+      .game-menu-select {
         padding: 0 8px;
       }
 
@@ -3781,9 +4675,83 @@
         grid-template-columns: 1fr;
       }
 
+      .game-record-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .game-menu {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+
+      .game-filter-tabs {
+        margin-inline: -2px;
+      }
+
       .mini-game-root {
         min-height: 420px;
         padding: 12px;
+      }
+
+      .chance-stage,
+      .party-art-stage {
+        min-height: 300px;
+        padding: 10px;
+      }
+
+      .mines-stage,
+      .roulette-stage {
+        min-height: 300px;
+        padding: 10px;
+      }
+
+      .mines-board {
+        width: min(100%, 320px);
+        gap: 5px;
+        padding: 8px;
+      }
+
+      .roulette-wheel-wrap {
+        width: min(100%, 300px);
+      }
+
+      .roulette-hub {
+        width: 76px;
+        height: 76px;
+      }
+
+      .dice-scene,
+      .coin-scene {
+        min-height: 230px;
+      }
+
+      .bingo-grid {
+        gap: 4px;
+      }
+
+      .bingo-cell {
+        min-height: 54px;
+        padding: 5px;
+        font-size: 11px;
+      }
+
+      .bomb-display {
+        min-height: 190px;
+      }
+
+      .dice-row {
+        padding: 8px;
+      }
+
+      .dice-face {
+        width: clamp(72px, 24vw, 94px);
+        height: clamp(72px, 24vw, 94px);
+        border-radius: 18px;
+      }
+
+      .coin-face {
+        width: min(62vw, 210px);
+        height: min(62vw, 210px);
       }
 
       .mini-game-head {
@@ -3829,6 +4797,16 @@
         width: 100%;
         height: 52px;
         min-height: 52px;
+      }
+
+      .config-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        width: auto;
+        max-height: calc(100dvh - 36px);
+        overscroll-behavior: contain;
       }
 
       .now {
@@ -3894,6 +4872,81 @@
     }
 
     @media (max-width: 430px) {
+      .chance-stage,
+      .party-art-stage {
+        min-height: 270px;
+      }
+
+      .game-filter-tabs button {
+        min-height: 32px;
+        padding: 0 8px;
+        font-size: 12px;
+      }
+
+      .game-quick-chip {
+        max-width: 100%;
+      }
+
+      .config-panel {
+        inset: 8px 8px auto;
+        width: auto;
+        max-height: calc(100dvh - 16px);
+        padding: 12px;
+      }
+
+      .config-panel .theme-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .config-panel .theme-button,
+      .config-panel .btn,
+      .config-panel .small-btn {
+        padding-inline: 8px;
+        font-size: 13px;
+      }
+
+      .update-toast {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .update-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mines-stage,
+      .roulette-stage {
+        min-height: 270px;
+      }
+
+      .mines-board {
+        width: min(100%, 300px);
+        gap: 4px;
+      }
+
+      .roulette-wheel-wrap {
+        width: min(100%, 280px);
+      }
+
+      .roulette-hub {
+        width: 68px;
+        height: 68px;
+      }
+
+      .dice-face {
+        width: min(26vw, 82px);
+        height: min(26vw, 82px);
+      }
+
+      .coin-face {
+        width: min(70vw, 190px);
+        height: min(70vw, 190px);
+      }
+
       .calendar-shell {
         padding: 6px;
       }
@@ -4830,10 +5883,17 @@
               <h3 class="panel-title" id="gameRecordTitle">게임 기록</h3>
               <button class="small-btn" id="resumeLastGame" type="button">최근 게임</button>
             </div>
+            <div class="game-record-stats" id="gameRecordStats" aria-label="게임 기록 요약"></div>
             <ul class="game-records" id="gameRecords" aria-label="게임 기록 요약"></ul>
           </section>
           <div class="game-shell">
-            <nav class="game-menu" id="gameMenu" aria-label="게임 선택"></nav>
+            <div class="game-menu-column">
+              <div class="game-menu-tools">
+                <div class="game-filter-tabs" id="gameFilterTabs" aria-label="게임 분류"></div>
+                <div class="game-quick-row" id="gameQuickRow" aria-label="빠른 게임 선택"></div>
+              </div>
+              <nav class="game-menu" id="gameMenu" aria-label="게임 선택"></nav>
+            </div>
             <section class="mini-game-root" id="miniGameRoot" aria-live="polite"></section>
           </div>
         </div>
@@ -4872,6 +5932,17 @@
     <button class="btn warning" id="dismissAlarm" type="button">확인</button>
   </aside>
 
+  <aside class="update-toast" id="updateToast" role="status" aria-live="polite" hidden>
+    <div>
+      <p class="toast-title">새 버전 준비됨</p>
+      <p class="toast-message">최신 화면을 적용할 수 있습니다.</p>
+    </div>
+    <div class="update-actions">
+      <button class="btn primary" id="applyUpdate" type="button">적용</button>
+      <button class="small-btn" id="dismissUpdate" type="button">나중에</button>
+    </div>
+  </aside>
+
   <script>
     const STORAGE = {
       alarms: "schedulerAlarms",
@@ -4890,7 +5961,10 @@
       arcadeRecords: "wolluArcadeRecords",
       deletedItems: "wolluDeletedItems",
       backupMeta: "wolluBackupMeta",
-      activeMiniGame: "wolluActiveMiniGame"
+      activeMiniGame: "wolluActiveMiniGame",
+      favoriteMiniGames: "wolluFavoriteMiniGames",
+      recentMiniGames: "wolluRecentMiniGames",
+      gameFilter: "wolluGameFilter"
     };
 
     const categoryLabels = {
@@ -5119,6 +6193,11 @@
       reportMonth: toMonthKey(new Date()),
       returnViewBeforeGame: "planner",
       activeMiniGame: load(STORAGE.activeMiniGame, "sliding"),
+      favoriteMiniGames: load(STORAGE.favoriteMiniGames, []),
+      recentMiniGames: load(STORAGE.recentMiniGames, []),
+      gameFilter: load(STORAGE.gameFilter, "all"),
+      pendingServiceWorker: null,
+      reloadOnControllerChange: false,
       arcade: {},
       gameBoard: Array(9).fill(""),
       gamePlacedTurns: Array(9).fill(null),
@@ -5164,6 +6243,9 @@
       themeSystem: document.querySelector("#themeSystem"),
       closeGame: document.querySelector("#closeGame"),
       gameMenu: document.querySelector("#gameMenu"),
+      gameFilterTabs: document.querySelector("#gameFilterTabs"),
+      gameQuickRow: document.querySelector("#gameQuickRow"),
+      gameRecordStats: document.querySelector("#gameRecordStats"),
       miniGameRoot: document.querySelector("#miniGameRoot"),
       todayButton: document.querySelector("#todayButton"),
       currentTime: document.querySelector("#currentTime"),
@@ -5183,6 +6265,9 @@
       toastTitle: document.querySelector("#toastTitle"),
       alarmToastMessage: document.querySelector("#alarmToastMessage"),
       dismissAlarm: document.querySelector("#dismissAlarm"),
+      updateToast: document.querySelector("#updateToast"),
+      applyUpdate: document.querySelector("#applyUpdate"),
+      dismissUpdate: document.querySelector("#dismissUpdate"),
       introModal: document.querySelector("#introModal"),
       introClose: document.querySelector("#introClose"),
       noteForm: document.querySelector("#noteForm"),
@@ -5441,6 +6526,44 @@
       { id: "bomb", name: "폭탄 돌리기" }
     ];
 
+    const miniGameCategoryMap = {
+      sliding: "puzzle",
+      memory: "puzzle",
+      mines: "puzzle",
+      game2048: "puzzle",
+      snake: "action",
+      reaction: "action",
+      baseball: "puzzle",
+      typing: "action",
+      simon: "memory",
+      gomoku: "puzzle",
+      roulette: "chance",
+      ladder: "chance",
+      drawlots: "chance",
+      namepick: "chance",
+      teammaker: "party",
+      tournament: "party",
+      bingo: "party",
+      mission: "party",
+      dice: "chance",
+      coin: "chance",
+      order: "party",
+      bomb: "party"
+    };
+
+    const gameFilterOptions = [
+      { id: "all", label: "전체" },
+      { id: "favorites", label: "즐겨찾기" },
+      { id: "recent", label: "최근" },
+      { id: "puzzle", label: "퍼즐" },
+      { id: "action", label: "순발력" },
+      { id: "memory", label: "기억" },
+      { id: "chance", label: "추첨" },
+      { id: "party", label: "파티" }
+    ];
+
+    const defaultFavoriteMiniGames = ["roulette", "mines", "dice", "coin"];
+
     const defaultRouletteItems = ["점심 메뉴", "커피 내기", "청소 담당", "한 판 더"];
     const rouletteColors = ["#3b82f6", "#14b8a6", "#f59e0b", "#f43f5e", "#8b5cf6", "#22c55e", "#06b6d4", "#eab308"];
     const defaultLadderPlayers = ["철수", "영희", "민수", "지혜"];
@@ -5458,6 +6581,20 @@
 
     function normalizeMiniGameId(gameId) {
       return miniGames.some((game) => game.id === gameId) ? gameId : "sliding";
+    }
+
+    function normalizeMiniGameList(items, fallback = []) {
+      const source = Array.isArray(items) && items.length ? items : fallback;
+      const unique = [];
+      source.forEach((gameId) => {
+        const normalized = normalizeMiniGameId(gameId);
+        if (!unique.includes(normalized)) unique.push(normalized);
+      });
+      return unique;
+    }
+
+    function normalizeGameFilter(filter) {
+      return gameFilterOptions.some((option) => option.id === filter) ? filter : "all";
     }
 
     const fixedCalendarLabels = {
@@ -5990,6 +7127,26 @@
       els.alarmToastMessage.textContent = message;
       els.alarmToast.classList.add("show");
       playBeep();
+    }
+
+    function showUpdateToast(worker) {
+      if (!worker || !els.updateToast) return;
+      state.pendingServiceWorker = worker;
+      els.updateToast.hidden = false;
+    }
+
+    function hideUpdateToast() {
+      if (!els.updateToast) return;
+      els.updateToast.hidden = true;
+    }
+
+    function applyPendingUpdate() {
+      if (!state.pendingServiceWorker) {
+        location.reload();
+        return;
+      }
+      state.reloadOnControllerChange = true;
+      state.pendingServiceWorker.postMessage({ type: "SKIP_WAITING" });
     }
 
     function confirmAction(message) {
@@ -9837,11 +10994,102 @@
       state.arcade.simonTimers = [];
     }
 
-    function renderGameMenu() {
-      els.gameMenu.innerHTML = "";
-      miniGames.forEach((game) => {
+    function getMiniGame(gameId) {
+      return miniGames.find((game) => game.id === gameId) || miniGames[0];
+    }
+
+    function getFilteredMiniGames() {
+      if (state.gameFilter === "favorites") {
+        return state.favoriteMiniGames.map(getMiniGame).filter(Boolean);
+      }
+      if (state.gameFilter === "recent") {
+        return state.recentMiniGames.map(getMiniGame).filter(Boolean);
+      }
+      if (state.gameFilter === "all") return miniGames;
+      return miniGames.filter((game) => miniGameCategoryMap[game.id] === state.gameFilter);
+    }
+
+    function renderGameFilterTabs() {
+      if (!els.gameFilterTabs) return;
+      els.gameFilterTabs.innerHTML = "";
+      gameFilterOptions.forEach((option) => {
         const button = document.createElement("button");
         button.className = "small-btn";
+        button.classList.toggle("active", state.gameFilter === option.id);
+        button.type = "button";
+        button.textContent = option.label;
+        button.setAttribute("aria-pressed", String(state.gameFilter === option.id));
+        button.addEventListener("click", () => setGameFilter(option.id));
+        els.gameFilterTabs.append(button);
+      });
+    }
+
+    function renderGameQuickRow() {
+      if (!els.gameQuickRow) return;
+      const quickIds = normalizeMiniGameList([...state.favoriteMiniGames, ...state.recentMiniGames], defaultFavoriteMiniGames).slice(0, 5);
+      els.gameQuickRow.innerHTML = "";
+      els.gameQuickRow.hidden = !quickIds.length;
+      quickIds.forEach((gameId) => {
+        const game = getMiniGame(gameId);
+        const chip = document.createElement("button");
+        chip.className = "game-quick-chip";
+        chip.type = "button";
+        const icon = document.createElement("img");
+        icon.src = `assets/game-icons/${game.id}.png`;
+        icon.alt = "";
+        icon.setAttribute("aria-hidden", "true");
+        chip.append(icon, textNode("span", "", game.name));
+        chip.addEventListener("click", () => selectMiniGame(game.id));
+        els.gameQuickRow.append(chip);
+      });
+    }
+
+    function setGameFilter(filter) {
+      state.gameFilter = normalizeGameFilter(filter);
+      save(STORAGE.gameFilter, state.gameFilter);
+      renderGameMenu();
+    }
+
+    function rememberRecentMiniGame(gameId) {
+      const normalized = normalizeMiniGameId(gameId);
+      state.recentMiniGames = normalizeMiniGameList([normalized, ...state.recentMiniGames]).slice(0, 8);
+      save(STORAGE.recentMiniGames, state.recentMiniGames);
+    }
+
+    function toggleFavoriteMiniGame(gameId) {
+      const normalized = normalizeMiniGameId(gameId);
+      if (state.favoriteMiniGames.includes(normalized)) {
+        state.favoriteMiniGames = state.favoriteMiniGames.filter((id) => id !== normalized);
+      } else {
+        state.favoriteMiniGames = normalizeMiniGameList([normalized, ...state.favoriteMiniGames]).slice(0, 12);
+      }
+      save(STORAGE.favoriteMiniGames, state.favoriteMiniGames);
+      renderGameMenu();
+      renderGameRecords();
+    }
+
+    function renderGameMenu() {
+      if (!els.gameMenu) return;
+      renderGameFilterTabs();
+      renderGameQuickRow();
+      els.gameMenu.innerHTML = "";
+      const games = getFilteredMiniGames();
+
+      if (!games.length) {
+        const empty = document.createElement("p");
+        empty.className = "game-menu-empty";
+        empty.textContent = "표시할 게임이 없습니다.";
+        els.gameMenu.append(empty);
+        renderGameRecords();
+        return;
+      }
+
+      games.forEach((game) => {
+        const item = document.createElement("div");
+        item.className = "game-menu-item";
+
+        const button = document.createElement("button");
+        button.className = "small-btn game-menu-select";
         button.classList.toggle("active", state.activeMiniGame === game.id);
         button.type = "button";
         const icon = document.createElement("img");
@@ -9853,9 +11101,52 @@
         const label = textNode("span", "game-label", game.name);
         button.append(icon, label);
         button.addEventListener("click", () => selectMiniGame(game.id));
-        els.gameMenu.append(button);
+
+        const favorite = document.createElement("button");
+        favorite.className = "small-btn game-favorite-button";
+        favorite.classList.toggle("active", state.favoriteMiniGames.includes(game.id));
+        favorite.type = "button";
+        favorite.textContent = state.favoriteMiniGames.includes(game.id) ? "★" : "☆";
+        favorite.setAttribute("aria-label", `${game.name} 즐겨찾기`);
+        favorite.setAttribute("aria-pressed", String(state.favoriteMiniGames.includes(game.id)));
+        favorite.addEventListener("click", () => toggleFavoriteMiniGame(game.id));
+
+        item.append(button, favorite);
+        els.gameMenu.append(item);
       });
       renderGameRecords();
+    }
+
+    function formatArcadeRecordTime(value) {
+      if (!value) return "";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleDateString("ko-KR", { month: "short", day: "numeric" });
+    }
+
+    function renderGameRecordStats(recorded) {
+      if (!els.gameRecordStats) return;
+      const latestGame = getMiniGame(state.recentMiniGames[0] || state.activeMiniGame);
+      const recordCount = miniGames.filter((game) => getArcadeRecordText(game.id)).length;
+      const favoriteGame = getMiniGame(state.favoriteMiniGames[0] || state.activeMiniGame);
+      const stats = [
+        { label: "최근 플레이", value: latestGame.name, icon: latestGame.id },
+        { label: "기록 보유", value: `${recordCount}개`, icon: recorded[0]?.game.id || "game2048" },
+        { label: "즐겨찾기", value: `${state.favoriteMiniGames.length}개`, icon: favoriteGame.id }
+      ];
+      els.gameRecordStats.innerHTML = "";
+      stats.forEach((stat) => {
+        const item = document.createElement("div");
+        item.className = "game-record-stat";
+        const icon = document.createElement("img");
+        icon.src = `assets/game-icons/${stat.icon}.png`;
+        icon.alt = "";
+        icon.setAttribute("aria-hidden", "true");
+        const copy = document.createElement("div");
+        copy.append(textNode("span", "", stat.label), textNode("strong", "", stat.value));
+        item.append(icon, copy);
+        els.gameRecordStats.append(item);
+      });
     }
 
     function renderGameRecords() {
@@ -9867,18 +11158,36 @@
         .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
         .slice(0, 6);
 
+      renderGameRecordStats(recorded);
+
       if (!recorded.length) {
         const empty = document.createElement("li");
-        empty.className = "game-record";
+        empty.className = "game-record empty";
         empty.append(textNode("strong", "", "아직 기록 없음"), textNode("span", "", "게임을 완료하면 여기에 표시됩니다."));
         els.gameRecords.append(empty);
         return;
       }
 
-      recorded.forEach(({ game, text }) => {
+      recorded.forEach(({ game, text, updatedAt }) => {
         const item = document.createElement("li");
         item.className = "game-record";
-        item.append(textNode("strong", "", game.name), textNode("span", "", text));
+        item.tabIndex = 0;
+        item.setAttribute("role", "button");
+        item.setAttribute("aria-label", `${game.name} 열기`);
+        const icon = document.createElement("img");
+        icon.src = `assets/game-icons/${game.id}.png`;
+        icon.alt = "";
+        icon.setAttribute("aria-hidden", "true");
+        const copy = document.createElement("div");
+        const meta = formatArcadeRecordTime(updatedAt);
+        copy.append(textNode("strong", "", game.name), textNode("span", "", meta ? `${text} · ${meta}` : text));
+        item.append(icon, copy);
+        item.addEventListener("click", () => selectMiniGame(game.id));
+        item.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          selectMiniGame(game.id);
+        });
         els.gameRecords.append(item);
       });
     }
@@ -9887,6 +11196,7 @@
       stopMiniGameTimers();
       state.activeMiniGame = normalizeMiniGameId(gameId);
       save(STORAGE.activeMiniGame, state.activeMiniGame);
+      rememberRecentMiniGame(state.activeMiniGame);
       resetMiniGame(state.activeMiniGame);
       renderGameMenu();
       renderActiveMiniGame();
@@ -10000,7 +11310,7 @@
         game.dice = { sides: previous.sides || 6, count: previous.count || 2, rolls: [], total: 0, rolling: false, history: previous.history || [] };
       } else if (gameId === "coin") {
         const previous = game.coin || {};
-        game.coin = { result: "", flipping: false, history: previous.history || [] };
+        game.coin = { result: "", side: previous.side || "", flipping: false, history: previous.history || [] };
       } else if (gameId === "order") {
         const previous = game.order || {};
         const names = previous.names?.length ? previous.names : [...defaultPartyNames];
@@ -10361,8 +11671,10 @@
         <div class="mini-toolbar">
           <button class="btn ghost" data-action="mine-flag" type="button">깃발 모드</button>
         </div>
-        <div class="mini-board" style="grid-template-columns: repeat(6, 1fr);">
-          ${Array.from({ length: 36 }, (_, index) => renderMineCell(index)).join("")}
+        <div class="mines-stage">
+          <div class="mini-board mines-board" style="grid-template-columns: repeat(6, 1fr);">
+            ${Array.from({ length: 36 }, (_, index) => renderMineCell(index)).join("")}
+          </div>
         </div>
       `;
     }
@@ -10371,10 +11683,17 @@
       const game = state.arcade.mines;
       const revealed = game.revealed.has(index) || game.over;
       const isMine = game.mines.has(index);
-      const text = game.flags.has(index) && !revealed ? "F" : revealed ? (isMine ? "M" : (mineCount(index) || "")) : "";
+      const flagged = game.flags.has(index) && !revealed;
+      const count = revealed && !isMine ? mineCount(index) : 0;
+      const text = flagged
+        ? `<span class="mine-flag" aria-hidden="true">⚑</span>`
+        : revealed
+          ? (isMine ? `<span class="sr-only">지뢰</span>` : (count ? `<span class="mine-count">${count}</span>` : ""))
+          : "";
       const waveIndex = game.wave.indexOf(index);
       const delay = waveIndex >= 0 ? `style="animation-delay:${waveIndex * 34}ms"` : "";
-      return `<button class="mini-cell ${revealed ? "revealed" : ""} ${waveIndex >= 0 ? "reveal-wave" : ""} ${revealed && isMine ? "bomb" : ""}" ${delay} data-action="mine" data-index="${index}" type="button">${text}</button>`;
+      const label = flagged ? "깃발" : revealed ? (isMine ? "지뢰" : (count ? `${count}개 주변 지뢰` : "빈 칸")) : "닫힌 칸";
+      return `<button class="mini-cell mine-cell ${revealed ? "revealed" : ""} ${flagged ? "flagged" : ""} ${count ? `mine-count-${count}` : ""} ${waveIndex >= 0 ? "reveal-wave" : ""} ${revealed && isMine ? "bomb" : ""}" ${delay} data-action="mine" data-index="${index}" type="button" aria-label="${label}">${text}</button>`;
     }
 
     function clickMine(index) {
@@ -11135,7 +12454,7 @@
             <div class="roulette-wheel-wrap" style="transform: rotate(${game.angle}deg);">
               <canvas class="roulette-canvas" id="rouletteCanvas" width="520" height="520" aria-label="룰렛"></canvas>
             </div>
-            <div class="roulette-hub">룰렛</div>
+            <div class="roulette-hub" aria-label="룰렛 중심"></div>
           </div>
           <div class="roulette-panel">
             <div class="roulette-result">${game.winner ? `${escapeHtml(game.winner)} 당첨!` : "항목을 넣고 룰렛을 돌려보세요."}</div>
@@ -11184,17 +12503,54 @@
 
       ctx.save();
       ctx.translate(center, center);
+      ctx.shadowColor = "rgba(3, 7, 18, 0.34)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 10;
+      const outerRim = ctx.createRadialGradient(0, 0, radius * 0.54, 0, 0, radius + 20);
+      outerRim.addColorStop(0, "#fff1a8");
+      outerRim.addColorStop(0.42, "#d99a1b");
+      outerRim.addColorStop(0.72, "#8b5208");
+      outerRim.addColorStop(1, "#f7d36b");
+      ctx.beginPath();
+      ctx.arc(0, 0, radius + 20, 0, Math.PI * 2);
+      ctx.fillStyle = outerRim;
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      const innerWell = ctx.createRadialGradient(0, 0, radius * 0.2, 0, 0, radius + 2);
+      innerWell.addColorStop(0, "rgba(255, 255, 255, 0.26)");
+      innerWell.addColorStop(0.5, "rgba(3, 7, 18, 0.06)");
+      innerWell.addColorStop(1, "rgba(3, 7, 18, 0.34)");
+      ctx.beginPath();
+      ctx.arc(0, 0, radius + 2, 0, Math.PI * 2);
+      ctx.fillStyle = innerWell;
+      ctx.fill();
+
       game.items.forEach((item, index) => {
         const start = -Math.PI / 2 + index * segment;
         const end = start + segment;
+        const color = rouletteColors[index % rouletteColors.length];
+        const segmentFill = ctx.createRadialGradient(0, 0, 20, 0, 0, radius);
+        segmentFill.addColorStop(0, "rgba(255, 255, 255, 0.42)");
+        segmentFill.addColorStop(0.24, color);
+        segmentFill.addColorStop(0.74, shadeRouletteColor(color, -18));
+        segmentFill.addColorStop(1, shadeRouletteColor(color, -32));
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.arc(0, 0, radius, start, end);
         ctx.closePath();
-        ctx.fillStyle = rouletteColors[index % rouletteColors.length];
+        ctx.fillStyle = segmentFill;
         ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(start) * 70, Math.sin(start) * 70);
+        ctx.lineTo(Math.cos(start) * (radius - 8), Math.sin(start) * (radius - 8));
+        ctx.strokeStyle = "rgba(255, 244, 190, 0.28)";
+        ctx.lineWidth = 2;
         ctx.stroke();
 
         ctx.save();
@@ -11203,18 +12559,44 @@
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#ffffff";
         ctx.font = "800 18px 'Segoe UI', 'Noto Sans KR', Arial, sans-serif";
-        ctx.shadowColor = "rgba(15, 23, 42, 0.28)";
-        ctx.shadowBlur = 5;
+        ctx.shadowColor = "rgba(3, 7, 18, 0.58)";
+        ctx.shadowBlur = 7;
+        ctx.shadowOffsetY = 2;
         ctx.fillText(fitRouletteLabel(ctx, item, radius - 72), radius - 24, 0);
         ctx.restore();
       });
 
       ctx.beginPath();
       ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(15, 23, 42, 0.22)";
-      ctx.lineWidth = 8;
+      const gloss = ctx.createLinearGradient(-radius, -radius, radius, radius);
+      gloss.addColorStop(0, "rgba(255, 255, 255, 0.32)");
+      gloss.addColorStop(0.28, "rgba(255, 255, 255, 0.04)");
+      gloss.addColorStop(0.66, "rgba(255, 255, 255, 0)");
+      gloss.addColorStop(1, "rgba(255, 255, 255, 0.16)");
+      ctx.fillStyle = gloss;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, radius + 3, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 244, 190, 0.72)";
+      ctx.lineWidth = 7;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 72, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 244, 190, 0.82)";
+      ctx.lineWidth = 5;
       ctx.stroke();
       ctx.restore();
+    }
+
+    function shadeRouletteColor(hex, amount) {
+      const value = String(hex || "#000000").replace("#", "");
+      const number = Number.parseInt(value.length === 3 ? value.split("").map((char) => char + char).join("") : value, 16);
+      const r = Math.max(0, Math.min(255, (number >> 16) + amount));
+      const g = Math.max(0, Math.min(255, ((number >> 8) & 255) + amount));
+      const b = Math.max(0, Math.min(255, (number & 255) + amount));
+      return `rgb(${r}, ${g}, ${b})`;
     }
 
     function fitRouletteLabel(ctx, value, maxWidth) {
@@ -11693,7 +13075,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("제비뽑기", `${game.items.length}개 제비 · 남은 제비 ${hiddenCount}개`)}
         <div class="party-layout">
-          <div class="party-stage">
+          <div class="party-stage party-art-stage drawlots-stage">
             <div class="party-grid">
               ${game.items.map((item, index) => `
                 <button class="party-card ${game.selected === index ? "active pop" : ""}" data-action="drawlots-reveal" data-index="${index}" type="button">
@@ -11751,7 +13133,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("랜덤 이름 추첨기", `${game.names.length}명 · 남은 ${remaining.length}명`)}
         <div class="party-layout">
-          <div class="party-stage">
+          <div class="party-stage party-art-stage drawlots-stage">
             <div class="party-big ${game.winner ? "pop" : ""}">${game.winner ? escapeHtml(game.winner) : "?"}</div>
             <div class="party-grid">
               ${game.names.map((name) => `<div class="party-card ${game.picked.includes(name) ? "muted" : ""}">${escapeHtml(name)}</div>`).join("")}
@@ -11807,7 +13189,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("팀 나누기", `${game.names.length}명 · ${game.teamCount}팀`)}
         <div class="party-layout">
-          <div class="party-stage">
+          <div class="party-stage party-art-stage mission-stage">
             ${game.teams.length ? `
               <div class="team-grid">
                 ${game.teams.map((team, index) => `
@@ -11869,7 +13251,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("토너먼트 대진표", game.champion ? `우승: ${game.champion}` : `${game.players.length}명 대진 진행 중`)}
         <div class="party-layout">
-          <div class="party-stage">
+          <div class="party-stage party-art-stage order-stage">
             <div class="tournament-rounds">
               ${game.rounds.map((round, roundIndex) => `
                 <div class="tournament-round">
@@ -11953,7 +13335,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("빙고판 생성기", `${lines}줄 빙고${game.called ? ` · 호출: ${game.called}` : ""}`)}
         <div class="party-layout">
-          <div class="party-stage">
+          <div class="party-stage party-art-stage bingo-stage">
             <div class="bingo-grid">
               ${game.board.map((word, index) => `<button class="bingo-cell ${game.marked[index] ? "marked" : ""}" data-action="bingo-toggle" data-index="${index}" type="button">${escapeHtml(word)}</button>`).join("")}
             </div>
@@ -12019,7 +13401,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("랜덤 미션 뽑기", `${game.missions.length}개 미션`)}
         <div class="party-layout">
-          <div class="party-stage">
+          <div class="party-stage party-art-stage mission-stage">
             <div class="party-big ${game.picked ? "pop" : ""}">${game.picked ? escapeHtml(game.picked) : "미션"}</div>
           </div>
           <div class="party-panel">
@@ -12052,14 +13434,42 @@
       renderMission();
     }
 
+    function getDicePipSlots(value) {
+      const activeSlots = {
+        1: [4],
+        2: [0, 8],
+        3: [0, 4, 8],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      }[value] || [];
+      return Array.from({ length: 9 }, (_, index) => activeSlots.includes(index));
+    }
+
+    function renderDiceFace(roll, sides, rolling) {
+      const classes = `dice-face${rolling ? " rolling" : ""}`;
+      const value = Number(roll);
+
+      if (sides === 6 && Number.isInteger(value) && value >= 1 && value <= 6) {
+        const pips = getDicePipSlots(value)
+          .map((filled) => `<span class="dice-pip${filled ? "" : " empty"}"></span>`)
+          .join("");
+        return `<div class="${classes}" aria-label="D6 ${value}"><span class="dice-pips">${pips}</span></div>`;
+      }
+
+      return `<div class="${classes}" aria-label="D${sides} ${escapeHtml(String(roll))}"><span class="dice-value">${escapeHtml(String(roll))}</span></div>`;
+    }
+
     function renderDice() {
       const game = state.arcade.dice;
       els.miniGameRoot.innerHTML = `
         ${miniHeader("주사위 굴리기", game.rolls.length ? `합계 ${game.total}` : `${game.count}D${game.sides}`)}
         <div class="party-layout">
-          <div class="party-stage">
-            <div class="dice-row">
-              ${(game.rolls.length ? game.rolls : Array(game.count).fill("?")).map((roll) => `<div class="dice-face ${game.rolling ? "rolling" : ""}">${roll}</div>`).join("")}
+          <div class="party-stage chance-stage dice-stage">
+            <div class="dice-scene">
+              <div class="dice-row">
+                ${(game.rolls.length ? game.rolls : Array(game.count).fill("?")).map((roll) => renderDiceFace(roll, game.sides, game.rolling)).join("")}
+              </div>
             </div>
           </div>
           <div class="party-panel">
@@ -12100,11 +13510,18 @@
 
     function renderCoin() {
       const game = state.arcade.coin;
+      const coinSide = game.flipping ? "" : game.side || (game.result === "뒷면" ? "back" : game.result ? "front" : "");
       els.miniGameRoot.innerHTML = `
         ${miniHeader("동전 던지기", game.result || "앞면 또는 뒷면")}
         <div class="party-layout">
-          <div class="party-stage">
-            <div class="coin-face ${game.flipping ? "flipping" : ""}">${game.flipping ? "?" : game.result || "동전"}</div>
+          <div class="party-stage chance-stage coin-stage">
+            <div class="coin-guide" aria-label="동전 면 안내">
+              <span class="coin-guide-item"><span class="coin-guide-mark" aria-hidden="true"></span>해 그림 = 앞면</span>
+              <span class="coin-guide-item"><span class="coin-guide-mark back" aria-hidden="true"></span>달/물결 그림 = 뒷면</span>
+            </div>
+            <div class="coin-scene">
+              <div class="coin-face ${coinSide} ${game.flipping ? "flipping" : ""}" aria-label="${game.flipping ? "동전 던지는 중" : game.result || "동전"}"></div>
+            </div>
           </div>
           <div class="party-panel">
             <div class="party-result">${game.result ? `${game.result}이 나왔습니다.` : "빠르게 결정할 때 쓰기 좋습니다."}</div>
@@ -12119,10 +13536,13 @@
       const game = state.arcade.coin;
       game.flipping = true;
       game.result = "";
+      game.side = "";
       renderCoin();
       clearTimeout(state.arcade.coinTimer);
       state.arcade.coinTimer = setTimeout(() => {
-        game.result = Math.random() < 0.5 ? "앞면" : "뒷면";
+        const side = Math.random() < 0.5 ? "front" : "back";
+        game.side = side;
+        game.result = side === "front" ? "앞면" : "뒷면";
         game.flipping = false;
         game.history = [game.result, ...game.history].slice(0, 10);
         renderCoin();
@@ -12134,7 +13554,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("순서 정하기", `${game.names.length}명 순서 섞기`)}
         <div class="party-layout">
-          <div class="party-stage">
+          <div class="party-stage party-art-stage order-stage">
             ${game.order.length ? `
               <ol class="search-list party-list">
                 ${game.order.map((name, index) => `<li class="search-item"><strong>${index + 1}</strong><span>${escapeHtml(name)}</span></li>`).join("")}
@@ -12175,8 +13595,11 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("폭탄 돌리기", game.running ? "돌아가는 중" : game.loser ? `${game.loser} 당첨` : "랜덤 타이머")}
         <div class="party-layout">
-          <div class="party-stage">
-            <div class="bomb-display ${game.running ? "running" : ""}">${game.loser ? `펑! ${escapeHtml(game.loser)}` : escapeHtml(current)}</div>
+          <div class="party-stage party-art-stage bomb-stage">
+            <div class="bomb-display ${game.running ? "running" : ""}">
+              <span class="bomb-orb" aria-hidden="true"></span>
+              <span class="bomb-holder">${game.loser ? `펑! ${escapeHtml(game.loser)}` : escapeHtml(current)}</span>
+            </div>
             <div class="party-grid">
               ${game.players.map((name, index) => `<div class="party-card ${index === game.holder ? "active" : ""}">${escapeHtml(name)}</div>`).join("")}
             </div>
@@ -12657,6 +14080,8 @@
       els.resetStopwatch.addEventListener("click", resetStopwatch);
       els.alarmForm.addEventListener("submit", addAlarm);
       els.dismissAlarm.addEventListener("click", () => els.alarmToast.classList.remove("show"));
+      els.applyUpdate?.addEventListener("click", applyPendingUpdate);
+      els.dismissUpdate?.addEventListener("click", hideUpdateToast);
       els.noteForm.addEventListener("submit", addNote);
       els.exportData.addEventListener("click", exportData);
       els.importDataButton.addEventListener("click", () => els.importData.click());
@@ -12790,11 +14215,30 @@
     function registerServiceWorker() {
       if (!("serviceWorker" in navigator)) return;
       if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!state.reloadOnControllerChange) return;
+        state.reloadOnControllerChange = false;
+        location.reload();
+      });
+      navigator.serviceWorker.register("sw.js")
+        .then((registration) => {
+          if (registration.waiting && navigator.serviceWorker.controller) showUpdateToast(registration.waiting);
+          registration.addEventListener("updatefound", () => {
+            const worker = registration.installing;
+            if (!worker) return;
+            worker.addEventListener("statechange", () => {
+              if (worker.state === "installed" && navigator.serviceWorker.controller) showUpdateToast(worker);
+            });
+          });
+        })
+        .catch(() => {});
     }
 
     function init() {
       state.activeMiniGame = normalizeMiniGameId(state.activeMiniGame);
+      state.favoriteMiniGames = normalizeMiniGameList(load(STORAGE.favoriteMiniGames, state.favoriteMiniGames), defaultFavoriteMiniGames);
+      state.recentMiniGames = normalizeMiniGameList(load(STORAGE.recentMiniGames, state.recentMiniGames), [state.activeMiniGame]);
+      state.gameFilter = normalizeGameFilter(load(STORAGE.gameFilter, state.gameFilter));
       state.themeMode = normalizeThemeMode(state.themeMode);
       setThemeMode(state.themeMode, false);
       bindEvents();
