@@ -2518,6 +2518,607 @@
       transition: transform 160ms ease, box-shadow 240ms ease, background-color 240ms ease;
     }
 
+    .logic-grid {
+      display: grid;
+      gap: 6px;
+      width: min(100%, 420px);
+      margin: 0 auto;
+      padding: 8px;
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .logic-cell {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 0;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 900;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .logic-cell:hover:not(:disabled) {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .sudoku-grid {
+      grid-template-columns: repeat(4, 1fr);
+      width: min(100%, 360px);
+    }
+
+    .sudoku-cell {
+      font-size: clamp(20px, 6vw, 34px);
+    }
+
+    .sudoku-cell.given {
+      background: #e6ebff;
+      color: #23418c;
+      cursor: default;
+    }
+
+    .sudoku-cell.selected,
+    .word-cell.selected,
+    .path-tile.selected {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.42), var(--shadow-soft);
+    }
+
+    .number-pad {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+      gap: 8px;
+      width: min(100%, 420px);
+      margin: 0 auto;
+    }
+
+    .word-grid,
+    .path-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tilelink-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: repeat(6, minmax(0, 1fr));
+      grid-auto-flow: row;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-rows: minmax(0, 1fr);
+      width: min(100%, 470px);
+      aspect-ratio: 1 / 1;
+      gap: 5px;
+      justify-items: stretch;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .tilelink-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+      justify-self: stretch;
+      width: auto;
+      height: auto;
+      min-width: 0;
+      min-height: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      aspect-ratio: auto;
+      padding: 0;
+      border: 1px solid var(--line);
+      font-size: clamp(20px, 6vw, 32px);
+      line-height: 1;
+      opacity: 1;
+      transform: none !important;
+      box-shadow: none;
+    }
+
+    .tilelink-card:disabled,
+    .tilelink-card:hover,
+    .tilelink-card:hover:not(:disabled) {
+      opacity: 1;
+      transform: none !important;
+      box-shadow: none;
+    }
+
+    .tilelink-card.matched {
+      opacity: 1;
+      transform: none !important;
+    }
+
+    .word-cell.found {
+      opacity: 0.48;
+      transform: scale(0.96);
+    }
+
+    .tilelink-card.tilelink-empty,
+    .tilelink-card.tilelink-blocker {
+      margin: 0;
+      opacity: 1;
+      transform: none !important;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .tilelink-card.tilelink-empty {
+      background: rgba(148, 163, 184, 0.16);
+      color: transparent;
+    }
+
+    .tilelink-card.tilelink-blocker {
+      background: repeating-linear-gradient(135deg, #334155 0 8px, #475569 8px 16px);
+      color: transparent;
+    }
+
+    .tilelink-card.path {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24), var(--shadow-soft);
+    }
+
+    .word-grid {
+      grid-template-columns: repeat(8, 1fr);
+      width: min(100%, 480px);
+      gap: 4px;
+    }
+
+    .word-cell {
+      font-size: clamp(13px, 3.5vw, 20px);
+    }
+
+    .maze-grid {
+      grid-template-columns: repeat(9, 1fr);
+      width: min(100%, 430px);
+      gap: 3px;
+    }
+
+    .maze-cell {
+      border-radius: 4px;
+      background: #fff;
+      font-size: clamp(12px, 3vw, 18px);
+    }
+
+    .maze-cell.wall {
+      background: #1f2937;
+      box-shadow: none;
+    }
+
+    .maze-cell.unknown {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.18), transparent 55%),
+        #fff;
+    }
+
+    .maze-cell.player {
+      background: #dff5ef;
+      color: #0f766e;
+    }
+
+    .maze-cell.goal {
+      background: #fff4ce;
+      color: #7a4a00;
+    }
+
+    .block-layout,
+    .tube-grid {
+      display: grid;
+      gap: 12px;
+      width: min(100%, 520px);
+      margin: 0 auto;
+    }
+
+    .block-board {
+      grid-template-columns: repeat(6, 1fr);
+      width: min(100%, 420px);
+    }
+
+    .block-cell.filled,
+    .block-dot.filled {
+      color: #fff;
+    }
+
+    .block-cell.preview {
+      border-color: rgba(14, 165, 233, 0.78);
+      box-shadow: inset 0 0 0 2px rgba(14, 165, 233, 0.26), var(--shadow-soft);
+    }
+
+    .block-cell.preview-invalid {
+      border-color: rgba(248, 113, 113, 0.9);
+      background: rgba(248, 113, 113, 0.18);
+      box-shadow: inset 0 0 0 2px rgba(248, 113, 113, 0.26), var(--shadow-soft);
+    }
+
+    .block-cell.block-anchor {
+      outline: 3px solid rgba(253, 224, 71, 0.62);
+      outline-offset: -4px;
+    }
+
+    .block-dot.filled {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .block-color-dot,
+    .block-cell.filled.block-color-dot,
+    .block-dot.filled.block-color-dot,
+    .block-cell.preview.block-color-dot { background: linear-gradient(145deg, #94a3b8, #64748b); }
+    .block-color-line2,
+    .block-cell.filled.block-color-line2,
+    .block-dot.filled.block-color-line2,
+    .block-cell.preview.block-color-line2 { background: linear-gradient(145deg, #38bdf8, #2563eb); }
+    .block-color-line3,
+    .block-cell.filled.block-color-line3,
+    .block-dot.filled.block-color-line3,
+    .block-cell.preview.block-color-line3 { background: linear-gradient(145deg, #34d399, #0f766e); }
+    .block-color-v2,
+    .block-cell.filled.block-color-v2,
+    .block-dot.filled.block-color-v2,
+    .block-cell.preview.block-color-v2 { background: linear-gradient(145deg, #f59e0b, #b45309); }
+    .block-color-square,
+    .block-cell.filled.block-color-square,
+    .block-dot.filled.block-color-square,
+    .block-cell.preview.block-color-square { background: linear-gradient(145deg, #a78bfa, #6d28d9); }
+    .block-color-corner,
+    .block-cell.filled.block-color-corner,
+    .block-dot.filled.block-color-corner,
+    .block-cell.preview.block-color-corner { background: linear-gradient(145deg, #fb7185, #be123c); }
+    .block-color-tee,
+    .block-cell.filled.block-color-tee,
+    .block-dot.filled.block-color-tee,
+    .block-cell.preview.block-color-tee { background: linear-gradient(145deg, #facc15, #ca8a04); }
+
+    .block-pieces {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .block-piece {
+      min-height: 54px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 900;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .block-piece.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(49, 88, 212, 0.18), var(--shadow-soft);
+    }
+
+    .block-piece-preview {
+      display: inline-grid;
+      gap: 2px;
+      justify-content: center;
+      margin: 0 auto 5px;
+    }
+
+    .block-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+
+    .highlow-card,
+    .quiz-card {
+      display: grid;
+      place-items: center;
+      min-height: 170px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .highlow-card strong,
+    .quiz-card strong {
+      font-size: clamp(36px, 10vw, 70px);
+      line-height: 1;
+    }
+
+    .red-card {
+      color: #dc2626;
+    }
+
+    .path-grid {
+      width: min(100%, 420px);
+    }
+
+    .path-tile {
+      font-size: clamp(20px, 6vw, 34px);
+    }
+
+    .path-tile.connected {
+      background: #dff5ef;
+      color: #0f766e;
+    }
+
+    .path-start {
+      border-color: rgba(20, 184, 166, 0.72);
+    }
+
+    .path-goal {
+      border-color: rgba(245, 158, 11, 0.72);
+    }
+
+    .highlow-card small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .highlow-history {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      width: min(100%, 520px);
+      margin: 0 auto 12px;
+    }
+
+    .highlow-history span {
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .tube-grid {
+      grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+      align-items: end;
+      width: min(100%, 560px);
+    }
+
+    .tube {
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 4px;
+      min-height: 190px;
+      padding: 8px;
+      border: 2px solid var(--line);
+      border-radius: 0 0 22px 22px;
+      background: rgba(255, 255, 255, 0.66);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tube.active {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.36), var(--shadow-soft);
+    }
+
+    .tube-slot {
+      border-radius: 999px;
+      background: rgba(203, 213, 225, 0.28);
+    }
+
+    .tube-slot.c-red { background: #ef4444; }
+    .tube-slot.c-blue { background: #3b82f6; }
+    .tube-slot.c-yellow { background: #facc15; }
+    .tube-slot.c-teal { background: #14b8a6; }
+    .tube-slot.c-purple { background: #a855f7; }
+
+    .quick-game-panel {
+      display: grid;
+      gap: 14px;
+      width: min(100%, 520px);
+      margin: 0 auto;
+    }
+
+    .quick-target-card {
+      display: grid;
+      place-items: center;
+      min-height: 150px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quick-target-card strong {
+      display: block;
+      font-size: 42px;
+      line-height: 1.05;
+    }
+
+    .quick-target-card small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-weight: 850;
+    }
+
+    .quick-grid {
+      display: grid;
+      gap: 6px;
+      width: min(100%, 430px);
+      margin: 0 auto;
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .quick-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .quick-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .quick-grid.cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .quick-cell {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 0;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quick-cell:hover:not(:disabled) {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .quick-cell.done {
+      opacity: 0.34;
+      transform: none;
+    }
+
+    .quick-cell.revealed {
+      background: #dff5ef;
+      color: #0f766e;
+    }
+
+    .quick-cell.picked {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24), var(--shadow-soft);
+    }
+
+    .quick-cell.miss {
+      border-color: rgba(248, 113, 113, 0.92);
+      background: rgba(254, 226, 226, 0.9);
+    }
+
+    .quick-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 8px;
+      width: min(100%, 520px);
+      margin: 0 auto;
+    }
+
+    .quick-choice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 900;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quick-choice:hover:not(:disabled) {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .quick-choice .swatch {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      border-radius: 999px;
+      background: var(--choice-color);
+    }
+
+    .precision-track {
+      overflow: hidden;
+      width: min(100%, 460px);
+      height: 18px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+    }
+
+    .precision-fill {
+      display: block;
+      width: var(--precision-width, 0%);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #14b8a6, #facc15, #ef4444);
+    }
+
+    .precision-fill.running {
+      animation: precisionSweep var(--precision-duration, 3000ms) linear forwards;
+    }
+
+    .code-token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .code-token {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 52px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #f8fafc;
+      font-size: 26px;
+      font-weight: 950;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lineclear-wrap {
+      display: grid;
+      gap: 10px;
+      width: min(100%, 500px);
+      margin: 0 auto;
+    }
+
+    .lineclear-cell {
+      color: transparent;
+      background: var(--lineclear-color, rgba(203, 213, 225, 0.3));
+    }
+
+    .lineclear-cell.empty-line {
+      background:
+        linear-gradient(135deg, rgba(148, 163, 184, 0.14) 0 12px, rgba(148, 163, 184, 0.04) 12px 24px),
+        #fff;
+    }
+
+    .sort-tray-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sort-tray {
+      min-height: 70px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 900;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @keyframes precisionSweep {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
     .mini-tile.sliding-flash {
       transform: scale(1.04);
       box-shadow: 0 0 0 8px rgba(253, 224, 71, 0.24);
@@ -2962,41 +3563,20 @@
 
     .roulette-stage {
       position: relative;
-      isolation: isolate;
       display: grid;
       place-items: center;
       min-height: 430px;
       padding: 18px;
-      border: 1px solid rgba(245, 197, 94, 0.38);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background:
-        linear-gradient(180deg, rgba(3, 10, 25, 0.04), rgba(3, 10, 25, 0.28)),
-        url("assets/game-art/roulette-stage.webp") center / cover no-repeat,
-        #071827;
+      background: var(--surface);
       overflow: hidden;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.26),
-        0 18px 36px rgba(15, 23, 42, 0.18);
+      box-shadow: var(--shadow-soft);
     }
 
     .roulette-stage::before,
     .roulette-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .roulette-stage::before {
-      background:
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18), transparent 34%),
-        radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.22), transparent 58%);
-      mix-blend-mode: screen;
-    }
-
-    .roulette-stage::after {
-      background: linear-gradient(180deg, rgba(3, 7, 18, 0), rgba(3, 7, 18, 0.22));
+      display: none;
     }
 
     .roulette-wheel-wrap {
@@ -3041,13 +3621,13 @@
       place-items: center;
       width: clamp(78px, 16vw, 104px);
       height: clamp(78px, 16vw, 104px);
-      border: 0;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: url("assets/game-art/roulette-hub.webp") center / cover no-repeat;
-      color: transparent;
+      background: var(--panel);
+      color: var(--muted);
       box-shadow:
-        0 16px 28px rgba(3, 7, 18, 0.34),
-        0 0 0 1px rgba(255, 255, 255, 0.24) inset;
+        0 16px 28px rgba(3, 7, 18, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.16) inset;
       transform: translate(-50%, -50%);
       pointer-events: none;
     }
@@ -3168,53 +3748,6 @@
       align-content: center;
     }
 
-    .party-art-stage {
-      --party-stage-bg: none;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      align-content: center;
-      border-color: rgba(245, 197, 94, 0.36);
-      background:
-        linear-gradient(180deg, rgba(3, 10, 25, 0.08), rgba(3, 10, 25, 0.34)),
-        var(--party-stage-bg) center / cover no-repeat,
-        #071827;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.26),
-        0 18px 36px rgba(15, 23, 42, 0.18);
-    }
-
-    .party-art-stage::before,
-    .party-art-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .party-art-stage::before {
-      background:
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18), transparent 34%),
-        radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.18), transparent 58%);
-      mix-blend-mode: screen;
-    }
-
-    .party-art-stage::after {
-      background: linear-gradient(180deg, rgba(3, 7, 18, 0), rgba(3, 7, 18, 0.24));
-    }
-
-    .party-art-stage > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .drawlots-stage { --party-stage-bg: url("assets/game-art/drawlots-stage.webp"); }
-    .bingo-stage { --party-stage-bg: url("assets/game-art/bingo-stage.webp"); }
-    .mission-stage { --party-stage-bg: url("assets/game-art/mission-stage.webp"); }
-    .order-stage { --party-stage-bg: url("assets/game-art/order-stage.webp"); }
-    .bomb-stage { --party-stage-bg: url("assets/game-art/bomb-stage.webp"); }
-
     .party-panel {
       align-content: start;
     }
@@ -3253,18 +3786,6 @@
       text-align: center;
       overflow-wrap: anywhere;
       box-shadow: var(--shadow-soft);
-    }
-
-    .party-art-stage .party-card,
-    .party-art-stage .team-box,
-    .party-art-stage .tournament-match,
-    .party-art-stage .search-item {
-      border-color: rgba(255, 255, 255, 0.24);
-      background: rgba(248, 250, 252, 0.9);
-      box-shadow:
-        0 12px 24px rgba(3, 7, 18, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.38);
-      backdrop-filter: blur(6px);
     }
 
     button.party-card {
@@ -3307,18 +3828,6 @@
       text-align: center;
       box-shadow: var(--shadow-soft);
       overflow-wrap: anywhere;
-    }
-
-    .party-art-stage .party-big {
-      border-color: rgba(255, 255, 255, 0.26);
-      background:
-        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.34), transparent 32%),
-        rgba(248, 250, 252, 0.9);
-      box-shadow:
-        0 18px 32px rgba(3, 7, 18, 0.26),
-        0 0 34px rgba(20, 184, 166, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.48);
-      backdrop-filter: blur(8px);
     }
 
     .party-list {
@@ -3964,6 +4473,16 @@
     :root[data-theme="dark"] .mini-game-root,
     :root[data-theme="dark"] .mini-cell,
     :root[data-theme="dark"] .mini-tile,
+    :root[data-theme="dark"] .logic-cell,
+    :root[data-theme="dark"] .quick-target-card,
+    :root[data-theme="dark"] .quick-cell,
+    :root[data-theme="dark"] .quick-choice,
+    :root[data-theme="dark"] .sort-tray,
+    :root[data-theme="dark"] .code-token,
+    :root[data-theme="dark"] .block-piece,
+    :root[data-theme="dark"] .highlow-card,
+    :root[data-theme="dark"] .quiz-card,
+    :root[data-theme="dark"] .tube,
     :root[data-theme="dark"] .game-cell,
     :root[data-theme="dark"] .party-card,
     :root[data-theme="dark"] .party-big,
@@ -3992,33 +4511,6 @@
         #071827;
     }
 
-    :root[data-theme="dark"] .party-art-stage {
-      border-color: rgba(245, 197, 94, 0.34);
-      background:
-        linear-gradient(180deg, rgba(3, 7, 18, 0.08), rgba(3, 7, 18, 0.42)),
-        var(--party-stage-bg) center / cover no-repeat,
-        #071827;
-    }
-
-    :root[data-theme="dark"] .party-art-stage .party-card,
-    :root[data-theme="dark"] .party-art-stage .party-big,
-    :root[data-theme="dark"] .party-art-stage .team-box,
-    :root[data-theme="dark"] .party-art-stage .tournament-match,
-    :root[data-theme="dark"] .party-art-stage .search-item,
-    :root[data-theme="dark"] .party-art-stage .bingo-cell {
-      border-color: rgba(255, 255, 255, 0.22);
-      background: rgba(248, 250, 252, 0.9);
-      color: #0f172a;
-    }
-
-    :root[data-theme="dark"] .party-art-stage .bingo-cell.marked {
-      border-color: rgba(94, 234, 212, 0.72);
-      background:
-        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.48), transparent 34%),
-        linear-gradient(145deg, #5eead4, #0f766e);
-      color: #ecfeff;
-    }
-
     :root[data-theme="dark"] .game-filter-tabs,
     :root[data-theme="dark"] .game-quick-chip,
     :root[data-theme="dark"] .game-record-stat,
@@ -4026,6 +4518,18 @@
       border-color: var(--line);
       background: #111827;
       color: var(--ink);
+    }
+
+    :root[data-theme="dark"] .lineclear-cell {
+      background: var(--lineclear-color, rgba(203, 213, 225, 0.3));
+      color: transparent;
+    }
+
+    :root[data-theme="dark"] .lineclear-cell.empty-line {
+      background:
+        linear-gradient(135deg, rgba(125, 211, 252, 0.08) 0 12px, rgba(15, 23, 42, 0.08) 12px 24px),
+        #0f172a;
+      color: transparent;
     }
 
     :root[data-theme="dark"] .mines-stage {
@@ -4086,6 +4590,73 @@
     :root[data-theme="dark"] .tile-v-2048 { background: #f8fafc; color: #111827; }
     :root[data-theme="dark"] .tile-v-big { background: #facc15; color: #111827; }
 
+    :root[data-theme="dark"] .sudoku-cell.given {
+      background: #1d2b54;
+      color: #bfdbfe;
+    }
+
+    :root[data-theme="dark"] .maze-cell.wall {
+      background: #020617;
+      border-color: rgba(125, 211, 252, 0.14);
+    }
+
+    :root[data-theme="dark"] .maze-cell.unknown {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.1), transparent 55%),
+        #111827;
+    }
+
+    :root[data-theme="dark"] .maze-cell.player,
+    :root[data-theme="dark"] .path-tile.connected {
+      background: #123d3a;
+      color: #99f6e4;
+    }
+
+    :root[data-theme="dark"] .maze-cell.goal {
+      background: #422f0c;
+      color: #fde68a;
+    }
+
+    :root[data-theme="dark"] .tube-slot {
+      background: rgba(51, 65, 85, 0.62);
+    }
+
+    :root[data-theme="dark"] .tube-slot.c-red { background: #f87171; }
+    :root[data-theme="dark"] .tube-slot.c-blue { background: #60a5fa; }
+    :root[data-theme="dark"] .tube-slot.c-yellow { background: #fde047; }
+    :root[data-theme="dark"] .tube-slot.c-teal { background: #2dd4bf; }
+    :root[data-theme="dark"] .tube-slot.c-purple { background: #c084fc; }
+
+    :root[data-theme="dark"] .tilelink-card.tilelink-blocker {
+      background: repeating-linear-gradient(135deg, #020617 0 8px, #1e293b 8px 16px);
+    }
+
+    :root[data-theme="dark"] .block-cell.filled.block-color-dot,
+    :root[data-theme="dark"] .block-dot.filled.block-color-dot,
+    :root[data-theme="dark"] .block-cell.preview.block-color-dot { background: linear-gradient(145deg, #cbd5e1, #64748b); }
+    :root[data-theme="dark"] .block-cell.filled.block-color-line2,
+    :root[data-theme="dark"] .block-dot.filled.block-color-line2,
+    :root[data-theme="dark"] .block-cell.preview.block-color-line2 { background: linear-gradient(145deg, #7dd3fc, #2563eb); }
+    :root[data-theme="dark"] .block-cell.filled.block-color-line3,
+    :root[data-theme="dark"] .block-dot.filled.block-color-line3,
+    :root[data-theme="dark"] .block-cell.preview.block-color-line3 { background: linear-gradient(145deg, #6ee7b7, #0f766e); }
+    :root[data-theme="dark"] .block-cell.filled.block-color-v2,
+    :root[data-theme="dark"] .block-dot.filled.block-color-v2,
+    :root[data-theme="dark"] .block-cell.preview.block-color-v2 { background: linear-gradient(145deg, #fbbf24, #b45309); }
+    :root[data-theme="dark"] .block-cell.filled.block-color-square,
+    :root[data-theme="dark"] .block-dot.filled.block-color-square,
+    :root[data-theme="dark"] .block-cell.preview.block-color-square { background: linear-gradient(145deg, #c4b5fd, #7c3aed); }
+    :root[data-theme="dark"] .block-cell.filled.block-color-corner,
+    :root[data-theme="dark"] .block-dot.filled.block-color-corner,
+    :root[data-theme="dark"] .block-cell.preview.block-color-corner { background: linear-gradient(145deg, #fb7185, #be123c); }
+    :root[data-theme="dark"] .block-cell.filled.block-color-tee,
+    :root[data-theme="dark"] .block-dot.filled.block-color-tee,
+    :root[data-theme="dark"] .block-cell.preview.block-color-tee { background: linear-gradient(145deg, #fde047, #ca8a04); }
+
+    :root[data-theme="dark"] .red-card {
+      color: #fb7185;
+    }
+
     :root[data-theme="dark"] .mini-tile.image-tile {
       background-image: var(--sliding-image);
       background-repeat: no-repeat;
@@ -4131,49 +4702,19 @@
         #071827;
     }
 
-    :root[data-theme="dark"] .party-art-stage {
-      border-color: rgba(245, 197, 94, 0.34);
-      background:
-        linear-gradient(180deg, rgba(3, 7, 18, 0.08), rgba(3, 7, 18, 0.42)),
-        var(--party-stage-bg) center / cover no-repeat,
-        #071827;
-    }
-
-    :root[data-theme="dark"] .party-art-stage .party-card,
-    :root[data-theme="dark"] .party-art-stage .party-big,
-    :root[data-theme="dark"] .party-art-stage .team-box,
-    :root[data-theme="dark"] .party-art-stage .tournament-match,
-    :root[data-theme="dark"] .party-art-stage .search-item,
-    :root[data-theme="dark"] .party-art-stage .bingo-cell {
-      border-color: rgba(255, 255, 255, 0.22);
-      background: rgba(248, 250, 252, 0.9);
-      color: #0f172a;
-    }
-
-    :root[data-theme="dark"] .party-art-stage .bingo-cell.marked {
-      border-color: rgba(94, 234, 212, 0.72);
-      background:
-        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.48), transparent 34%),
-        linear-gradient(145deg, #5eead4, #0f766e);
-      color: #ecfeff;
-    }
-
     :root[data-theme="dark"] .mines-board {
       border-color: rgba(125, 211, 252, 0.26);
       background: rgba(5, 14, 31, 0.52);
     }
 
     :root[data-theme="dark"] .roulette-stage {
-      border-color: rgba(245, 197, 94, 0.34);
-      background:
-        linear-gradient(180deg, rgba(3, 7, 18, 0.1), rgba(3, 7, 18, 0.4)),
-        url("assets/game-art/roulette-stage.webp") center / cover no-repeat,
-        #071827;
+      border-color: var(--line);
+      background: var(--surface);
     }
 
     :root[data-theme="dark"] .roulette-hub {
-      background: url("assets/game-art/roulette-hub.webp") center / cover no-repeat;
-      color: transparent;
+      background: var(--panel);
+      color: var(--muted);
     }
 
     :root[data-theme="dark"] .transaction-item {
@@ -4693,8 +5234,23 @@
         padding: 12px;
       }
 
+      .logic-grid {
+        gap: 5px;
+        padding: 6px;
+      }
+
+      .tube-grid {
+        grid-template-columns: repeat(5, minmax(44px, 1fr));
+        gap: 7px;
+      }
+
+      .tube {
+        min-height: 146px;
+        padding: 6px;
+      }
+
       .chance-stage,
-      .party-art-stage {
+      .party-stage {
         min-height: 300px;
         padding: 10px;
       }
@@ -4873,7 +5429,7 @@
 
     @media (max-width: 430px) {
       .chance-stage,
-      .party-art-stage {
+      .party-stage {
         min-height: 270px;
       }
 
@@ -6134,7 +6690,27 @@
       baseball: { mode: "min", label: "최소 시도", unit: "번" },
       typing: { mode: "max", label: "최고 점수", unit: "점" },
       simon: { mode: "max", label: "최고 라운드", unit: "라운드" },
-      gomoku: { mode: "count", label: "승리", unit: "승" }
+      gomoku: { mode: "count", label: "승리", unit: "승" },
+      sudoku: { mode: "count", label: "완료", unit: "회" },
+      tilelink: { mode: "min", label: "최소 이동", unit: "회" },
+      wordsearch: { mode: "count", label: "완료", unit: "회" },
+      maze: { mode: "min", label: "최소 재시도", unit: "회" },
+      blockfit: { mode: "max", label: "최고 점수", unit: "점" },
+      highlow: { mode: "max", label: "최고 연속", unit: "회" },
+      mental: { mode: "max", label: "최고 점수", unit: "점" },
+      chosung: { mode: "max", label: "최고 점수", unit: "점" },
+      pathlink: { mode: "min", label: "최소 회전", unit: "회" },
+      colorsort: { mode: "min", label: "최소 이동", unit: "회" },
+      numbertap: { mode: "min", label: "최단 시간", unit: "ms" },
+      stroop: { mode: "max", label: "최고 점수", unit: "점" },
+      precisionstop: { mode: "min", label: "최소 오차", unit: "ms" },
+      flashmemory: { mode: "max", label: "최고 라운드", unit: "회" },
+      oddone: { mode: "max", label: "최고 점수", unit: "점" },
+      reversearrow: { mode: "max", label: "최고 점수", unit: "점" },
+      parityrush: { mode: "max", label: "최고 점수", unit: "점" },
+      codeflash: { mode: "max", label: "최고 점수", unit: "점" },
+      lineclear: { mode: "max", label: "최고 점수", unit: "점" },
+      quicksort: { mode: "max", label: "최고 점수", unit: "점" }
     };
 
     const state = {
@@ -6523,7 +7099,27 @@
       { id: "dice", name: "주사위" },
       { id: "coin", name: "동전 던지기" },
       { id: "order", name: "순서 정하기" },
-      { id: "bomb", name: "폭탄 돌리기" }
+      { id: "bomb", name: "폭탄 돌리기" },
+      { id: "sudoku", name: "스도쿠 미니" },
+      { id: "tilelink", name: "같은 그림 연결" },
+      { id: "wordsearch", name: "단어 찾기" },
+      { id: "maze", name: "미로 탈출" },
+      { id: "blockfit", name: "블록 맞추기" },
+      { id: "highlow", name: "카드 하이로우" },
+      { id: "mental", name: "암산 챌린지" },
+      { id: "chosung", name: "초성 퀴즈" },
+      { id: "pathlink", name: "타일 길 만들기" },
+      { id: "colorsort", name: "색상 정렬" },
+      { id: "numbertap", name: "숫자 순서 터치" },
+      { id: "stroop", name: "색 이름 함정" },
+      { id: "precisionstop", name: "정확히 멈추기" },
+      { id: "flashmemory", name: "순간 위치 기억" },
+      { id: "oddone", name: "다른 하나 찾기" },
+      { id: "reversearrow", name: "반대로 누르기" },
+      { id: "parityrush", name: "짝수 홀수 러시" },
+      { id: "codeflash", name: "암호 기억" },
+      { id: "lineclear", name: "한 줄 지우기" },
+      { id: "quicksort", name: "빠른 분류" }
     ];
 
     const miniGameCategoryMap = {
@@ -6548,7 +7144,27 @@
       dice: "chance",
       coin: "chance",
       order: "party",
-      bomb: "party"
+      bomb: "party",
+      sudoku: "puzzle",
+      tilelink: "puzzle",
+      wordsearch: "puzzle",
+      maze: "puzzle",
+      blockfit: "puzzle",
+      highlow: "chance",
+      mental: "action",
+      chosung: "puzzle",
+      pathlink: "puzzle",
+      colorsort: "puzzle",
+      numbertap: "action",
+      stroop: "action",
+      precisionstop: "action",
+      flashmemory: "memory",
+      oddone: "puzzle",
+      reversearrow: "action",
+      parityrush: "action",
+      codeflash: "memory",
+      lineclear: "puzzle",
+      quicksort: "action"
     };
 
     const gameFilterOptions = [
@@ -6577,6 +7193,87 @@
       "휴식", "전화", "메일", "계획", "정리",
       "산책", "음악", "간식", "독서", "공부",
       "물", "업무", "아이디어", "완료", "시작"
+    ];
+
+    const tileLinkSymbols = ["☕", "📦", "📅", "📌", "🔔", "🧾", "⭐", "🧊"];
+    const wordSearchWords = [
+      "업무", "커피", "회의", "메모", "날씨", "달력", "알람", "물류",
+      "재고", "장부", "발주", "거래", "품목", "배송", "정리", "집중",
+      "산책", "음악", "휴식", "계획", "게임", "리포트", "청소", "운동"
+    ];
+    const wordSearchFillers = ["월", "루", "매", "니", "저", "일", "정", "재", "고", "장", "부", "휴", "식", "겜", "커", "피", "문", "서"];
+    const blockFitPieces = [
+      { id: "dot", cells: [[0, 0]], label: "1" },
+      { id: "line2", cells: [[0, 0], [1, 0]], label: "2" },
+      { id: "line3", cells: [[0, 0], [1, 0], [2, 0]], label: "3" },
+      { id: "v2", cells: [[0, 0], [0, 1]], label: "세로" },
+      { id: "square", cells: [[0, 0], [1, 0], [0, 1], [1, 1]], label: "네모" },
+      { id: "corner", cells: [[0, 0], [0, 1], [1, 1]], label: "ㄴ" },
+      { id: "tee", cells: [[0, 0], [1, 0], [2, 0], [1, 1]], label: "ㅜ" }
+    ];
+    const chosungQuestions = [
+      { initials: "ㄱㅇ", answer: "고양이", hint: "밤에 눈이 잘 보이는 반려동물" },
+      { initials: "ㅂㄴㄴ", answer: "바나나", hint: "노랗고 길쭉한 과일" },
+      { initials: "ㅈㅈㄱ", answer: "자전거", hint: "두 바퀴로 달립니다" },
+      { initials: "ㅅㄴㅇ", answer: "선녀와나무꾼", hint: "한국 전래동화" },
+      { initials: "ㅇㄹㅍㅌ", answer: "엘리베이터", hint: "층을 오르내리는 장치" },
+      { initials: "ㅎㅅㅌ", answer: "해시태그", hint: "SNS에서 주제를 묶습니다" },
+      { initials: "ㅌㄹㅍ", answer: "트로피", hint: "우승하면 받는 물건" },
+      { initials: "ㄴㅈㄷ", answer: "냉장고", hint: "음식을 차갑게 보관합니다" },
+      { initials: "ㅅㅂㄱ", answer: "신발끈", hint: "운동화에서 자주 풀립니다" },
+      { initials: "ㅊㅋㄹ", answer: "초콜릿", hint: "달콤한 간식" },
+      { initials: "ㅂㄷㄱ", answer: "바둑판", hint: "흑돌과 백돌을 올립니다" },
+      { initials: "ㅇㅅㄱ", answer: "우산꽂이", hint: "비 오는 날 입구에 둡니다" },
+      { initials: "ㅁㅇㅋ", answer: "마이크", hint: "목소리를 크게 전달합니다" },
+      { initials: "ㅋㅍㅌ", answer: "컴퓨터", hint: "일도 게임도 하는 기계" },
+      { initials: "ㅅㄷㅇㅊ", answer: "샌드위치", hint: "빵 사이에 재료를 넣습니다" },
+      { initials: "ㄱㅂㅈ", answer: "김밥집", hint: "분식 메뉴를 파는 곳" },
+      { initials: "ㅇㅎㄱ", answer: "영화관", hint: "큰 화면으로 영화를 봅니다" },
+      { initials: "ㅁㅈㄹ", answer: "모자라", hint: "충분하지 않을 때 하는 말" },
+      { initials: "ㅅㅈㅎ", answer: "수족관", hint: "물고기를 전시하거나 기릅니다" },
+      { initials: "ㅊㅈㅇ", answer: "청자켓", hint: "데님으로 만든 겉옷" },
+      { initials: "ㅂㅂㄱ", answer: "비빔국수", hint: "매콤하게 비벼 먹는 면" },
+      { initials: "ㄷㄱㅂ", answer: "단골손님", hint: "자주 찾아오는 손님" },
+      { initials: "ㅅㅌㅋ", answer: "스티커", hint: "붙여서 꾸미는 작은 그림" },
+      { initials: "ㅎㅁㅋ", answer: "해먹", hint: "나무 사이에 걸어 눕습니다" }
+    ];
+    const colorSortTypes = ["red", "blue", "yellow", "teal", "purple"];
+    const quickGameColors = [
+      { id: "red", name: "빨강", value: "#ef4444" },
+      { id: "blue", name: "파랑", value: "#2563eb" },
+      { id: "yellow", name: "노랑", value: "#facc15" },
+      { id: "green", name: "초록", value: "#16a34a" },
+      { id: "purple", name: "보라", value: "#9333ea" }
+    ];
+    const quickDirections = [
+      { id: "up", label: "↑", name: "위", opposite: "down" },
+      { id: "right", label: "→", name: "오른쪽", opposite: "left" },
+      { id: "down", label: "↓", name: "아래", opposite: "up" },
+      { id: "left", label: "←", name: "왼쪽", opposite: "right" }
+    ];
+    const oddOneSymbols = ["●", "■", "◆", "▲", "★", "✚"];
+    const codeFlashSymbols = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ".split("");
+    const quickSortCategories = [
+      { id: "work", label: "업무" },
+      { id: "life", label: "개인" },
+      { id: "tidy", label: "정리" }
+    ];
+    const quickSortItems = [
+      { text: "견적서 보내기", category: "work" },
+      { text: "발주 확인", category: "work" },
+      { text: "회의 준비", category: "work" },
+      { text: "거래처 전화", category: "work" },
+      { text: "재고 수량 체크", category: "work" },
+      { text: "운동 10분", category: "life" },
+      { text: "물 마시기", category: "life" },
+      { text: "가족에게 연락", category: "life" },
+      { text: "산책하기", category: "life" },
+      { text: "저녁 메뉴 고르기", category: "life" },
+      { text: "책상 닦기", category: "tidy" },
+      { text: "파일 정리", category: "tidy" },
+      { text: "분리수거", category: "tidy" },
+      { text: "메모 지우기", category: "tidy" },
+      { text: "창고 위치 정돈", category: "tidy" }
     ];
 
     function normalizeMiniGameId(gameId) {
@@ -10980,6 +11677,8 @@
       if (state.arcade.bombEndTimer) clearTimeout(state.arcade.bombEndTimer);
       if (state.arcade.coinTimer) clearTimeout(state.arcade.coinTimer);
       if (state.arcade.diceTimer) clearTimeout(state.arcade.diceTimer);
+      if (state.arcade.tileLinkTimer) clearTimeout(state.arcade.tileLinkTimer);
+      if (state.arcade.wordSearchTimer) clearTimeout(state.arcade.wordSearchTimer);
       (state.arcade.simonTimers || []).forEach((timer) => clearTimeout(timer));
       state.arcade.snakeTimer = null;
       state.arcade.reactionTimer = null;
@@ -10991,6 +11690,8 @@
       state.arcade.bombEndTimer = null;
       state.arcade.coinTimer = null;
       state.arcade.diceTimer = null;
+      state.arcade.tileLinkTimer = null;
+      state.arcade.wordSearchTimer = null;
       state.arcade.simonTimers = [];
     }
 
@@ -11319,6 +12020,46 @@
         const previous = game.bomb || {};
         const players = previous.players?.length ? previous.players : [...defaultPartyNames];
         game.bomb = { players, holder: 0, running: false, loser: "", history: previous.history || [] };
+      } else if (gameId === "sudoku") {
+        game.sudoku = createSudokuGame();
+      } else if (gameId === "tilelink") {
+        game.tilelink = createTileLinkGame();
+      } else if (gameId === "wordsearch") {
+        game.wordsearch = createWordSearchGame();
+      } else if (gameId === "maze") {
+        game.maze = createMazeGame();
+      } else if (gameId === "blockfit") {
+        game.blockfit = createBlockFitGame();
+      } else if (gameId === "highlow") {
+        game.highlow = createHighLowGame();
+      } else if (gameId === "mental") {
+        game.mental = createMentalGame();
+      } else if (gameId === "chosung") {
+        game.chosung = createChosungGame();
+      } else if (gameId === "pathlink") {
+        game.pathlink = createPathLinkGame();
+      } else if (gameId === "colorsort") {
+        game.colorsort = createColorSortGame();
+      } else if (gameId === "numbertap") {
+        game.numbertap = createNumberTapGame();
+      } else if (gameId === "stroop") {
+        game.stroop = createStroopGame();
+      } else if (gameId === "precisionstop") {
+        game.precisionstop = createPrecisionStopGame();
+      } else if (gameId === "flashmemory") {
+        game.flashmemory = createFlashMemoryGame();
+      } else if (gameId === "oddone") {
+        game.oddone = createOddOneGame();
+      } else if (gameId === "reversearrow") {
+        game.reversearrow = createReverseArrowGame();
+      } else if (gameId === "parityrush") {
+        game.parityrush = createParityRushGame();
+      } else if (gameId === "codeflash") {
+        game.codeflash = createCodeFlashGame();
+      } else if (gameId === "lineclear") {
+        game.lineclear = createLineClearGame();
+      } else if (gameId === "quicksort") {
+        game.quicksort = createQuickSortGame();
       }
     }
 
@@ -11372,6 +12113,26 @@
       if (id === "coin") renderCoin();
       if (id === "order") renderOrderPicker();
       if (id === "bomb") renderBomb();
+      if (id === "sudoku") renderSudoku();
+      if (id === "tilelink") renderTileLink();
+      if (id === "wordsearch") renderWordSearch();
+      if (id === "maze") renderMaze();
+      if (id === "blockfit") renderBlockFit();
+      if (id === "highlow") renderHighLow();
+      if (id === "mental") renderMental();
+      if (id === "chosung") renderChosung();
+      if (id === "pathlink") renderPathLink();
+      if (id === "colorsort") renderColorSort();
+      if (id === "numbertap") renderNumberTap();
+      if (id === "stroop") renderStroop();
+      if (id === "precisionstop") renderPrecisionStop();
+      if (id === "flashmemory") renderFlashMemory();
+      if (id === "oddone") renderOddOne();
+      if (id === "reversearrow") renderReverseArrow();
+      if (id === "parityrush") renderParityRush();
+      if (id === "codeflash") renderCodeFlash();
+      if (id === "lineclear") renderLineClear();
+      if (id === "quicksort") renderQuickSort();
     }
 
     function miniHeader(title, status, resetLabel = "새 게임") {
@@ -13075,7 +13836,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("제비뽑기", `${game.items.length}개 제비 · 남은 제비 ${hiddenCount}개`)}
         <div class="party-layout">
-          <div class="party-stage party-art-stage drawlots-stage">
+          <div class="party-stage">
             <div class="party-grid">
               ${game.items.map((item, index) => `
                 <button class="party-card ${game.selected === index ? "active pop" : ""}" data-action="drawlots-reveal" data-index="${index}" type="button">
@@ -13133,7 +13894,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("랜덤 이름 추첨기", `${game.names.length}명 · 남은 ${remaining.length}명`)}
         <div class="party-layout">
-          <div class="party-stage party-art-stage drawlots-stage">
+          <div class="party-stage">
             <div class="party-big ${game.winner ? "pop" : ""}">${game.winner ? escapeHtml(game.winner) : "?"}</div>
             <div class="party-grid">
               ${game.names.map((name) => `<div class="party-card ${game.picked.includes(name) ? "muted" : ""}">${escapeHtml(name)}</div>`).join("")}
@@ -13189,7 +13950,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("팀 나누기", `${game.names.length}명 · ${game.teamCount}팀`)}
         <div class="party-layout">
-          <div class="party-stage party-art-stage mission-stage">
+          <div class="party-stage">
             ${game.teams.length ? `
               <div class="team-grid">
                 ${game.teams.map((team, index) => `
@@ -13251,7 +14012,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("토너먼트 대진표", game.champion ? `우승: ${game.champion}` : `${game.players.length}명 대진 진행 중`)}
         <div class="party-layout">
-          <div class="party-stage party-art-stage order-stage">
+          <div class="party-stage">
             <div class="tournament-rounds">
               ${game.rounds.map((round, roundIndex) => `
                 <div class="tournament-round">
@@ -13335,7 +14096,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("빙고판 생성기", `${lines}줄 빙고${game.called ? ` · 호출: ${game.called}` : ""}`)}
         <div class="party-layout">
-          <div class="party-stage party-art-stage bingo-stage">
+          <div class="party-stage">
             <div class="bingo-grid">
               ${game.board.map((word, index) => `<button class="bingo-cell ${game.marked[index] ? "marked" : ""}" data-action="bingo-toggle" data-index="${index}" type="button">${escapeHtml(word)}</button>`).join("")}
             </div>
@@ -13401,7 +14162,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("랜덤 미션 뽑기", `${game.missions.length}개 미션`)}
         <div class="party-layout">
-          <div class="party-stage party-art-stage mission-stage">
+          <div class="party-stage">
             <div class="party-big ${game.picked ? "pop" : ""}">${game.picked ? escapeHtml(game.picked) : "미션"}</div>
           </div>
           <div class="party-panel">
@@ -13554,7 +14315,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("순서 정하기", `${game.names.length}명 순서 섞기`)}
         <div class="party-layout">
-          <div class="party-stage party-art-stage order-stage">
+          <div class="party-stage">
             ${game.order.length ? `
               <ol class="search-list party-list">
                 ${game.order.map((name, index) => `<li class="search-item"><strong>${index + 1}</strong><span>${escapeHtml(name)}</span></li>`).join("")}
@@ -13595,7 +14356,7 @@
       els.miniGameRoot.innerHTML = `
         ${miniHeader("폭탄 돌리기", game.running ? "돌아가는 중" : game.loser ? `${game.loser} 당첨` : "랜덤 타이머")}
         <div class="party-layout">
-          <div class="party-stage party-art-stage bomb-stage">
+          <div class="party-stage">
             <div class="bomb-display ${game.running ? "running" : ""}">
               <span class="bomb-orb" aria-hidden="true"></span>
               <span class="bomb-holder">${game.loser ? `펑! ${escapeHtml(game.loser)}` : escapeHtml(current)}</span>
@@ -13657,6 +14418,1764 @@
       game.loser = game.players[game.holder];
       game.history = [game.loser, ...game.history].slice(0, 8);
       renderBomb();
+    }
+
+    function createSudokuGame() {
+      const solution = createSudokuSolution();
+      const givenCount = 6 + Math.floor(Math.random() * 3);
+      const givens = shuffle(Array.from({ length: 16 }, (_, index) => index)).slice(0, givenCount).sort((a, b) => a - b);
+      const selected = Array.from({ length: 16 }, (_, index) => index).find((index) => !givens.includes(index)) ?? null;
+      return {
+        solution,
+        givens,
+        cells: solution.map((value, index) => givens.includes(index) ? value : ""),
+        selected,
+        mistakes: 0,
+        done: false,
+        message: "빈 칸을 고르고 숫자를 넣어주세요."
+      };
+    }
+
+    function createSudokuSolution() {
+      const rowBands = shuffle([0, 1]);
+      const colBands = shuffle([0, 1]);
+      const rows = rowBands.flatMap((band) => shuffle([0, 1]).map((offset) => band * 2 + offset));
+      const cols = colBands.flatMap((band) => shuffle([0, 1]).map((offset) => band * 2 + offset));
+      const symbols = shuffle([1, 2, 3, 4]);
+      return rows.flatMap((row) => cols.map((col) => symbols[(row * 2 + Math.floor(row / 2) + col) % 4]));
+    }
+
+    function renderSudoku() {
+      const game = state.arcade.sudoku;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("스도쿠 미니", `${game.done ? "완성!" : game.message} · 실수 ${game.mistakes}회`)}
+        <div class="logic-grid sudoku-grid">
+          ${game.cells.map((value, index) => `
+            <button class="logic-cell sudoku-cell ${game.givens.includes(index) ? "given" : ""} ${game.selected === index ? "selected" : ""}" data-action="sudoku-cell" data-index="${index}" type="button" ${game.done || game.givens.includes(index) ? "disabled" : ""}>
+              ${value || ""}
+            </button>
+          `).join("")}
+        </div>
+        <div class="number-pad mini-toolbar">
+          ${[1, 2, 3, 4].map((value) => `<button class="small-btn" data-action="sudoku-number" data-value="${value}" type="button" ${game.done ? "disabled" : ""}>${value}</button>`).join("")}
+          <button class="small-btn" data-action="sudoku-number" data-value="0" type="button" ${game.done ? "disabled" : ""}>지우기</button>
+        </div>
+      `;
+    }
+
+    function selectSudokuCell(index) {
+      const game = state.arcade.sudoku;
+      if (!game || game.done || game.givens.includes(index)) return;
+      game.selected = index;
+      game.message = "숫자를 선택하세요.";
+      renderSudoku();
+    }
+
+    function fillSudokuCell(value) {
+      const game = state.arcade.sudoku;
+      if (!game || game.done || game.selected === null) return;
+      if (game.givens.includes(game.selected)) return;
+      if (!value) {
+        game.cells[game.selected] = "";
+        game.message = "칸을 비웠습니다.";
+        renderSudoku();
+        return;
+      }
+      if (game.solution[game.selected] !== value) {
+        game.mistakes += 1;
+        game.message = "앗, 그 숫자는 아니에요.";
+        renderSudoku();
+        return;
+      }
+      game.cells[game.selected] = value;
+      const nextBlank = game.cells.findIndex((cell, index) => !cell && !game.givens.includes(index));
+      game.selected = nextBlank === -1 ? null : nextBlank;
+      if (game.cells.every((cell, index) => cell === game.solution[index])) {
+        game.done = true;
+        game.message = "완성했습니다.";
+        incrementArcadeRecord("sudoku");
+      } else {
+        game.message = "좋아요. 다음 빈 칸으로 이동했습니다.";
+      }
+      renderSudoku();
+    }
+
+    function createTileLinkGame() {
+      const size = 6;
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        const cells = Array(size * size).fill(null);
+        const indexes = shuffle(Array.from({ length: size * size }, (_, index) => index));
+        const values = shuffle([...tileLinkSymbols, ...tileLinkSymbols]);
+        values.forEach((value, offset) => {
+          cells[indexes[offset]] = { type: "tile", value, matched: false };
+        });
+        indexes.slice(values.length, values.length + 7).forEach((index) => cells[index] = { type: "block" });
+        const candidate = {
+          size,
+          cells,
+          picks: [],
+          misses: [],
+          path: [],
+          moves: 0,
+          done: false,
+          message: "같은 그림을 고르되, 빈칸으로 이어지는 길이 있어야 합니다."
+        };
+        if (findTileLinkAvailablePair(candidate)) return candidate;
+      }
+      return {
+        size,
+        cells: shuffle([...tileLinkSymbols, ...tileLinkSymbols]).map((value) => ({ type: "tile", value, matched: false })).concat(Array(20).fill(null)),
+        picks: [],
+        misses: [],
+        path: [],
+        moves: 0,
+        done: false,
+        message: "같은 그림을 고르되, 빈칸으로 이어지는 길이 있어야 합니다."
+      };
+    }
+
+    function renderTileLink() {
+      const game = state.arcade.tilelink;
+      const matched = game.cells.filter((cell) => cell?.type === "tile" && cell.matched).length / 2;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("같은 그림 연결", `이동 ${game.moves}회 · 맞춘 쌍 ${matched}/${tileLinkSymbols.length} · ${game.message}`)}
+        <div class="logic-grid tilelink-grid">
+          ${game.cells.map((cell, index) => `
+            <button class="logic-cell tilelink-card ${getTileLinkCellClass(cell, game, index)}" data-action="tilelink-card" data-index="${index}" type="button" ${!cell || cell.type === "block" || cell.matched || game.done ? "disabled" : ""}>
+              ${cell?.type === "tile" && !cell.matched ? cell.value : ""}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function getTileLinkCellClass(cell, game, index) {
+      return [
+        !cell ? "tilelink-empty" : "",
+        cell?.type === "block" ? "tilelink-blocker" : "",
+        cell?.matched ? "matched tilelink-empty" : "",
+        game.picks.includes(index) ? "selected" : "",
+        game.misses.includes(index) ? "selected" : "",
+        game.path.includes(index) ? "path" : ""
+      ].filter(Boolean).join(" ");
+    }
+
+    function pickTileLink(index) {
+      const game = state.arcade.tilelink;
+      const card = game.cells[index];
+      if (!game || game.done || !card || card.type !== "tile" || card.matched || game.misses.length) return;
+      if (game.picks.includes(index)) {
+        game.picks = game.picks.filter((pick) => pick !== index);
+        game.path = [];
+        renderTileLink();
+        return;
+      }
+      game.picks.push(index);
+      game.path = [];
+      if (game.picks.length < 2) {
+        game.message = "같은 그림 하나를 더 고르세요.";
+        renderTileLink();
+        return;
+      }
+      const [firstIndex, secondIndex] = game.picks;
+      const matched = game.cells[firstIndex].value === game.cells[secondIndex].value;
+      const linkPath = matched ? findTileLinkPath(game, firstIndex, secondIndex) : null;
+      game.moves += 1;
+      if (matched && linkPath) {
+        game.cells[firstIndex].matched = true;
+        game.cells[secondIndex].matched = true;
+        game.picks = [];
+        game.path = linkPath.filter((cellIndex) => cellIndex >= 0);
+        game.message = "길이 이어져서 제거했습니다.";
+        if (game.cells.every((item) => !item || item.type === "block" || item.matched)) {
+          game.done = true;
+          game.message = "모두 찾았습니다.";
+          setArcadeRecord("tilelink", game.moves);
+        } else if (!findTileLinkAvailablePair(game)) {
+          reshuffleTileLinkBoard(game);
+          game.message = "남은 그림이 막혀서 보드를 섞었습니다.";
+        }
+        renderTileLink();
+        return;
+      }
+      game.misses = [...game.picks];
+      game.picks = [];
+      game.path = [];
+      game.message = matched ? "그림은 같지만 연결 경로가 막혀 있습니다." : "다른 그림이에요.";
+      renderTileLink();
+      clearTimeout(state.arcade.tileLinkTimer);
+      state.arcade.tileLinkTimer = window.setTimeout(() => {
+        if (state.activeMiniGame !== "tilelink" || !state.arcade.tilelink) return;
+        state.arcade.tilelink.misses = [];
+        renderTileLink();
+      }, 420);
+    }
+
+    function tileLinkCoords(index, size = state.arcade.tilelink?.size || 6) {
+      return { row: Math.floor(index / size), col: index % size };
+    }
+
+    function tileLinkIndex(row, col, size = state.arcade.tilelink?.size || 6) {
+      return row * size + col;
+    }
+
+    function isTileLinkOpen(game, row, col, firstIndex, secondIndex) {
+      const size = game.size;
+      if (row < 0 || row >= size || col < 0 || col >= size) return false;
+      const index = tileLinkIndex(row, col, size);
+      if (index === firstIndex || index === secondIndex) return true;
+      const cell = game.cells[index];
+      return !cell || cell.matched;
+    }
+
+    function findTileLinkPath(game, firstIndex, secondIndex) {
+      if (firstIndex === secondIndex) return null;
+      const size = game.size;
+      const dirs = [
+        { dr: -1, dc: 0 },
+        { dr: 0, dc: 1 },
+        { dr: 1, dc: 0 },
+        { dr: 0, dc: -1 }
+      ];
+      const start = tileLinkCoords(firstIndex, size);
+      const queue = dirs.map((dir, dirIndex) => ({
+        row: start.row,
+        col: start.col,
+        dir: dirIndex,
+        turns: 0,
+        path: [firstIndex]
+      }));
+      const seen = new Map();
+
+      while (queue.length) {
+        const current = queue.shift();
+        const dir = dirs[current.dir];
+        const row = current.row + dir.dr;
+        const col = current.col + dir.dc;
+        if (!isTileLinkOpen(game, row, col, firstIndex, secondIndex)) continue;
+        const index = tileLinkIndex(row, col, size);
+        const nextPath = [...current.path, index];
+        if (index === secondIndex) return nextPath;
+        const key = `${row},${col},${current.dir}`;
+        if ((seen.get(key) ?? Infinity) <= current.turns) continue;
+        seen.set(key, current.turns);
+        dirs.forEach((_, nextDir) => {
+          const turns = current.turns + (nextDir === current.dir ? 0 : 1);
+          if (turns <= 2) queue.push({ row, col, dir: nextDir, turns, path: nextPath });
+        });
+      }
+      return null;
+    }
+
+    function findTileLinkAvailablePair(game) {
+      const tiles = game.cells
+        .map((cell, index) => cell?.type === "tile" && !cell.matched ? { cell, index } : null)
+        .filter(Boolean);
+      for (let first = 0; first < tiles.length; first += 1) {
+        for (let second = first + 1; second < tiles.length; second += 1) {
+          if (tiles[first].cell.value === tiles[second].cell.value && findTileLinkPath(game, tiles[first].index, tiles[second].index)) {
+            return [tiles[first].index, tiles[second].index];
+          }
+        }
+      }
+      return null;
+    }
+
+    function reshuffleTileLinkBoard(game) {
+      const values = game.cells
+        .filter((cell) => cell?.type === "tile" && !cell.matched)
+        .map((cell) => cell.value);
+      const blockCount = game.cells.filter((cell) => cell?.type === "block").length;
+      for (let attempt = 0; attempt < 60; attempt += 1) {
+        const next = Array(game.size * game.size).fill(null);
+        const indexes = shuffle(Array.from({ length: next.length }, (_, index) => index));
+        shuffle(values).forEach((value, offset) => {
+          next[indexes[offset]] = { type: "tile", value, matched: false };
+        });
+        indexes.slice(values.length, values.length + blockCount).forEach((index) => next[index] = { type: "block" });
+        const testGame = { ...game, cells: next };
+        if (findTileLinkAvailablePair(testGame)) {
+          game.cells = next;
+          game.picks = [];
+          game.misses = [];
+          game.path = [];
+          return;
+        }
+      }
+    }
+
+    function createWordSearchGame() {
+      const size = 8;
+      const board = Array(size * size).fill("");
+      const placements = [];
+      const dirs = [
+        [0, 1], [1, 0], [1, 1], [-1, 1],
+        [0, -1], [-1, 0], [-1, -1], [1, -1]
+      ];
+      shuffle(wordSearchWords).slice(0, 5).forEach((word) => {
+        const letters = [...word];
+        for (let attempt = 0; attempt < 100; attempt += 1) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const row = Math.floor(Math.random() * size);
+          const col = Math.floor(Math.random() * size);
+          const cells = letters.map((_, offset) => ({ row: row + dr * offset, col: col + dc * offset }));
+          if (cells.some((cell) => cell.row < 0 || cell.row >= size || cell.col < 0 || cell.col >= size)) continue;
+          const indexes = cells.map((cell) => cell.row * size + cell.col);
+          if (indexes.some((index, offset) => board[index] && board[index] !== letters[offset])) continue;
+          indexes.forEach((index, offset) => board[index] = letters[offset]);
+          placements.push({ word, cells: indexes, found: false });
+          break;
+        }
+      });
+      board.forEach((letter, index) => {
+        if (!letter) board[index] = wordSearchFillers[Math.floor(Math.random() * wordSearchFillers.length)];
+      });
+      return {
+        board,
+        words: placements,
+        selected: [],
+        misses: [],
+        done: false,
+        message: "글자를 순서대로 눌러 단어를 찾으세요."
+      };
+    }
+
+    function renderWordSearch() {
+      const game = state.arcade.wordsearch;
+      const foundCells = getWordSearchFoundCells(game);
+      const foundCount = game.words.filter((word) => word.found).length;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("단어 찾기", `${foundCount}/${game.words.length}개 발견 · ${game.message}`)}
+        <div class="mini-toolbar">
+          <button class="small-btn" data-action="word-clear" type="button" ${game.done ? "disabled" : ""}>선택 취소</button>
+          ${game.words.map((item) => `<span class="game-status">${item.found ? "✓" : "•"} ${item.word}</span>`).join("")}
+        </div>
+        <div class="logic-grid word-grid">
+          ${game.board.map((letter, index) => `
+            <button class="logic-cell word-cell ${game.selected.includes(index) ? "selected" : ""} ${game.misses.includes(index) ? "selected" : ""} ${foundCells.has(index) ? "found" : ""}" data-action="word-cell" data-index="${index}" type="button" ${game.done ? "disabled" : ""}>
+              ${letter}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function getWordSearchFoundCells(game) {
+      return new Set(game.words.flatMap((word) => word.found ? word.cells : []));
+    }
+
+    function selectWordCell(index) {
+      const game = state.arcade.wordsearch;
+      if (!game || game.done || game.misses.length) return;
+      if (game.selected.includes(index)) {
+        game.selected = game.selected.filter((cell) => cell !== index);
+        renderWordSearch();
+        return;
+      }
+      if (game.selected.length && !isWordSearchAdjacent(game.selected[game.selected.length - 1], index)) {
+        game.selected = [];
+      }
+      game.selected.push(index);
+      const text = game.selected.map((cell) => game.board[cell]).join("");
+      const found = game.words.find((word) => {
+        if (word.found) return false;
+        const reverse = [...word.word].reverse().join("");
+        return word.word === text || reverse === text;
+      });
+      if (found) {
+        found.found = true;
+        game.selected = [];
+        game.message = `${found.word} 발견!`;
+        if (game.words.every((word) => word.found)) {
+          game.done = true;
+          game.message = "모든 단어를 찾았습니다.";
+          incrementArcadeRecord("wordsearch");
+        }
+        renderWordSearch();
+        return;
+      }
+      const hasPrefix = game.words.some((word) => {
+        if (word.found) return false;
+        const reverse = [...word.word].reverse().join("");
+        return word.word.startsWith(text) || reverse.startsWith(text);
+      });
+      const maxLength = Math.max(...game.words.filter((word) => !word.found).map((word) => [...word.word].length), 0);
+      if (!hasPrefix || game.selected.length >= maxLength) {
+        game.misses = [...game.selected];
+        game.selected = [];
+        game.message = "목록에 없는 글자 흐름이에요.";
+        renderWordSearch();
+        clearTimeout(state.arcade.wordSearchTimer);
+        state.arcade.wordSearchTimer = window.setTimeout(() => {
+          if (state.activeMiniGame !== "wordsearch" || !state.arcade.wordsearch) return;
+          state.arcade.wordsearch.misses = [];
+          renderWordSearch();
+        }, 420);
+        return;
+      }
+      game.message = "이어지는 글자를 눌러주세요.";
+      renderWordSearch();
+    }
+
+    function isWordSearchAdjacent(first, second) {
+      const firstRow = Math.floor(first / 8);
+      const firstCol = first % 8;
+      const secondRow = Math.floor(second / 8);
+      const secondCol = second % 8;
+      return Math.max(Math.abs(firstRow - secondRow), Math.abs(firstCol - secondCol)) === 1;
+    }
+
+    function clearWordSelection() {
+      const game = state.arcade.wordsearch;
+      if (!game) return;
+      game.selected = [];
+      game.misses = [];
+      game.message = "선택을 취소했습니다.";
+      renderWordSearch();
+    }
+
+    function createMazeGame() {
+      const cells = createRandomMazeCells(9);
+      return {
+        cells,
+        start: 0,
+        player: 0,
+        goal: 80,
+        moves: 0,
+        retries: 0,
+        revealed: false,
+        done: false,
+        message: "벽은 숨겨져 있습니다. 막히면 시작점으로 돌아갑니다."
+      };
+    }
+
+    function createRandomMazeCells(size) {
+      const cells = Array(size * size).fill("#");
+      const start = 0;
+      cells[start] = ".";
+      const stack = [start];
+      const dirs = [-size * 2, 2, size * 2, -2];
+      while (stack.length) {
+        const current = stack[stack.length - 1];
+        const row = Math.floor(current / size);
+        const col = current % size;
+        const options = shuffle(dirs).filter((delta) => {
+          const next = current + delta;
+          const nextRow = Math.floor(next / size);
+          const nextCol = next % size;
+          if (next < 0 || next >= cells.length) return false;
+          if (Math.abs(nextRow - row) + Math.abs(nextCol - col) !== 2) return false;
+          return cells[next] === "#";
+        });
+        if (!options.length) {
+          stack.pop();
+          continue;
+        }
+        const delta = options[0];
+        const next = current + delta;
+        const between = current + delta / 2;
+        cells[between] = ".";
+        cells[next] = ".";
+        stack.push(next);
+      }
+      cells[0] = ".";
+      cells[cells.length - 1] = ".";
+      for (let index = 0; index < cells.length; index += 1) {
+        if (cells[index] === "#" && Math.random() < 0.12) cells[index] = ".";
+      }
+      return cells;
+    }
+
+    function renderMaze() {
+      const game = state.arcade.maze;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("미로 탈출", `이동 ${game.moves}회 · 재시도 ${game.retries}회 · ${game.done ? "탈출 성공!" : game.message}`)}
+        <div class="logic-grid maze-grid">
+          ${game.cells.map((cell, index) => {
+            const showWall = game.revealed && cell === "#";
+            const classes = [
+              "logic-cell",
+              "maze-cell",
+              showWall ? "wall" : "unknown",
+              index === game.goal ? "goal" : "",
+              index === game.player ? "player" : ""
+            ].filter(Boolean).join(" ");
+            const text = index === game.player ? "●" : index === game.goal ? "★" : "";
+            return `<div class="${classes}">${text}</div>`;
+          }).join("")}
+        </div>
+        <div class="number-pad maze-controls">
+          <button class="small-btn" data-action="maze-move" data-dir="up" type="button" ${game.done ? "disabled" : ""}>위</button>
+          <button class="small-btn" data-action="maze-move" data-dir="left" type="button" ${game.done ? "disabled" : ""}>왼쪽</button>
+          <button class="small-btn" data-action="maze-move" data-dir="right" type="button" ${game.done ? "disabled" : ""}>오른쪽</button>
+          <button class="small-btn" data-action="maze-move" data-dir="down" type="button" ${game.done ? "disabled" : ""}>아래</button>
+          <button class="small-btn" data-action="maze-give-up" type="button" ${game.done ? "disabled" : ""}>포기</button>
+        </div>
+      `;
+    }
+
+    function moveMaze(direction) {
+      const game = state.arcade.maze;
+      if (!game || game.done) return;
+      const moves = { up: -9, down: 9, left: -1, right: 1 };
+      const next = game.player + moves[direction];
+      const currentCol = game.player % 9;
+      if (next < 0 || next >= game.cells.length) return;
+      if (direction === "left" && currentCol === 0) return;
+      if (direction === "right" && currentCol === 8) return;
+      if (game.cells[next] === "#") {
+        game.retries += 1;
+        game.player = game.start;
+        game.message = "그곳에는 벽이 있습니다. 시작점으로 되돌아갑니다.";
+        renderMaze();
+        return;
+      }
+      game.player = next;
+      game.moves += 1;
+      game.message = "좋아요, 계속 이동하세요.";
+      if (next === game.goal) {
+        game.done = true;
+        game.revealed = true;
+        game.message = "탈출 성공!";
+        setArcadeRecord("maze", game.retries);
+      }
+      renderMaze();
+    }
+
+    function giveUpMaze() {
+      const game = state.arcade.maze;
+      if (!game || game.done) return;
+      game.done = true;
+      game.revealed = true;
+      game.message = "포기했습니다. 숨겨진 벽을 표시합니다.";
+      renderMaze();
+    }
+
+    function createBlockFitGame() {
+      return {
+        board: Array(36).fill(""),
+        pieces: drawBlockFitPieces(),
+        selected: 0,
+        previewIndex: null,
+        score: 0,
+        over: false,
+        message: "조각을 고른 뒤 보드에 놓으세요."
+      };
+    }
+
+    function drawBlockFitPieces() {
+      return shuffle(blockFitPieces).slice(0, 3).map((piece) => ({ ...piece, used: false }));
+    }
+
+    function renderBlockFit() {
+      const game = state.arcade.blockfit;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("블록 맞추기", `점수 ${game.score}점 · ${game.over ? "더 놓을 곳이 없습니다." : game.message}`)}
+        <div class="block-layout">
+          <div class="logic-grid block-board">
+            ${game.board.map((value, index) => `<button class="${getBlockFitCellClass(game, value, index)}" data-action="block-cell" data-index="${index}" type="button" ${game.over ? "disabled" : ""}></button>`).join("")}
+          </div>
+          <div class="block-pieces">
+            ${game.pieces.map((piece, index) => `
+              <button class="block-piece ${game.selected === index ? "active" : ""}" data-action="block-piece" data-index="${index}" type="button" ${piece.used || game.over ? "disabled" : ""}>
+                ${renderBlockPiecePreview(piece)}
+                <span>${piece.label}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function getBlockFitCellClass(game, value, index) {
+      const piece = game.pieces[game.selected];
+      const previewCells = piece && game.previewIndex !== null ? getBlockFitPlacementCells(piece, game.previewIndex) : [];
+      const isPreview = previewCells.includes(index);
+      const canPreview = piece && game.previewIndex !== null && canPlaceBlockPiece(piece, game.previewIndex, game.board);
+      return [
+        "logic-cell",
+        "block-cell",
+        value ? `filled block-color-${value}` : "",
+        isPreview ? (canPreview ? `preview block-color-${piece.id}` : "preview-invalid") : "",
+        game.previewIndex === index ? "block-anchor" : ""
+      ].filter(Boolean).join(" ");
+    }
+
+    function renderBlockPiecePreview(piece) {
+      const width = Math.max(...piece.cells.map(([x]) => x)) + 1;
+      const height = Math.max(...piece.cells.map(([, y]) => y)) + 1;
+      const filled = new Set(piece.cells.map(([x, y]) => `${x},${y}`));
+      return `
+        <span class="block-piece-preview" style="grid-template-columns:repeat(${width}, 12px);">
+          ${Array.from({ length: width * height }, (_, index) => {
+            const x = index % width;
+            const y = Math.floor(index / width);
+            return `<span class="block-dot ${filled.has(`${x},${y}`) ? `filled block-color-${piece.id}` : ""}"></span>`;
+          }).join("")}
+        </span>
+      `;
+    }
+
+    function selectBlockPiece(index) {
+      const game = state.arcade.blockfit;
+      if (!game || game.over || game.pieces[index]?.used) return;
+      game.selected = index;
+      game.previewIndex = null;
+      game.message = "놓을 위치를 고르세요.";
+      renderBlockFit();
+    }
+
+    function placeBlockFit(index) {
+      const game = state.arcade.blockfit;
+      const piece = game?.pieces[game.selected];
+      if (!game || game.over || !piece || piece.used) return;
+      if (!canPlaceBlockPiece(piece, index, game.board)) {
+        game.message = "그 위치에는 놓을 수 없습니다.";
+        renderBlockFit();
+        return;
+      }
+      const baseX = index % 6;
+      const baseY = Math.floor(index / 6);
+      piece.cells.forEach(([x, y]) => game.board[(baseY + y) * 6 + baseX + x] = piece.id);
+      piece.used = true;
+      game.score += piece.cells.length;
+      clearBlockFitLines(game);
+      if (game.pieces.every((item) => item.used)) {
+        game.pieces = drawBlockFitPieces();
+        game.selected = 0;
+      } else {
+        const next = game.pieces.findIndex((item) => !item.used);
+        game.selected = next === -1 ? 0 : next;
+      }
+      if (!hasBlockFitMove(game)) {
+        game.over = true;
+        setArcadeRecord("blockfit", game.score);
+      } else {
+        setArcadeRecord("blockfit", game.score);
+      }
+      game.message = "좋습니다. 이어서 놓아보세요.";
+      renderBlockFit();
+    }
+
+    function getBlockFitPlacementCells(piece, index) {
+      const baseX = index % 6;
+      const baseY = Math.floor(index / 6);
+      return piece.cells.map(([x, y]) => (baseY + y) * 6 + baseX + x);
+    }
+
+    function canPlaceBlockPiece(piece, index, board) {
+      const baseX = index % 6;
+      const baseY = Math.floor(index / 6);
+      return piece.cells.every(([x, y]) => {
+        const nextX = baseX + x;
+        const nextY = baseY + y;
+        return nextX >= 0 && nextX < 6 && nextY >= 0 && nextY < 6 && !board[nextY * 6 + nextX];
+      });
+    }
+
+    function clearBlockFitLines(game) {
+      const rows = [];
+      const cols = [];
+      for (let row = 0; row < 6; row += 1) {
+        if (Array.from({ length: 6 }, (_, col) => game.board[row * 6 + col]).every(Boolean)) rows.push(row);
+      }
+      for (let col = 0; col < 6; col += 1) {
+        if (Array.from({ length: 6 }, (_, row) => game.board[row * 6 + col]).every(Boolean)) cols.push(col);
+      }
+      rows.forEach((row) => {
+        for (let col = 0; col < 6; col += 1) game.board[row * 6 + col] = "";
+      });
+      cols.forEach((col) => {
+        for (let row = 0; row < 6; row += 1) game.board[row * 6 + col] = "";
+      });
+      const cleared = rows.length + cols.length;
+      if (cleared) game.score += cleared * 10;
+    }
+
+    function hasBlockFitMove(game) {
+      return game.pieces.some((piece) => !piece.used && game.board.some((_, index) => canPlaceBlockPiece(piece, index, game.board)));
+    }
+
+    function previewBlockFit(index) {
+      const game = state.arcade.blockfit;
+      if (!game || game.over || game.previewIndex === index) return;
+      game.previewIndex = index;
+      renderBlockFit();
+    }
+
+    function clearBlockFitPreview() {
+      const game = state.arcade.blockfit;
+      if (!game || game.previewIndex === null) return;
+      game.previewIndex = null;
+      renderBlockFit();
+    }
+
+    function createHighLowGame() {
+      const deck = createHighLowDeck();
+      const card = deck.pop();
+      return {
+        deck,
+        card,
+        seen: [card],
+        streak: 0,
+        best: getArcadeRecordValue("highlow") || 0,
+        message: "52장 덱에서 다음 카드가 높을지, 낮을지, 같을지 맞혀보세요."
+      };
+    }
+
+    function createHighLowDeck() {
+      const suits = ["♠", "♥", "♦", "♣"];
+      return shuffle(suits.flatMap((suit) => Array.from({ length: 13 }, (_, index) => ({
+        value: index + 1,
+        suit
+      }))));
+    }
+
+    function renderHighLow() {
+      const game = state.arcade.highlow;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("카드 하이로우", `남은 카드 ${game.deck.length}장 · 연속 ${game.streak}회 · 최고 ${game.best}회 · ${game.message}`)}
+        <div class="highlow-card">
+          <strong class="${getHighLowCardClass(game.card)}">${formatCardRank(game.card.value)}${game.card.suit}</strong>
+          <small>이미 나온 카드 ${game.seen.length}장</small>
+        </div>
+        <div class="highlow-history">
+          ${game.seen.slice(-10).map((card) => `<span class="${getHighLowCardClass(card)}">${formatCardRank(card.value)}${card.suit}</span>`).join("")}
+        </div>
+        <div class="number-pad">
+          <button class="btn primary" data-action="highlow-guess" data-dir="high" type="button">높다</button>
+          <button class="btn ghost" data-action="highlow-guess" data-dir="same" type="button">같다</button>
+          <button class="btn blue" data-action="highlow-guess" data-dir="low" type="button">낮다</button>
+        </div>
+      `;
+    }
+
+    function formatCardRank(value) {
+      return { 1: "A", 11: "J", 12: "Q", 13: "K" }[value] || String(value);
+    }
+
+    function getHighLowCardClass(card) {
+      return card?.suit === "♥" || card?.suit === "♦" ? "red-card" : "";
+    }
+
+    function guessHighLow(direction) {
+      const game = state.arcade.highlow;
+      if (!game) return;
+      if (!game.deck.length) {
+        const best = game.best;
+        Object.assign(game, createHighLowGame());
+        game.best = best;
+        game.message = "덱을 새로 섞었습니다.";
+        renderHighLow();
+        return;
+      }
+      const previous = game.card;
+      const next = game.deck.pop();
+      const correct =
+        direction === "high" ? next.value > previous.value :
+        direction === "low" ? next.value < previous.value :
+        next.value === previous.value;
+      if (correct) {
+        game.streak += 1;
+        game.best = Math.max(game.best, game.streak);
+        setArcadeRecord("highlow", game.streak);
+        game.message = `${formatCardRank(previous.value)}${previous.suit} → ${formatCardRank(next.value)}${next.suit} 정답!`;
+      } else {
+        game.message = `${formatCardRank(previous.value)}${previous.suit} → ${formatCardRank(next.value)}${next.suit} 실패. 연속 기록이 초기화됩니다.`;
+        game.streak = 0;
+      }
+      game.card = next;
+      game.seen.push(next);
+      renderHighLow();
+    }
+
+    function createMentalGame() {
+      return {
+        problem: makeMentalProblem(),
+        score: 0,
+        index: 0,
+        total: 10,
+        done: false,
+        message: "정답을 입력하세요."
+      };
+    }
+
+    function makeMentalProblem() {
+      const a = 4 + Math.floor(Math.random() * 18);
+      const b = 2 + Math.floor(Math.random() * 12);
+      const type = Math.floor(Math.random() * 3);
+      if (type === 0) return { text: `${a} + ${b}`, answer: a + b };
+      if (type === 1) return { text: `${a + b} - ${b}`, answer: a };
+      return { text: `${Math.ceil(a / 2)} × ${b}`, answer: Math.ceil(a / 2) * b };
+    }
+
+    function renderMental() {
+      const game = state.arcade.mental;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("암산 챌린지", `${game.index}/${game.total}문제 · 점수 ${game.score}점 · ${game.done ? "완료" : game.message}`)}
+        <div class="quiz-card"><strong>${game.done ? `${game.score}점` : game.problem.text}</strong></div>
+        <div class="mini-toolbar">
+          <input id="mentalInput" type="number" inputmode="numeric" placeholder="정답" ${game.done ? "disabled" : ""}>
+          <button class="btn primary" data-action="mental-submit" type="button" ${game.done ? "disabled" : ""}>확인</button>
+        </div>
+      `;
+      document.querySelector("#mentalInput")?.focus();
+    }
+
+    function submitMentalAnswer() {
+      const game = state.arcade.mental;
+      if (!game || game.done) return;
+      const input = document.querySelector("#mentalInput");
+      const answer = Number(input?.value);
+      if (!Number.isFinite(answer)) return;
+      if (answer === game.problem.answer) {
+        game.score += 1;
+        game.message = "정답입니다.";
+      } else {
+        game.message = `아쉬워요. 정답은 ${game.problem.answer}입니다.`;
+      }
+      game.index += 1;
+      if (game.index >= game.total) {
+        game.done = true;
+        setArcadeRecord("mental", game.score);
+      } else {
+        game.problem = makeMentalProblem();
+      }
+      renderMental();
+    }
+
+    function createChosungGame() {
+      return {
+        questions: shuffle(chosungQuestions).slice(0, 5),
+        index: 0,
+        score: 0,
+        done: false,
+        message: "힌트를 보고 정답을 맞혀보세요."
+      };
+    }
+
+    function renderChosung() {
+      const game = state.arcade.chosung;
+      const question = game.questions[game.index] || game.questions[0];
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("초성 퀴즈", `${game.index}/${game.questions.length}문제 · 점수 ${game.score}점 · ${game.done ? "완료" : game.message}`)}
+        <div class="quiz-card">
+          <div>
+            <strong>${game.done ? `${game.score}점` : question.initials}</strong>
+            <p class="mini-game-status">${game.done ? "새 게임으로 다시 시작할 수 있습니다." : question.hint}</p>
+          </div>
+        </div>
+        <div class="mini-toolbar">
+          <input id="chosungInput" type="text" maxlength="20" placeholder="정답" ${game.done ? "disabled" : ""}>
+          <button class="btn primary" data-action="chosung-submit" type="button" ${game.done ? "disabled" : ""}>확인</button>
+        </div>
+      `;
+      document.querySelector("#chosungInput")?.focus();
+    }
+
+    function normalizeQuizAnswer(value) {
+      return String(value || "").replace(/\s+/g, "").toLowerCase();
+    }
+
+    function submitChosungAnswer() {
+      const game = state.arcade.chosung;
+      if (!game || game.done) return;
+      const input = document.querySelector("#chosungInput");
+      const question = game.questions[game.index];
+      if (!input?.value.trim()) return;
+      if (normalizeQuizAnswer(input.value) === normalizeQuizAnswer(question.answer)) {
+        game.score += 1;
+        game.message = "정답입니다.";
+      } else {
+        game.message = `아쉬워요. 정답은 ${question.answer}입니다.`;
+      }
+      game.index += 1;
+      if (game.index >= game.questions.length) {
+        game.done = true;
+        setArcadeRecord("chosung", game.score);
+      }
+      renderChosung();
+    }
+
+    function createPathLinkGame() {
+      const path = createRandomPathLinkPath();
+      const masks = Array(16).fill(0);
+      path.forEach((cell, index) => {
+        const prev = path[index - 1];
+        const next = path[index + 1];
+        if (prev !== undefined) masks[cell] |= getDirectionMask(cell, prev);
+        if (next !== undefined) masks[cell] |= getDirectionMask(cell, next);
+      });
+      const decoys = [3, 5, 6, 9, 10, 12];
+      masks.forEach((mask, index) => {
+        if (!mask) masks[index] = decoys[Math.floor(Math.random() * decoys.length)];
+      });
+      const rotated = masks.map((mask, index) => {
+        const isPath = path.includes(index);
+        return rotatePathMask(mask, isPath ? 1 + Math.floor(Math.random() * 3) : Math.floor(Math.random() * 4));
+      });
+      const draft = {
+        masks: rotated,
+        solution: masks,
+        path,
+        moves: 0,
+        done: false,
+        message: "타일을 돌려 시작과 도착을 연결하세요."
+      };
+      if (getConnectedPathCells(draft).has(15)) {
+        draft.masks[path[Math.floor(path.length / 2)]] = rotatePathMask(draft.masks[path[Math.floor(path.length / 2)]]);
+      }
+      return draft;
+    }
+
+    function createRandomPathLinkPath() {
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        const result = findPathLinkRoute(0, 15, new Set([0]), [0]);
+        if (result && result.length >= 8) return result;
+      }
+      return [0, 1, 2, 3, 7, 11, 15];
+    }
+
+    function findPathLinkRoute(current, goal, visited, path) {
+      if (current === goal) return [...path];
+      const neighbors = shuffle(getPathLinkNeighbors(current)).filter((next) => !visited.has(next));
+      for (const next of neighbors) {
+        visited.add(next);
+        path.push(next);
+        const found = findPathLinkRoute(next, goal, visited, path);
+        if (found && (found.length >= 8 || Math.random() < 0.18)) return found;
+        path.pop();
+        visited.delete(next);
+      }
+      return null;
+    }
+
+    function getPathLinkNeighbors(index) {
+      const row = Math.floor(index / 4);
+      const col = index % 4;
+      return [
+        row > 0 ? index - 4 : null,
+        col < 3 ? index + 1 : null,
+        row < 3 ? index + 4 : null,
+        col > 0 ? index - 1 : null
+      ].filter((value) => value !== null);
+    }
+
+    function getDirectionMask(from, to) {
+      if (to === from - 4) return 1;
+      if (to === from + 1) return 2;
+      if (to === from + 4) return 4;
+      if (to === from - 1) return 8;
+      return 0;
+    }
+
+    function rotatePathMask(mask, turns = 1) {
+      let next = mask;
+      for (let count = 0; count < turns; count += 1) {
+        next = (next & 1 ? 2 : 0) | (next & 2 ? 4 : 0) | (next & 4 ? 8 : 0) | (next & 8 ? 1 : 0);
+      }
+      return next;
+    }
+
+    function renderPathLink() {
+      const game = state.arcade.pathlink;
+      const connected = getConnectedPathCells(game);
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("타일 길 만들기", `회전 ${game.moves}회 · ${game.done ? "연결 완료!" : game.message}`)}
+        <div class="logic-grid path-grid">
+          ${game.masks.map((mask, index) => `
+            <button class="logic-cell path-tile ${connected.has(index) ? "connected" : ""} ${index === 0 ? "path-start" : ""} ${index === 15 ? "path-goal" : ""}" data-action="path-rotate" data-index="${index}" type="button" ${game.done ? "disabled" : ""}>
+              ${index === 0 ? "S" : index === 15 ? "G" : getPathGlyph(mask)}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function getPathGlyph(mask) {
+      const glyphs = {
+        0: "·", 1: "╵", 2: "╶", 3: "└", 4: "╷", 5: "│", 6: "┌", 7: "├",
+        8: "╴", 9: "┘", 10: "─", 11: "┴", 12: "┐", 13: "┤", 14: "┬", 15: "┼"
+      };
+      return glyphs[mask] || "·";
+    }
+
+    function getConnectedPathCells(game) {
+      const visited = new Set([0]);
+      const queue = [0];
+      while (queue.length) {
+        const cell = queue.shift();
+        const mask = game.masks[cell];
+        [
+          { bit: 1, delta: -4, opposite: 4 },
+          { bit: 2, delta: 1, opposite: 8 },
+          { bit: 4, delta: 4, opposite: 1 },
+          { bit: 8, delta: -1, opposite: 2 }
+        ].forEach(({ bit, delta, opposite }) => {
+          if (!(mask & bit)) return;
+          const next = cell + delta;
+          if (next < 0 || next >= 16) return;
+          if ((bit === 2 && cell % 4 === 3) || (bit === 8 && cell % 4 === 0)) return;
+          if (!(game.masks[next] & opposite) || visited.has(next)) return;
+          visited.add(next);
+          queue.push(next);
+        });
+      }
+      return visited;
+    }
+
+    function rotatePathTile(index) {
+      const game = state.arcade.pathlink;
+      if (!game || game.done) return;
+      game.masks[index] = rotatePathMask(game.masks[index]);
+      game.moves += 1;
+      const connected = getConnectedPathCells(game);
+      if (connected.has(15)) {
+        game.done = true;
+        game.message = "길이 이어졌습니다.";
+        setArcadeRecord("pathlink", game.moves);
+      } else {
+        game.message = "조금씩 연결되고 있습니다.";
+      }
+      renderPathLink();
+    }
+
+    function createColorSortGame() {
+      return {
+        tubes: createColorSortTubes(),
+        selected: null,
+        moves: 0,
+        done: false,
+        message: "5가지 색을 같은 색끼리 정리하세요."
+      };
+    }
+
+    function createColorSortTubes() {
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        const balls = shuffle(colorSortTypes.flatMap((color) => Array(4).fill(color)));
+        const tubes = [];
+        for (let index = 0; index < colorSortTypes.length; index += 1) {
+          tubes.push(balls.slice(index * 4, index * 4 + 4));
+        }
+        tubes.push([], []);
+        const mixedTubes = tubes.filter((tube) => new Set(tube).size >= 3).length;
+        if (mixedTubes >= 3 && !isColorSortComplete({ tubes })) return tubes;
+      }
+      const balls = shuffle(colorSortTypes.flatMap((color) => Array(4).fill(color)));
+      return [
+        balls.slice(0, 4),
+        balls.slice(4, 8),
+        balls.slice(8, 12),
+        balls.slice(12, 16),
+        balls.slice(16, 20),
+        [],
+        []
+      ];
+    }
+
+    function moveColorGroup(tubes, from, to) {
+      const source = tubes[from];
+      const target = tubes[to];
+      const color = source[source.length - 1];
+      let moved = 0;
+      while (source[source.length - 1] === color && target.length < 4) {
+        target.push(source.pop());
+        moved += 1;
+      }
+      return moved;
+    }
+
+    function renderColorSort() {
+      const game = state.arcade.colorsort;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("색상 정렬", `이동 ${game.moves}회 · ${game.done ? "정리 완료!" : game.message}`)}
+        <div class="tube-grid">
+          ${game.tubes.map((tube, index) => `
+            <button class="tube ${game.selected === index ? "active" : ""}" data-action="color-tube" data-index="${index}" type="button" ${game.done ? "disabled" : ""} aria-label="${index + 1}번 튜브">
+              ${Array.from({ length: 4 }, (_, slot) => {
+                const color = tube[3 - slot] || "";
+                return `<span class="tube-slot ${color ? `c-${color}` : ""}"></span>`;
+              }).join("")}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function selectColorTube(index) {
+      const game = state.arcade.colorsort;
+      if (!game || game.done) return;
+      if (game.selected === null) {
+        if (!game.tubes[index].length) return;
+        game.selected = index;
+        game.message = "옮길 튜브를 선택했습니다.";
+        renderColorSort();
+        return;
+      }
+      if (game.selected === index) {
+        game.selected = null;
+        game.message = "선택을 취소했습니다.";
+        renderColorSort();
+        return;
+      }
+      pourColorTube(game.selected, index);
+    }
+
+    function pourColorTube(from, to) {
+      const game = state.arcade.colorsort;
+      const source = game.tubes[from];
+      const target = game.tubes[to];
+      const color = source[source.length - 1];
+      if (!color || target.length >= 4 || (target.length && target[target.length - 1] !== color)) {
+        game.message = "그 튜브로는 옮길 수 없습니다.";
+        game.selected = null;
+        renderColorSort();
+        return;
+      }
+      const moved = moveColorGroup(game.tubes, from, to);
+      game.moves += 1;
+      game.selected = null;
+      game.message = `${moved}칸 옮겼습니다.`;
+      if (isColorSortComplete(game)) {
+        game.done = true;
+        game.message = "색상 정렬 완료!";
+        setArcadeRecord("colorsort", game.moves);
+      }
+      renderColorSort();
+    }
+
+    function isColorSortComplete(game) {
+      return game.tubes.every((tube) => !tube.length || (tube.length === 4 && tube.every((color) => color === tube[0])));
+    }
+
+    function getQuickColor(colorId) {
+      return quickGameColors.find((color) => color.id === colorId) || quickGameColors[0];
+    }
+
+    function getQuickDirection(directionId) {
+      return quickDirections.find((direction) => direction.id === directionId) || quickDirections[0];
+    }
+
+    function createNumberTapGame() {
+      return {
+        numbers: shuffle(Array.from({ length: 25 }, (_, index) => index + 1)),
+        next: 1,
+        mistakes: 0,
+        startedAt: 0,
+        elapsed: 0,
+        done: false,
+        message: "1부터 25까지 차례대로 누르세요."
+      };
+    }
+
+    function renderNumberTap() {
+      const game = state.arcade.numbertap;
+      const elapsed = game.done ? game.elapsed : game.startedAt ? Date.now() - game.startedAt : 0;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("숫자 순서 터치", `${game.done ? `${game.elapsed}ms 완료` : `다음 숫자 ${game.next}`} · 실수 ${game.mistakes}회${elapsed ? ` · ${elapsed}ms` : ""} · ${game.message}`)}
+        <div class="quick-grid cols-5">
+          ${game.numbers.map((value) => `
+            <button class="quick-cell ${value < game.next ? "done" : ""}" data-action="numbertap-cell" data-value="${value}" type="button" ${game.done || value < game.next ? "disabled" : ""}>
+              ${value}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function pickNumberTap(value) {
+      const game = state.arcade.numbertap;
+      if (!game || game.done) return;
+      if (!game.startedAt) game.startedAt = Date.now();
+      if (value !== game.next) {
+        game.mistakes += 1;
+        game.message = `${game.next}을 먼저 눌러야 합니다.`;
+        renderNumberTap();
+        return;
+      }
+      game.next += 1;
+      if (game.next > 25) {
+        game.done = true;
+        game.elapsed = Date.now() - game.startedAt;
+        game.message = "모두 눌렀습니다.";
+        setArcadeRecord("numbertap", game.elapsed);
+      } else {
+        game.message = "좋아요. 계속 이어가세요.";
+      }
+      renderNumberTap();
+    }
+
+    function createStroopGame() {
+      return {
+        question: makeStroopQuestion(),
+        index: 0,
+        total: 12,
+        score: 0,
+        done: false,
+        message: "글자 뜻인지, 글자 색인지 확인하고 고르세요."
+      };
+    }
+
+    function makeStroopQuestion() {
+      const word = quickGameColors[Math.floor(Math.random() * quickGameColors.length)];
+      const inks = quickGameColors.filter((color) => color.id !== word.id);
+      const ink = inks[Math.floor(Math.random() * inks.length)];
+      return { word: word.id, ink: ink.id, mode: Math.random() < 0.5 ? "word" : "ink" };
+    }
+
+    function renderStroop() {
+      const game = state.arcade.stroop;
+      const question = game.question;
+      const wordColor = getQuickColor(question.word);
+      const inkColor = getQuickColor(question.ink);
+      const prompt = question.mode === "word" ? "글자의 뜻을 고르세요" : "글자의 색을 고르세요";
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("색 이름 함정", `${Math.min(game.index + 1, game.total)}/${game.total}문제 · 점수 ${game.score}점 · ${game.done ? "완료" : game.message}`)}
+        <div class="quick-game-panel">
+          <div class="quick-target-card">
+            <div>
+              <strong style="color:${inkColor.value}">${wordColor.name}</strong>
+              <small>${game.done ? `${game.score}점으로 끝났습니다.` : prompt}</small>
+            </div>
+          </div>
+          <div class="quick-choice-grid">
+            ${quickGameColors.map((color) => `
+              <button class="quick-choice" data-action="stroop-choice" data-value="${color.id}" type="button" ${game.done ? "disabled" : ""}>
+                <span class="swatch" style="--choice-color:${color.value}" aria-hidden="true"></span>${color.name}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function chooseStroop(value) {
+      const game = state.arcade.stroop;
+      if (!game || game.done) return;
+      const expected = game.question.mode === "word" ? game.question.word : game.question.ink;
+      if (value === expected) {
+        game.score += 1;
+        game.message = "정답입니다.";
+      } else {
+        game.message = `아쉬워요. 정답은 ${getQuickColor(expected).name}입니다.`;
+      }
+      game.index += 1;
+      if (game.index >= game.total) {
+        game.done = true;
+        setArcadeRecord("stroop", game.score);
+      } else {
+        game.question = makeStroopQuestion();
+      }
+      renderStroop();
+    }
+
+    function createPrecisionStopGame() {
+      return {
+        target: 1800 + Math.floor(Math.random() * 2600),
+        startedAt: 0,
+        elapsed: 0,
+        error: null,
+        running: false,
+        done: false,
+        message: "목표 시간에 맞춰 시작하고 멈추세요."
+      };
+    }
+
+    function renderPrecisionStop() {
+      const game = state.arcade.precisionstop;
+      const width = game.done ? Math.min(100, Math.round((game.elapsed / game.target) * 100)) : 0;
+      const result = game.error === null ? "" : ` · 오차 ${game.error}ms`;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("정확히 멈추기", `목표 ${game.target}ms${result} · ${game.done ? "완료" : game.message}`)}
+        <div class="quick-game-panel">
+          <div class="quick-target-card">
+            <div>
+              <strong>${game.done ? `${game.elapsed}ms` : `${game.target}ms`}</strong>
+              <small>${game.running ? "지금 멈추세요." : game.done ? "다시 도전할 수 있습니다." : "시작 버튼을 누르면 시간이 흐릅니다."}</small>
+            </div>
+          </div>
+          <div class="precision-track" aria-hidden="true">
+            <span class="precision-fill ${game.running ? "running" : ""}" style="--precision-duration:${game.target}ms; --precision-width:${width}%"></span>
+          </div>
+          <button class="btn primary" data-action="precision-toggle" type="button">${game.running ? "멈추기" : game.done ? "다시 도전" : "시작"}</button>
+        </div>
+      `;
+    }
+
+    function togglePrecisionStop() {
+      const game = state.arcade.precisionstop;
+      if (!game) return;
+      if (game.done) {
+        state.arcade.precisionstop = createPrecisionStopGame();
+        renderPrecisionStop();
+        return;
+      }
+      if (!game.running) {
+        game.startedAt = Date.now();
+        game.elapsed = 0;
+        game.error = null;
+        game.running = true;
+        game.message = "목표 시간에 최대한 가깝게 멈추세요.";
+        renderPrecisionStop();
+        return;
+      }
+      game.elapsed = Date.now() - game.startedAt;
+      game.error = Math.abs(game.elapsed - game.target);
+      game.running = false;
+      game.done = true;
+      game.message = game.error <= 120 ? "아주 가깝습니다." : "다음엔 더 정확히 멈춰보세요.";
+      setArcadeRecord("precisionstop", game.error);
+      renderPrecisionStop();
+    }
+
+    function createFlashMemoryGame(round = 1, score = 0) {
+      const count = Math.min(8, round + 2);
+      return {
+        round,
+        total: 8,
+        score,
+        sequence: shuffle(Array.from({ length: 16 }, (_, index) => index)).slice(0, count),
+        picked: [],
+        phase: "show",
+        done: false,
+        message: "밝은 칸의 위치를 기억하세요."
+      };
+    }
+
+    function renderFlashMemory() {
+      const game = state.arcade.flashmemory;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("순간 위치 기억", `${game.round}/${game.total}라운드 · 성공 ${game.score}회 · ${game.done ? "종료" : game.message}`)}
+        <div class="quick-game-panel">
+          <div class="quick-grid cols-4">
+            ${Array.from({ length: 16 }, (_, index) => {
+              const revealed = game.phase === "show" && game.sequence.includes(index);
+              const picked = game.picked.includes(index);
+              return `
+                <button class="quick-cell ${revealed ? "revealed" : ""} ${picked ? "picked" : ""}" data-action="flash-cell" data-index="${index}" type="button" ${game.done || game.phase !== "input" || picked ? "disabled" : ""}>
+                  ${revealed || picked ? "●" : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${game.phase === "show" && !game.done ? `<button class="btn primary" data-action="flash-hide" type="button">기억 완료</button>` : ""}
+        </div>
+      `;
+    }
+
+    function hideFlashMemory() {
+      const game = state.arcade.flashmemory;
+      if (!game || game.done || game.phase !== "show") return;
+      game.phase = "input";
+      game.message = "기억한 칸을 모두 누르세요.";
+      renderFlashMemory();
+    }
+
+    function pickFlashMemory(index) {
+      const game = state.arcade.flashmemory;
+      if (!game || game.done || game.phase !== "input" || game.picked.includes(index)) return;
+      if (!game.sequence.includes(index)) {
+        game.done = true;
+        game.message = "다른 칸을 눌렀습니다.";
+        setArcadeRecord("flashmemory", game.score);
+        renderFlashMemory();
+        return;
+      }
+      game.picked.push(index);
+      if (game.picked.length < game.sequence.length) {
+        game.message = "좋아요. 남은 칸도 이어서 누르세요.";
+        renderFlashMemory();
+        return;
+      }
+      const nextScore = game.score + 1;
+      if (game.round >= game.total) {
+        game.score = nextScore;
+        game.done = true;
+        game.message = "모든 라운드를 통과했습니다.";
+        setArcadeRecord("flashmemory", game.score);
+        renderFlashMemory();
+        return;
+      }
+      Object.assign(game, createFlashMemoryGame(game.round + 1, nextScore));
+      game.message = "성공했습니다. 다음 위치를 기억하세요.";
+      renderFlashMemory();
+    }
+
+    function createOddOneGame(round = 1, score = 0) {
+      const count = round >= 7 ? 25 : 16;
+      const baseSymbol = oddOneSymbols[Math.floor(Math.random() * oddOneSymbols.length)];
+      const oddSymbol = shuffle(oddOneSymbols.filter((symbol) => symbol !== baseSymbol))[0];
+      const baseColor = quickGameColors[Math.floor(Math.random() * quickGameColors.length)];
+      const oddColor = shuffle(quickGameColors.filter((color) => color.id !== baseColor.id))[0];
+      const mode = Math.random() < 0.5 ? "symbol" : "color";
+      const oddIndex = Math.floor(Math.random() * count);
+      const cells = Array.from({ length: count }, (_, index) => ({
+        symbol: index === oddIndex && mode === "symbol" ? oddSymbol : baseSymbol,
+        color: index === oddIndex && mode === "color" ? oddColor.value : baseColor.value
+      }));
+      return {
+        round,
+        total: 12,
+        score,
+        cells,
+        oddIndex,
+        done: false,
+        message: "딱 하나만 다른 칸을 찾으세요."
+      };
+    }
+
+    function renderOddOne() {
+      const game = state.arcade.oddone;
+      const cols = game.cells.length === 25 ? 5 : 4;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("다른 하나 찾기", `${game.round}/${game.total}라운드 · 점수 ${game.score}점 · ${game.done ? "종료" : game.message}`)}
+        <div class="quick-grid cols-${cols}">
+          ${game.cells.map((cell, index) => `
+            <button class="quick-cell" data-action="oddone-cell" data-index="${index}" type="button" style="color:${cell.color}" ${game.done ? "disabled" : ""}>
+              ${cell.symbol}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function pickOddOne(index) {
+      const game = state.arcade.oddone;
+      if (!game || game.done) return;
+      if (index !== game.oddIndex) {
+        game.done = true;
+        game.message = "다른 칸이 아니었습니다.";
+        setArcadeRecord("oddone", game.score);
+        renderOddOne();
+        return;
+      }
+      const nextScore = game.score + 1;
+      if (game.round >= game.total) {
+        game.score = nextScore;
+        game.done = true;
+        game.message = "모든 라운드를 찾았습니다.";
+        setArcadeRecord("oddone", game.score);
+        renderOddOne();
+        return;
+      }
+      Object.assign(game, createOddOneGame(game.round + 1, nextScore));
+      game.message = "정답입니다. 다음 하나를 찾으세요.";
+      renderOddOne();
+    }
+
+    function createReverseArrowGame() {
+      return {
+        question: makeReverseArrowQuestion(),
+        index: 0,
+        total: 12,
+        score: 0,
+        done: false,
+        message: "지시가 그대로인지 반대인지 보고 누르세요."
+      };
+    }
+
+    function makeReverseArrowQuestion() {
+      const direction = quickDirections[Math.floor(Math.random() * quickDirections.length)];
+      return { direction: direction.id, mode: Math.random() < 0.55 ? "reverse" : "same" };
+    }
+
+    function renderReverseArrow() {
+      const game = state.arcade.reversearrow;
+      const direction = getQuickDirection(game.question.direction);
+      const instruction = game.question.mode === "reverse" ? "반대로 누르기" : "그대로 누르기";
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("반대로 누르기", `${Math.min(game.index + 1, game.total)}/${game.total}문제 · 점수 ${game.score}점 · ${game.done ? "완료" : game.message}`)}
+        <div class="quick-game-panel">
+          <div class="quick-target-card">
+            <div>
+              <strong>${direction.label}</strong>
+              <small>${game.done ? `${game.score}점으로 끝났습니다.` : instruction}</small>
+            </div>
+          </div>
+          <div class="quick-choice-grid">
+            ${quickDirections.map((item) => `
+              <button class="quick-choice" data-action="reverse-choice" data-value="${item.id}" type="button" ${game.done ? "disabled" : ""}>
+                ${item.label} ${item.name}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function chooseReverseArrow(value) {
+      const game = state.arcade.reversearrow;
+      if (!game || game.done) return;
+      const direction = getQuickDirection(game.question.direction);
+      const expected = game.question.mode === "reverse" ? direction.opposite : direction.id;
+      if (value === expected) {
+        game.score += 1;
+        game.message = "정답입니다.";
+      } else {
+        game.message = `아쉬워요. ${getQuickDirection(expected).name}이었습니다.`;
+      }
+      game.index += 1;
+      if (game.index >= game.total) {
+        game.done = true;
+        setArcadeRecord("reversearrow", game.score);
+      } else {
+        game.question = makeReverseArrowQuestion();
+      }
+      renderReverseArrow();
+    }
+
+    function createParityRushGame() {
+      return {
+        number: makeParityNumber(),
+        index: 0,
+        total: 15,
+        score: 0,
+        done: false,
+        message: "숫자가 짝수인지 홀수인지 빠르게 고르세요."
+      };
+    }
+
+    function makeParityNumber() {
+      return 10 + Math.floor(Math.random() * 90);
+    }
+
+    function renderParityRush() {
+      const game = state.arcade.parityrush;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("짝수 홀수 러시", `${Math.min(game.index + 1, game.total)}/${game.total}문제 · 점수 ${game.score}점 · ${game.done ? "완료" : game.message}`)}
+        <div class="quick-game-panel">
+          <div class="quick-target-card">
+            <strong>${game.done ? `${game.score}점` : game.number}</strong>
+          </div>
+          <div class="quick-choice-grid">
+            <button class="quick-choice" data-action="parity-choice" data-value="even" type="button" ${game.done ? "disabled" : ""}>짝수</button>
+            <button class="quick-choice" data-action="parity-choice" data-value="odd" type="button" ${game.done ? "disabled" : ""}>홀수</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function chooseParity(value) {
+      const game = state.arcade.parityrush;
+      if (!game || game.done) return;
+      const expected = game.number % 2 === 0 ? "even" : "odd";
+      if (value === expected) {
+        game.score += 1;
+        game.message = "정답입니다.";
+      } else {
+        game.message = expected === "even" ? "짝수였습니다." : "홀수였습니다.";
+      }
+      game.index += 1;
+      if (game.index >= game.total) {
+        game.done = true;
+        setArcadeRecord("parityrush", game.score);
+      } else {
+        game.number = makeParityNumber();
+      }
+      renderParityRush();
+    }
+
+    function createCodeFlashGame(index = 0, score = 0) {
+      return {
+        code: makeCodeFlashCode(index + 1),
+        phase: "show",
+        index,
+        total: 6,
+        score,
+        done: false,
+        message: "암호를 보고 기억 완료를 누르세요."
+      };
+    }
+
+    function makeCodeFlashCode(round) {
+      const length = Math.min(6, 3 + Math.floor((round - 1) / 2));
+      return shuffle(codeFlashSymbols).slice(0, length).join("");
+    }
+
+    function renderCodeFlash() {
+      const game = state.arcade.codeflash;
+      const hidden = game.phase !== "show";
+      const tokens = (hidden ? "?".repeat(game.code.length) : game.code).split("");
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("암호 기억", `${Math.min(game.index + 1, game.total)}/${game.total}문제 · 점수 ${game.score}점 · ${game.done ? "완료" : game.message}`)}
+        <div class="quick-game-panel">
+          <div class="quick-target-card">
+            <div class="code-token-row">
+              ${tokens.map((token) => `<span class="code-token">${escapeHtml(token)}</span>`).join("")}
+            </div>
+          </div>
+          ${game.phase === "show" && !game.done ? `
+            <button class="btn primary" data-action="codeflash-hide" type="button">기억 완료</button>
+          ` : `
+            <div class="mini-toolbar">
+              <input id="codeFlashInput" type="text" autocomplete="off" autocapitalize="characters" placeholder="암호 입력" ${game.done ? "disabled" : ""}>
+              <button class="btn primary" data-action="codeflash-submit" type="button" ${game.done ? "disabled" : ""}>확인</button>
+            </div>
+          `}
+        </div>
+      `;
+      if (game.phase === "input") document.querySelector("#codeFlashInput")?.focus();
+    }
+
+    function hideCodeFlash() {
+      const game = state.arcade.codeflash;
+      if (!game || game.done || game.phase !== "show") return;
+      game.phase = "input";
+      game.message = "기억한 암호를 입력하세요.";
+      renderCodeFlash();
+    }
+
+    function submitCodeFlash() {
+      const game = state.arcade.codeflash;
+      if (!game || game.done || game.phase !== "input") return;
+      const input = document.querySelector("#codeFlashInput");
+      const answer = normalizeQuizAnswer(input?.value).toUpperCase();
+      if (!answer) return;
+      const code = game.code;
+      const correct = answer === code;
+      const nextScore = game.score + (correct ? 1 : 0);
+      const nextIndex = game.index + 1;
+      if (nextIndex >= game.total) {
+        game.score = nextScore;
+        game.done = true;
+        game.message = correct ? "마지막 암호까지 맞췄습니다." : `마지막 암호는 ${code}였습니다.`;
+        setArcadeRecord("codeflash", game.score);
+        renderCodeFlash();
+        return;
+      }
+      Object.assign(game, createCodeFlashGame(nextIndex, nextScore));
+      game.message = correct ? "정답입니다. 다음 암호를 보세요." : `아쉬워요. 직전 암호는 ${code}였습니다.`;
+      renderCodeFlash();
+    }
+
+    function createLineClearGame(round = 1, score = 0, mistakes = 0) {
+      const size = 6;
+      const board = Array.from({ length: size * size }, () => Math.random() < 0.82 ? quickGameColors[Math.floor(Math.random() * quickGameColors.length)].id : "");
+      const type = Math.random() < 0.5 ? "row" : "col";
+      const index = Math.floor(Math.random() * size);
+      const color = quickGameColors[Math.floor(Math.random() * quickGameColors.length)].id;
+      for (let offset = 0; offset < size; offset += 1) {
+        board[type === "row" ? index * size + offset : offset * size + index] = color;
+      }
+      breakExtraLineClearLines(board, size, { type, index });
+      return {
+        size,
+        round,
+        total: 10,
+        score,
+        mistakes,
+        board,
+        target: { type, index, color },
+        done: false,
+        message: "색이 꽉 찬 한 줄을 찾아 아무 칸이나 누르세요."
+      };
+    }
+
+    function breakExtraLineClearLines(board, size, target) {
+      for (let row = 0; row < size; row += 1) {
+        const rowValues = Array.from({ length: size }, (_, col) => board[row * size + col]);
+        if (target.type !== "row" || target.index !== row) {
+          if (rowValues[0] && rowValues.every((value) => value === rowValues[0])) board[row * size] = "";
+        }
+      }
+      for (let col = 0; col < size; col += 1) {
+        const colValues = Array.from({ length: size }, (_, row) => board[row * size + col]);
+        if (target.type !== "col" || target.index !== col) {
+          if (colValues[0] && colValues.every((value) => value === colValues[0])) board[col] = "";
+        }
+      }
+    }
+
+    function renderLineClear() {
+      const game = state.arcade.lineclear;
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("한 줄 지우기", `${game.round}/${game.total}줄 · 점수 ${game.score}점 · 실수 ${game.mistakes}회 · ${game.done ? "완료" : game.message}`)}
+        <div class="lineclear-wrap">
+          <div class="quick-grid cols-6">
+            ${game.board.map((colorId, index) => `
+              <button class="quick-cell lineclear-cell ${colorId ? "" : "empty-line"}" data-action="lineclear-cell" data-index="${index}" type="button" style="--lineclear-color:${colorId ? getQuickColor(colorId).value : "transparent"}" ${game.done ? "disabled" : ""}>
+                ${colorId ? "■" : ""}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function pickLineClear(index) {
+      const game = state.arcade.lineclear;
+      if (!game || game.done) return;
+      const row = Math.floor(index / game.size);
+      const col = index % game.size;
+      const correct = game.target.type === "row" ? row === game.target.index : col === game.target.index;
+      if (!correct) {
+        game.mistakes += 1;
+        game.message = "그 줄은 아직 아닙니다.";
+        renderLineClear();
+        return;
+      }
+      const nextScore = game.score + 1;
+      if (game.round >= game.total) {
+        game.score = nextScore;
+        game.done = true;
+        game.message = "모든 줄을 지웠습니다.";
+        setArcadeRecord("lineclear", game.score);
+        renderLineClear();
+        return;
+      }
+      Object.assign(game, createLineClearGame(game.round + 1, nextScore, game.mistakes));
+      game.message = "한 줄을 지웠습니다. 다음 줄을 찾으세요.";
+      renderLineClear();
+    }
+
+    function createQuickSortGame() {
+      return {
+        questions: shuffle(quickSortItems),
+        index: 0,
+        total: quickSortItems.length,
+        score: 0,
+        done: false,
+        message: "카드를 맞는 분류함으로 보내세요."
+      };
+    }
+
+    function renderQuickSort() {
+      const game = state.arcade.quicksort;
+      const item = game.questions[game.index] || game.questions[0];
+      els.miniGameRoot.innerHTML = `
+        ${miniHeader("빠른 분류", `${Math.min(game.index + 1, game.total)}/${game.total}개 · 점수 ${game.score}점 · ${game.done ? "완료" : game.message}`)}
+        <div class="quick-game-panel">
+          <div class="quick-target-card">
+            <strong>${game.done ? `${game.score}점` : escapeHtml(item.text)}</strong>
+          </div>
+          <div class="sort-tray-grid">
+            ${quickSortCategories.map((category) => `
+              <button class="sort-tray" data-action="quicksort-choice" data-value="${category.id}" type="button" ${game.done ? "disabled" : ""}>
+                ${category.label}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function chooseQuickSort(value) {
+      const game = state.arcade.quicksort;
+      if (!game || game.done) return;
+      const item = game.questions[game.index];
+      if (value === item.category) {
+        game.score += 1;
+        game.message = "정확히 분류했습니다.";
+      } else {
+        const label = quickSortCategories.find((category) => category.id === item.category)?.label || "";
+        game.message = `아쉬워요. ${label} 분류였습니다.`;
+      }
+      game.index += 1;
+      if (game.index >= game.total) {
+        game.done = true;
+        setArcadeRecord("quicksort", game.score);
+      }
+      renderQuickSort();
     }
 
     function handleMiniGameClick(event) {
@@ -13726,10 +16245,50 @@
       if (action === "bomb-start") startBomb();
       if (action === "bomb-stop") stopBomb();
       if (action === "bomb-apply") applyBombPlayers();
+      if (action === "sudoku-cell") selectSudokuCell(index);
+      if (action === "sudoku-number") fillSudokuCell(Number(target.dataset.value));
+      if (action === "tilelink-card") pickTileLink(index);
+      if (action === "word-cell") selectWordCell(index);
+      if (action === "word-clear") clearWordSelection();
+      if (action === "maze-move") moveMaze(target.dataset.dir);
+      if (action === "maze-give-up") giveUpMaze();
+      if (action === "block-piece") selectBlockPiece(index);
+      if (action === "block-cell") placeBlockFit(index);
+      if (action === "highlow-guess") guessHighLow(target.dataset.dir);
+      if (action === "mental-submit") submitMentalAnswer();
+      if (action === "chosung-submit") submitChosungAnswer();
+      if (action === "path-rotate") rotatePathTile(index);
+      if (action === "color-tube") selectColorTube(index);
+      if (action === "numbertap-cell") pickNumberTap(Number(target.dataset.value));
+      if (action === "stroop-choice") chooseStroop(target.dataset.value);
+      if (action === "precision-toggle") togglePrecisionStop();
+      if (action === "flash-hide") hideFlashMemory();
+      if (action === "flash-cell") pickFlashMemory(index);
+      if (action === "oddone-cell") pickOddOne(index);
+      if (action === "reverse-choice") chooseReverseArrow(target.dataset.value);
+      if (action === "parity-choice") chooseParity(target.dataset.value);
+      if (action === "codeflash-hide") hideCodeFlash();
+      if (action === "codeflash-submit") submitCodeFlash();
+      if (action === "lineclear-cell") pickLineClear(index);
+      if (action === "quicksort-choice") chooseQuickSort(target.dataset.value);
     }
 
     function handleMiniGameInput(event) {
       if (event.target.id === "typingInput") checkTyping(event.target.value);
+    }
+
+    function handleMiniGameHover(event) {
+      const target = event.target.closest("[data-action='block-cell']");
+      if (!target || state.activeMiniGame !== "blockfit") return;
+      previewBlockFit(Number(target.dataset.index));
+    }
+
+    function handleMiniGameMouseOut(event) {
+      if (state.activeMiniGame !== "blockfit") return;
+      if (event.relatedTarget && els.miniGameRoot.contains(event.relatedTarget)) {
+        if (event.relatedTarget.closest("[data-action='block-cell']")) return;
+      }
+      clearBlockFitPreview();
     }
 
     function handleMiniGameKeydown(event) {
@@ -13772,6 +16331,18 @@
       if (state.activeMiniGame === "bomb" && event.key === "Enter" && event.ctrlKey) {
         event.preventDefault();
         applyBombPlayers();
+      }
+      if (state.activeMiniGame === "mental" && event.key === "Enter") {
+        event.preventDefault();
+        submitMentalAnswer();
+      }
+      if (state.activeMiniGame === "chosung" && event.key === "Enter") {
+        event.preventDefault();
+        submitChosungAnswer();
+      }
+      if (state.activeMiniGame === "codeflash" && event.key === "Enter") {
+        event.preventDefault();
+        submitCodeFlash();
       }
     }
 
@@ -13905,6 +16476,20 @@
           moveSlidingByDirection(map[event.key]);
         }
       }
+      if (state.activeMiniGame === "maze") {
+        const map = getDirectionKeyMap();
+        if (map[event.key]) {
+          event.preventDefault();
+          moveMaze(map[event.key]);
+        }
+      }
+      if (state.activeMiniGame === "reversearrow") {
+        const map = getDirectionKeyMap();
+        if (map[event.key]) {
+          event.preventDefault();
+          chooseReverseArrow(map[event.key]);
+        }
+      }
     }
 
     function getDirectionKeyMap() {
@@ -13999,6 +16584,89 @@
         else startBomb();
         return;
       }
+      if (gameId === "sudoku") {
+        if (state.arcade.sudoku.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "tilelink") {
+        if (state.arcade.tilelink.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "wordsearch") {
+        if (state.arcade.wordsearch.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "maze") {
+        if (state.arcade.maze.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "blockfit") {
+        if (state.arcade.blockfit.over) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "highlow") {
+        guessHighLow("high");
+        return;
+      }
+      if (gameId === "mental") {
+        submitMentalAnswer();
+        return;
+      }
+      if (gameId === "chosung") {
+        submitChosungAnswer();
+        return;
+      }
+      if (gameId === "pathlink") {
+        if (state.arcade.pathlink.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "colorsort") {
+        if (state.arcade.colorsort.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "numbertap") {
+        if (state.arcade.numbertap.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "stroop") {
+        if (state.arcade.stroop.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "precisionstop") {
+        togglePrecisionStop();
+        return;
+      }
+      if (gameId === "flashmemory") {
+        if (state.arcade.flashmemory.done) selectMiniGame(gameId);
+        else hideFlashMemory();
+        return;
+      }
+      if (gameId === "oddone") {
+        if (state.arcade.oddone.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "reversearrow") {
+        if (state.arcade.reversearrow.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "parityrush") {
+        if (state.arcade.parityrush.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "codeflash") {
+        if (state.arcade.codeflash.done) selectMiniGame(gameId);
+        else if (state.arcade.codeflash.phase === "show") hideCodeFlash();
+        else submitCodeFlash();
+        return;
+      }
+      if (gameId === "lineclear") {
+        if (state.arcade.lineclear.done) selectMiniGame(gameId);
+        return;
+      }
+      if (gameId === "quicksort") {
+        if (state.arcade.quicksort.done) selectMiniGame(gameId);
+        return;
+      }
       if (gameId === "baseball") {
         if (state.arcade.baseball.done) selectMiniGame(gameId);
         return;
@@ -14067,6 +16735,8 @@
       els.closeGame.addEventListener("click", returnFromGame);
       els.miniGameRoot.addEventListener("click", handleMiniGameClick);
       els.miniGameRoot.addEventListener("input", handleMiniGameInput);
+      els.miniGameRoot.addEventListener("mouseover", handleMiniGameHover);
+      els.miniGameRoot.addEventListener("mouseout", handleMiniGameMouseOut);
       els.miniGameRoot.addEventListener("keydown", handleMiniGameKeydown);
       els.miniGameRoot.addEventListener("change", handleMiniGameChange);
       window.addEventListener("keydown", handleGameKeys);
