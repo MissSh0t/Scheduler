@@ -1,4 +1,4 @@
-const CACHE_NAME = "wollu-manager-v20260608-transparent-icons";
+const CACHE_NAME = "wollu-manager-v20260609-inventory-guide";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -54,6 +54,7 @@ const CORE_ASSETS = [
   "./assets/game-icons/sudoku.png",
   "./assets/game-icons/teammaker.png",
   "./assets/game-icons/tilelink.png",
+  "./assets/game-icons/tictactoe.png",
   "./assets/game-icons/tournament.png",
   "./assets/game-icons/typing.png",
   "./assets/game-icons/codeflash.png",
